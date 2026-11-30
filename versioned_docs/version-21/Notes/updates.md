@@ -16,6 +16,11 @@ Read [**What’s new in 4D 21**](https://blog.4d.com/whats-new-in-4d-21lts/), th
 
 - [**Fixed bug list**](https://bugs.4d.fr/fixedbugslist?version=21.3): list of all bugs that have been fixed in 4D 21.3.
 
+#### License Verification and Activation
+
+Starting with 4D 21.3 LTS, an update to a newer build (such as from 21.2 to 21.3) triggers an automatic license verification (similar to what 4D has been doing for Feature Releases for several years).
+
+The process requires an internet connection with access to `4d.com` and runs fully automatically for deployment products (such as 4D Server or 4D Desktop), as long as the current license was activated on the current computer. For 4D Developer licenses (provided through the 4D Partner contract), license handling works through your 4D account, as described in the [4D Developer automatic activation](https://blog.4d.com/4d-developer-automatic-activation/) blog post. While you are logged in, it works fully automatically. If you are not logged in, you might need to enter your credentials.
 
 
 ## 4D 21.2 LTS
