@@ -63,38 +63,42 @@ The object returned by **Project dependencies** contains the following propertie
 
 ## Example
 
-Compile the resolved dependencies in the required order, then compile the root project with those dependencies declared as components:
+Compile the interpreted dependencies in the required order, then compile the root project with those dependencies declared as components:
 
 ```4d
-#DECLARE -> $result : Object
-
-var $options : Object
 var $dependency : Object
 
-// Resolve dependencies for the current project
-var $deps:=Project dependencies()
+// Resolve the current project's dependencies in compilation order
+var $deps:=Project dependencies
 
-// Collect the compiled dependency files for the root compilation
-var $components:=[]
+// Compile each available dependency before the project that uses it
+For each ($dependency; $deps.dependencies)	
+		// Skip dependencies that could not be resolved or have errors.
+	If (($dependency.projectFile#Null) && \
+		($dependency.errors=Null) && \
+		($dependency.projectFile.extension=".4DProject"))
+		
+		$options:={components: $dependency.components; targets: ["x86_64_generic"]}
+		
+		var $result:=Compile project($dependency.projectFile; $options)
+		
+		If (Not($result.success))
+			ALERT("Failed to compile dependency: "+$dependency.name)
+			return 
+		End if 
+		
+	End if 
+End for each 
 
-For each ($dependency; $deps.dependencies)
-	If (($dependency.projectFile#Null)&&($dependency.errors.length=0))
-		// Project files must be compiled; .4dz dependencies are already compiled
-		If ($dependency.projectFile.extension=".4DProject")
-			$result:=Compile project($dependency.projectFile; {targets: ["x86_64_generic"]})
-			If (Not($result.success))
-				return $result
-			End if
-		End if
-		$components.push($dependency.projectFile)
-	End if
-End for each
-
-// Compile the root project last, using its compiled dependencies
-$options:={components: $components; targets: ["x86_64_generic"]}
+// Compile the root project
+var $options:={components: $deps.dependencies; targets: ["x86_64_generic"]}
 $result:=Compile project($deps.projectFile; $options)
+If ($result.success)
+	ALERT("Project compiled successfully.")
+Else 
+	ALERT("Failed to compile the root project.")
+End if  
 
-return $result
 ```
 
 ## See also
