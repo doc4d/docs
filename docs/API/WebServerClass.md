@@ -855,8 +855,6 @@ You can configure quotas via the `quotas` property in the *settings* parameter o
 
 ::: 
 
-To record the [web server usage](../WebServer/quotas.md#recording-web-usage), pass `recordUsage: True` in the *settings* parameter. Usage is then computed while the web server runs and persisted on disk in JSON format. It can be read using [`.getUsage()`](#getusage).
-
 
 Customized session settings will be reset when the [`.stop()`](#stop) function is called.
 
