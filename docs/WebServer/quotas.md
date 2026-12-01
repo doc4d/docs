@@ -89,6 +89,10 @@ $quotas.nbRequestsPerHour:=20000
 $webServer.start({quotas: $quotas})
 ```
 
+## Defining quotas from web usage
+
+You can [record the web server usage](./webUsage.md) and use the [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended quota values based on the last 30 days of activity.
+
 ## Quota enforcement
 
 For each incoming request, the Web server checks quotas during preprocessing, before the [`On Web Connection`](./httpRequests.md#on-web-connection) database method is called (if defined):

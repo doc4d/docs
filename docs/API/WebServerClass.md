@@ -27,6 +27,7 @@ They provide the following properties and functions:
 |[<!-- INCLUDE #WebServerClass.CORSSettings.Syntax -->](#corssettings)<br/><!-- INCLUDE #WebServerClass.CORSSettings.Summary --> |
 |[<!-- INCLUDE #WebServerClass.debugLog.Syntax -->](#debuglog)<br/><!-- INCLUDE #WebServerClass.debugLog.Summary -->|
 |[<!-- INCLUDE #WebServerClass.defaultHomepage.Syntax -->](#defaulthomepage)<br/><!-- INCLUDE #WebServerClass.defaultHomepage.Summary -->|
+|[<!-- INCLUDE #WebServerClass.getUsage().Syntax -->](#getusage)<br/><!-- INCLUDE #WebServerClass.getUsage().Summary -->|
 |[<!-- INCLUDE #WebServerClass.handlers.Syntax -->](#handlers)<br/><!-- INCLUDE #WebServerClass.handlers.Summary -->|
 |[<!-- INCLUDE #WebServerClass.HSTSEnabled.Syntax -->](#hstsenabled)<br/><!-- INCLUDE #WebServerClass.HSTSEnabled.Summary --> |
 |[<!-- INCLUDE #WebServerClass.HSTSMaxAge.Syntax -->](#hstsmaxage)<br/><!-- INCLUDE #WebServerClass.HSTSMaxAge.Summary -->|
@@ -184,6 +185,52 @@ The <!-- REF #WebServerClass.debugLog.Summary -->status of the HTTP request log 
 
 
 The <!-- REF #WebServerClass.defaultHomepage.Summary -->name of the default home page<!-- END REF --> or "" to not send the custom home page.
+
+<!-- END REF -->
+
+<!-- REF WebServerClass.getUsage().Desc -->
+
+## .getUsage()
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+<!-- REF #WebServerClass.getUsage().Syntax -->**.getUsage**() : Object<!-- END REF -->
+
+<!-- REF #WebServerClass.getUsage().Params -->
+<div class="no-index">
+
+|Parameter|Type||Description|
+|---|---|----|---|
+|Result|Object|<-|`WebUsage` object|
+</div>
+<!-- END REF -->
+
+#### Description
+
+The `.getUsage()` function <!-- REF #WebServerClass.getUsage().Summary -->returns the web usage recorded over the last 30 days<!-- END REF -->: inbound and outbound data volumes, request counts, and peaks of active sessions, Guest sessions and REST entity sets.
+
+The function can be called at any time, including when the web server is stopped. Usage is recorded only if the web server was started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
+
+The returned object is a [`WebUsage` object](../WebServer/webUsage.md#webusage-object) containing 30 day objects, each of them containing 24 hour objects, ordered from the oldest to the most recent. Periods with no activity are returned with zero values.
+
+#### Example
+
+```4d
+var $usage:=WEB Server.getUsage()
+var $lastDay:=$usage.serverUsage[29]
+var $bytesIn:=$lastDay.in.bytes
+```
+
+#### See also
+
+[Web server usage](../WebServer/webUsage.md)  
+[`WEB Quotas from usage`](../commands/web-quotas-from-usage)
 
 <!-- END REF -->
 
@@ -747,6 +794,7 @@ The <!-- REF #WebServerClass.sessionIPAddressValidation.Summary -->IP address va
 
 |Release|Changes|
 |---|---|
+|21 R6|Support `recordUsage` in the `settings` parameter|
 |21 R5|Support quotas in the `settings` parameter|
 |18 R3|Added
 </details>
@@ -775,6 +823,8 @@ All settings of [Web Server objects](../commands/web-server) can be customized, 
 You can configure quotas via the `quotas` property in the *settings* parameter or, for the main Web server, via an [`HTTPQuotas.json`](../WebServer/quotas.md) file. If `settings.quotas` is provided, **HTTPQuotas.json** is ignored.
 
 ::: 
+
+To record the [web server usage](../WebServer/webUsage.md), pass `recordUsage: True` in the *settings* parameter. Usage is then computed while the web server runs and persisted on disk in JSON format. It can be read using [`.getUsage()`](#getusage).
 
 
 Customized session settings will be reset when the [`.stop()`](#stop) function is called.

@@ -432,6 +432,7 @@ module.exports =
             "WebServer/authentication",
             "WebServer/sessions",
             "WebServer/quotas",
+            "WebServer/webUsage",
             "WebServer/preemptiveWeb"
           ]
         },
