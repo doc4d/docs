@@ -299,6 +299,7 @@ ds.unlock() //Our copy is over, we can now unlock the datastore
 [.locked()](#locked)<br/>[.unlock()](#unlock)
 
 
+
 ## .getAllRemoteContexts()
 
 <details><summary>History</summary>
@@ -632,6 +633,7 @@ By default, the Data Explorer access is granted for `webAdmin` sessions, but it 
 <!-- END REF -->
 
 
+
 ## .locked()
 
 <details><summary>History</summary>
@@ -786,6 +788,7 @@ If no *curPassphrase* or *curDataKey* is given, `.provideDataKey()` returns **nu
 ```
 
 <!-- END REF -->
+
 
 <!-- REF DataStoreClass.setAdminProtection().Desc -->
 ## .setAdminProtection()

@@ -161,6 +161,7 @@ Within these folders, deleted element names are in parentheses, e.g. "(myMethod)
 
 The DerivedData folder contains cached data used internally by 4D to optimize processing. It is automatically created or recreated when necessary. You can ignore this folder.
 
+
 ## `Libraries`
 
 > This folder is used on macOS only.

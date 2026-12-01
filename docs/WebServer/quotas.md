@@ -101,6 +101,8 @@ If either quota is exceeded, the request is rejected with an **HTTP 429 Too Many
 
 If an output byte quota is exceeded while a response is being sent, the current request is interrupted. The preprocessing rules above apply to the next request in the same time window.
 
+
+
 ### Rate limiting responses
 
 Rate-limiting quotas use fixed time windows. When a quota is reached, subsequent requests are rejected until the current one-minute or one-hour window ends. The **HTTP 429 Too Many Requests** response includes a `Retry-After` header containing the time to wait before sending another request.

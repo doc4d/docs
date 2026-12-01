@@ -448,6 +448,7 @@ Contains the <!-- REF #WebServerClass.maxSessions.Summary -->maximum number of s
 
 <!-- END REF -->
 
+
 <!-- REF WebServerClass.minTLSVersion.Desc -->
 
 ## .minTLSVersion
@@ -718,7 +719,7 @@ The <!-- REF #WebServerClass.sessionCookieSameSite.Summary -->"SameSite" session
 |Constant|Value|Description|
 |---|---|---|
 |Web SameSite Strict|"Strict"|*Default value* - Cookies are only sent in a first-party context|
-|Web SameSite Lax|"Lax"|Cookies are also sent on cross-site subrequests but only when a user is navigating to the origin site (i.e. when following a link).|
+|Web SameSite Lax|"Lax"|Cookies are not sent with requests coming from other websites (images, frames, forms, scripts), except when the user navigates to the site from another website with a GET request (following a link, redirection).|
 |Web SameSite None|"None"|Cookies are sent in all contexts, i.e in responses to both first-party and cross-origin requests.
 
 See the [Session Cookie SameSite](WebServer/webServerConfig.md#session-cookie-samesite) description for detailed information.
@@ -775,6 +776,7 @@ You can configure quotas via the `quotas` property in the *settings* parameter o
 
 ::: 
 
+
 Customized session settings will be reset when the [`.stop()`](#stop) function is called.
 
 #### Returned object
@@ -791,7 +793,7 @@ The function returns an object describing the Web server launch status. This obj
 
 >If the Web server was already launched, an error is returned.
 
-#### Example 1
+#### Example
 
 The following example starts the web server with customized settings:
 
