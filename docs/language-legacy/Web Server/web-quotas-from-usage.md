@@ -12,7 +12,7 @@ displayed_sidebar: docs
 | Parameter | Type |  | Description |
 | --- | --- | --- | --- |
 | webUsage | Object | &#8594; | `WebUsage` object returned by [`WebServer.getUsage()`](../../API/WebServerClass.md#getusage) |
-| safetyMargin | Real | &#8594; | Safety multiplication factor (> 0) |
+| safetyMargin | Real | &#8594; | Safety multiplication factor (must > 0) |
 | Function result | Object | &#8592; | Recommended quotas |
 </div>
 <!-- END REF-->
@@ -31,23 +31,22 @@ displayed_sidebar: docs
 
 **WEB Quotas from usage**<!--REF #_command_.WEB Quotas from usage.Summary--> analyzes a `WebUsage` object and returns recommended web server quotas.<!-- END REF--> 
 
-In *webUsage*, pass a [`WebUsage` object](../../WebServer/webUsage.md#webusage-object) returned by [`WebServer.getUsage()`](../../API/WebServerClass.md#getusage).
+In *webUsage*, pass a [`WebUsage` object](../../WebServer/quotas.md#webusage-object) returned by [`WebServer.getUsage()`](../../API/WebServerClass.md#getusage).
 
 For each quota, the command takes the maximum corresponding value found in *webUsage* and multiplies it by *safetyMargin*. This factor must be greater than 0.
 
-The returned object contains properties named like those of the [`4D.QuotaManager`](../../API/QuotaManagerClass.md) class, for the server global level and for the default session level:
+The returned object contains the same properties as the [`4D.QuotaManager`](../../API/QuotaManagerClass.md) class used for the [web server `quotas`](../../API/WebServerClass.md#quotas), provided at two levels: the server global level and the default session level:
 
-- inBytesPerMin, inBytesPerHour, outBytesPerMin, outBytesPerHour, nbRequestsPerMin, nbRequestsPerHour, nbSessions, nbGuestSessions
-- inBytesPerMinPerSession, inBytesPerHourPerSession, outBytesPerMinPerSession, outBytesPerHourPerSession, nbRequestsPerMinPerSession, nbRequestsPerHourPerSession
-- nbEntitySetsPerSession
+- `inBytesPerMin`, `inBytesPerHour`, `outBytesPerMin`, `outBytesPerHour`, `nbRequestsPerMin`, `nbRequestsPerHour`, `nbSessions`, `nbGuestSessions`,  
+- `inBytesPerMinPerSession`, `inBytesPerHourPerSession`, `outBytesPerMinPerSession`, `outBytesPerHourPerSession`, `nbRequestsPerMinPerSession`, `nbRequestsPerHourPerSession`, 
+- `nbEntitySetsPerSession`.
 
-If *webUsage* only contains zero values (no web activity was recorded), the command returns an empty object. An undefined quota means that no quota is applied.
+If *webUsage* only contains zero values (no web activity was recorded), the command returns an empty object. An Undefined quota means that no quota is applied.
 
-An error is generated if parameters are missing or of the wrong type.
 
 ## Example
 
-Get recommended quotas from the last 30 days of web usage, with a 20% safety margin:
+Get recommended quotas from the last 30 days of web usage, with a 20 % safety margin:
 
 ```4d
 var $usage:=WEB Server.getUsage()
@@ -61,6 +60,16 @@ $webServer.quotas.nbEntitySetsPerSession:=$recommended.nbEntitySetsPerSession
 
 ## See also
 
-[Web server usage](../../WebServer/webUsage.md)  
-[Web server quotas](../../WebServer/quotas.md)  
+[Web server usage](../../WebServer/quotas.md#recording-web-usage)  
+[Quotas & Usage](../../WebServer/quotas.md)
 [`WebServer.getUsage()`](../../API/WebServerClass.md#getusage)
+
+
+## Properties
+
+|  |  |
+| --- | --- |
+| Command number | 1871 |
+| Thread safe | yes |
+
+

@@ -14,7 +14,7 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
     - [new `popup` and `pull-down` flyout options](../FormObjects/properties_Display.md#flyout-mode); new [`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) and [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) commands.
     - item attributes are now [customizable through properties](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries) like `selectable` or `color` and rendered on Windows (*Fluent UI*) and macOS; new *selectable* parameter supported by [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) and [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties). 
 - New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
-- New [web server usage measurement](../WebServer/webUsage.md): [`recordUsage` startup setting](../API/WebServerClass.md#start), new [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function and new [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended [quotas](../WebServer/quotas.md).
+- New [web server usage measurement](../WebServer/quotas.md#recording-web-usage): [`recordUsage` startup setting](../API/WebServerClass.md#start), new [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function and new [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended [quotas](../WebServer/quotas.md).
 - [**Fixed bug list**](https://developer.4d.com/FixedBugsList/versions/21_R6): list of all bugs that have been fixed in 4D 21 R6.  
 
 

@@ -52,6 +52,7 @@ They provide the following properties and functions:
 |[<!-- INCLUDE #WebServerClass.openSSLVersion.Syntax -->](#opensslversion)<br/><!-- INCLUDE #WebServerClass.openSSLVersion.Summary -->|
 |[<!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Syntax -->](#perfectforwardsecrecy)<br/><!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Summary -->|
 |[<!-- INCLUDE #WebServerClass.quotas.Syntax -->](#quotas)<br/><!-- INCLUDE #WebServerClass.quotas.Summary -->|
+|[<!-- INCLUDE #WebServerClass.recordUsage.Syntax -->](#recordusage)<br/><!-- INCLUDE #WebServerClass.recordUsage.Summary -->|
 |[<!-- INCLUDE #WebServerClass.rootFolder.Syntax -->](#rootfolder)<br/><!-- INCLUDE #WebServerClass.rootFolder.Summary -->|
 |[<!-- INCLUDE #WebServerClass.rules.Syntax -->](#rules)<br/><!-- INCLUDE #WebServerClass.rules.Summary -->|
 |[<!-- INCLUDE #WebServerClass.scalableSession.Syntax -->](#scalablesession)<br/><!-- INCLUDE #WebServerClass.scalableSession.Summary -->|
@@ -213,11 +214,11 @@ The <!-- REF #WebServerClass.defaultHomepage.Summary -->name of the default home
 
 #### Description
 
-The `.getUsage()` function <!-- REF #WebServerClass.getUsage().Summary -->returns the web usage recorded over the last 30 days<!-- END REF -->: inbound and outbound data volumes, request counts, and peaks of active sessions, Guest sessions and REST entity sets.
+The `.getUsage()` function <!-- REF #WebServerClass.getUsage().Summary -->returns the [web usage](../WebServer/quotas.md#reading-web-usage) recorded over the last 30 days, including inbound and outbound data volumes, request counts, and peaks of active sessions, Guest sessions and REST entity sets<!-- END REF -->.
 
-The function can be called at any time, including when the web server is stopped. Usage is recorded only if the web server was started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
+The function can be called at any time, including when the web server is not launched. Usage is recorded only if the web server was started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
 
-The returned object is a [`WebUsage` object](../WebServer/webUsage.md#webusage-object) containing 30 day objects, each of them containing 24 hour objects, ordered from the oldest to the most recent. Periods with no activity are returned with zero values.
+The returned object is a [`WebUsage` object](../WebServer/quotas.md#webusage-object) containing 30 day objects, each of them containing 24 hour objects, ordered from the oldest to the most recent. Periods with no activity are returned with zero values.
 
 #### Example
 
@@ -229,7 +230,8 @@ var $bytesIn:=$lastDay.in.bytes
 
 #### See also
 
-[Web server usage](../WebServer/webUsage.md)  
+[Web server usage](../WebServer/quotas.md#recording-web-usage)  
+[`.recordUsage`](#recordusage)  
 [`WEB Quotas from usage`](../commands/web-quotas-from-usage)
 
 <!-- END REF -->
@@ -664,6 +666,35 @@ $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 
 <!-- END REF -->
 
+<!-- REF WebServerClass.recordUsage.Desc -->
+
+## .recordUsage
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+<!-- REF #WebServerClass.recordUsage.Syntax -->**.recordUsage** : Boolean<!-- END REF -->
+
+#### Description
+
+The `.recordUsage` property contains <!-- REF #WebServerClass.recordUsage.Summary -->`True` if the [web usage](../WebServer/quotas.md#recording-web-usage) is currently being recorded, `False` otherwise (default)<!-- END REF -->.
+
+*Read-only property*
+
+The web usage is recorded when the web server is started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
+
+#### See also
+
+[`.getUsage()`](#getusage)  
+[Recording web usage](../WebServer/quotas.md#recording-web-usage)
+
+<!-- END REF -->
+
 <!-- REF WebServerClass.rootFolder.Desc -->
 ## .rootFolder
 
@@ -816,7 +847,7 @@ The `.start()` function <!-- REF #WebServerClass.start().Summary -->starts the w
 
 The web server starts with default settings defined in the settings file of the project or (host database only) using the `WEB SET OPTION` command. However, using the *settings* parameter, you can define customized properties for the web server session.
 
-All settings of [Web Server objects](../commands/web-server) can be customized, except read-only properties ([.isRunning](#isrunning), [.name](#name), [.openSSLVersion](#opensslversion), [.perfectForwardSecrecy](#perfectforwardsecrecy), and [.sessionCookieName](#sessioncookiename)).
+All settings of [Web Server objects](../commands/web-server) can be customized, except read-only properties ([.isRunning](#isrunning), [.name](#name), [.openSSLVersion](#opensslversion), [.perfectForwardSecrecy](#perfectforwardsecrecy), [.recordUsage](#recordusage), and [.sessionCookieName](#sessioncookiename)).
 
 :::note
 
@@ -824,7 +855,7 @@ You can configure quotas via the `quotas` property in the *settings* parameter o
 
 ::: 
 
-To record the [web server usage](../WebServer/webUsage.md), pass `recordUsage: True` in the *settings* parameter. Usage is then computed while the web server runs and persisted on disk in JSON format. It can be read using [`.getUsage()`](#getusage).
+To record the [web server usage](../WebServer/quotas.md#recording-web-usage), pass `recordUsage: True` in the *settings* parameter. Usage is then computed while the web server runs and persisted on disk in JSON format. It can be read using [`.getUsage()`](#getusage).
 
 
 Customized session settings will be reset when the [`.stop()`](#stop) function is called.
