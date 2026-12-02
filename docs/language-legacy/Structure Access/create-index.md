@@ -37,7 +37,7 @@ The **CREATE INDEX** command <!--REF #_command_.CREATE INDEX.Summary-->creates a
 
 The index is created for the *aTable* table by using one or more fields designated by the *fieldsArray* pointer array. This array contains a single row when you want to create a simple index and two or more rows when you want to create a composite index (except in the case of a keyword index). In the case of composite indexes, the order of the fields in the array is important when the index is being built.
 
-The *indexType* parameter sets the type of index to be created. You can pass one of the following constants, found in the *Index Type* theme:
+The *indexType* parameter sets the [type of index](../../Develop/structure-indexes.md#types-of-indexes) to be created. You can pass one of the following constants:
 
 | Constant             | Type    | Value | Comment  |
 | -------------------- | ------- | ----- | ----- |

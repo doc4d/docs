@@ -45,7 +45,7 @@ To index the field, pass True in *index*. The command creates an index of the de
 If you pass False in *index*, the command will delete all the standard indexes (i.e., non-composite and non-keyword) that are associated with the field. If the index does not exist, the call has no effect.
 
 **index = Integer**  
-In this case, the command creates an index of the type specified for *aField*. You can pass one of the following constants, found in the “*Index Type*” theme:
+In this case, the command creates an [index of the type specified](../../Develop/structure-indexes.md#types-of-indexes) for *aField*. You can pass one of the following constants:
 
 | Constant             | Type    | Value | Comment    |
 | -------------------- | ------- | ----- | ----- |
