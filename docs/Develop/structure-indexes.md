@@ -21,16 +21,18 @@ Indexed fields are displayed in **bold** type in the Structure editor.
 
 ## Types of indexes
 
-4D provides different types of indexes. Choosing between the different types is generally based on the result expected and the type of data present in the field. There are four main types of indexes:
+4D provides different types of indexes. Choosing between the different types is generally based on the result expected and the type of data present in the field. There are several main types of indexes:
 
-- **Standard indexes:** These are single-field indexes used to accelerate standard database operations (searches and sorts). 4D lets you choose the internal architecture of this type of index (except for Object fields): B-Tree or Cluster B-Tree.
+- **Standard indexes:** These are single-field indexes used to accelerate standard database operations (searches and sorts). 
 - **Composite indexes:** This index stores the combined values of two or more fields that are often searched for together, for example LastName+FirstName.
 - **Keyword indexes:** These indexes are only available for Alpha, Text and Picture type fields. They are intended to facilitate fast searching inside text or, in the case of pictures, among the keywords associated with the pictures.
 - **Vector indexes**: These indexes are designed to accelerate AI-based queries on Object fields storing [embeddings](./field-properties.md#4dvector-class).  
 
 ### Standard indexes
 
-A standard index is intended to accelerate database operations (a standard index refers to a generic index as opposed to a keyword, vector, or composite index). 4D offers two types of architectures for standard indexes: B-Tree and Cluster B-Tree.
+A standard index is intended to accelerate database operations (a *standard* index refers to a generic index as opposed to a *keyword*, *vector*, or *composite* index).
+
+For standard indexes associated to scalar data, 4D offers two types of architectures: B-Tree and Cluster B-Tree.
 
 - **B-Tree:** Standard B-Tree type index. This multipurpose index type meets most indexing requirements.
 - **Cluster B-Tree:** B-Tree type index using clusters. This architecture is more efficient when the index does not contain a large number of keys, i.e. when the same values occur frequently in the data.
@@ -41,14 +43,14 @@ A B-Tree index associated with a Text type field stores the first 1024 character
 
 :::
 
-When you choose the index architecture, 4D also provides the Automatic option. In this case, 4D automatically selects the architecture according to the type of data concerned.
+When you select an index for scalar data fields, 4D also provides the **Automatic** option. In this case, 4D automatically selects the architecture according to the type of data concerned.
 
 
-#### Object Standard
+#### Object Standard indexes
 
-This option is only available for Object type fields. When it is selected, all attribute paths are automatically indexed.
+This standard index type is only available for Object type fields. When it is selected, all attribute paths are automatically indexed.
 
-You can select the standard object index type in addition to one ore more [vector index(es)](#vector-index) to handle null vectors, it will be automatically used in this case. 
+You can select the object standard index type in addition to one ore more [vector index(es)](#vector-index) to handle **null** vectors (it will be automatically used in this case). 
 
 
 ### Composite indexes
