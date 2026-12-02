@@ -86,7 +86,7 @@ Form.myDrop.currentValue //"oranges"
 Form.myDrop.index //3
 ```
 
-### Customizing items with object entries
+### オブジェクトエントリで項目をカスタマイズ
 
 :::note 互換性
 
@@ -105,6 +105,12 @@ Inside the `values` collection of objects, each entry can be an object which def
 | `values[].fontStyle`  | Text                                      | 任意。 "normal" or "italic".                                                                                                                                                                                 |
 | `values[].color`      | Text or Integer                           | Optional text color. Supports CSS color names, hexadecimal color strings, RGB strings, and RGB integer values.                                                                            |
 | `values[].separator`  | Boolean                                   | 任意。 Default: `false`. When `true`, the item is rendered as a separator and all other item properties are ignored.                                                         |
+
+:::tip 関連したblog 記事
+
+[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+
+:::
 
 #### Rendering and precedence rules
 
@@ -167,10 +173,7 @@ Form.myDrop.currentValue:="Select a level"
 
 ユーザーによって項目が選択されると:
 
-変数が 1 のとき、列は昇順で並べ替えられており、並べ替え矢印が表示されています。
-![](../assets/en/FormObjects/dropdown-example-2.png)  
-![](../assets/en/FormObjects/sorticon1.png)  
-![](../assets/en/FormObjects/sorticon1.png)
+![](../assets/en/FormObjects/dropdown-example-2.png)
 
 ```4d
 //Form.myDrop.currentValue = "Normal"
