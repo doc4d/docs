@@ -24,9 +24,10 @@ Indexed fields are displayed in **bold** type in the Structure editor.
 4D provides different types of indexes. Choosing between the different types is generally based on the result expected and the type of data present in the field. There are several main types of indexes:
 
 - **Standard indexes:** These are single-field indexes used to accelerate standard database operations (searches and sorts). 
-- **Composite indexes:** This index stores the combined values of two or more fields that are often searched for together, for example LastName+FirstName.
+- **Composite indexes:** These indexes store the combined values of two or more fields that are often searched for together, for example LastName+FirstName.
 - **Keyword indexes:** These indexes are only available for Alpha, Text and Picture type fields. They are intended to facilitate fast searching inside text or, in the case of pictures, among the keywords associated with the pictures.
-- **Object indexes**: These indexes are dedicated to Object type fields. An **Object Standard index** indexes all paths, while **Vector indexes** are designed to accelerate AI-based queries on Object fields storing [embeddings](./field-properties.md#4dvector-class).  
+- **Object Standard indexes:** For Object type fields only. These indexes store all paths in object fields. 
+- **Vector indexes**: For Object type fields only. These indexes are designed to accelerate AI-based queries on Object fields storing [embeddings](./field-properties.md#4dvector-class).  
 
 ### Standard indexes
 
@@ -77,16 +78,9 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 This works the same way for all the query and order by commands: [`QUERY BY FORMULA`](../commands/query-by-formula), [`QUERY SELECTION`](../commands/query-selection), [`ORDER BY`](../commands/order-by), etc.
 
 
-### Object indexes
-
-Specific indexes are associated to Object type fields.  
-
-
-#### Object Standard index
+### Object Standard index
 
 The Object standard index is available for any Object type field, regardless of whether that field has a defined class or not. When it is selected, all attribute paths are automatically indexed.
-
-You can select the object standard index type in addition to one ore more [vector index(es)](#vector-index) to handle **null** vectors (it will be automatically used in this case). 
 
 
 ### Vector index
@@ -101,7 +95,11 @@ A vector index can be associated to an Object type field that was configured as 
 
 You can select one or more index types for your vector fields, the appropriate index will be automatically used depending on the actual computation. For optimization reasons, it is recommended to only select necessary index types. 
 
-If checked, the [Object Standard](#object-standard) index type will be automatically used in this case of null vectors. 
+:::tip
+
+Selecting the [**Object Standard**](#object-standard) index in addition to vector index(es) can significantly speed up processing, especially when the field contains null vectors. 
+
+:::
 
 
 :::tip Related blog post
