@@ -322,7 +322,7 @@ Escolha modo restrito ou um privilégio de bloqueio para fechar o acesso por pad
 | O que é fechado | Todo recurso sem permissão | Todo recurso que herda permissões do datastore |
 | Como abrir | Conceda permissões no datastore, dataclasses, atributos e funções | Conceda permissões em dataclasses e funções para substituir o bloqueio |
 | Se o 4D descartar uma entrada inválida | O recurso permanece fechado | O recurso volta ao bloqueio e permanece fechado |
-| Importante | Conceda acesso explicitamente a recursos públicos, geralmente para `guest`, incluindo a função de login, a menos que [force login](../REST/authUsers.md#force-login-mode) seja usado, e [HTTP request handlers](../WebServer/http-request-handler.md) chamados antes do login. Neste modo, a revisão de funções do Qodly Studio atualmente está incorreta. | Nunca atribua o privilégio de bloqueio a uma função, incluindo a função administrativa. |
+| Importante | Conceda acesso explicitamente a recursos públicos, geralmente para `guest`, incluindo a função de login, a menos que [force login](../REST/authUsers.md#force-login-mode) seja usado, e [HTTP request handlers](../WebServer/http-request-handler.md) chamados antes do login. | Nunca atribua o privilégio de bloqueio a uma função, incluindo a função administrativa. |
 
 Ambas as abordagens fecham o acesso por padrão e seguem as mesmas regras de herança e substituição. Um privilégio de bloqueio torna o bloqueio visível no editor; modo restrito não requer privilégio extra.
 
