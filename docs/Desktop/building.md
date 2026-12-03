@@ -463,7 +463,7 @@ Customizing the server-side cache folder name is useful when you run several ide
 
 ## Plugins & components page
 
-On this tab, you set each [**plug-in**](Concepts/plug-ins.md), [**component**](../Project/components.md), and [**module**](#deselecting-modules) that you will use in your stand-alone or client/server application.
+On this tab, you set each [**plug-in**](Concepts/plug-ins.md), [**component**](../Project/components.md), and [**module**](#deselecting-modules) that you will use in your stand-alone or client/server application. You can also check a **Generate SBOM** option to embed a SBOM with your application. 
 
 The page lists the elements loaded by the current 4D application:
 
@@ -498,6 +498,22 @@ The following optional modules can be deselected:
 * **4D Updater**: Controls the [automatic update](#what-is-a-clientserver-application) of client parts and is used by the `SET UPDATE FOLDER` command for [automated server updates](managing-updates.md).
 * **4D Qodly Pro and Data Explorer**: Includes [Qodly Studio and its web renderering features](https://developer.4d.com/qodly/) as well as the [Data Explorer](../Admin/dataExplorer.md). 
 * **Windows App Runtime**: Required for [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering) on Windows.
+
+
+### Generate SBOM
+
+A SBOM (*Software Bill of Materials*) describes in detail all the components that make up your built application: third-party libraries, internal modules, dependencies, source, and relationships between components.
+
+Check the **Generate SBOM** option if you want 4D to generate the a SBOM for your built application. 
+
+4D supports both the [`CycloneDX`](https://cyclonedx.org/specification/overview/) and [`SPDX`](https://spdx.dev/use/specifications/) SBOM formats.
+
+When this option is checked:
+
+- a "SBOM" folder is created inside the Build output folder, containing both CycloneDX and SPDX JSON files (`.json`),
+- all components used by the application are listed in these files along with available information on their origin.
+
+
 
 ## Licenses & Certificate page
 
