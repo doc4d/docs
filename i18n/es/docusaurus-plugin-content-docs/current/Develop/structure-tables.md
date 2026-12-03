@@ -323,7 +323,7 @@ There are two ways to display the **Primary key manager** window:
 
 - From the **Primary key error window**: click on the **Run assistant** button to display the assistant window.
 
-**Note:** The Primary key manager is displayed in Design mode. If the database starts in Application mode, the assistant does not appear right away and you will need to switch to Design mode.
+**Nota:** el gestor de llaves primarias se muestra en modo Diseño. If the database starts in Application mode, the assistant does not appear right away and you will need to switch to Design mode.
 
 - From the **Structure editor**: click on the button in the [toolbar](./structure-editor.md#toolbar) of this window to display the assistant.
 
@@ -350,7 +350,7 @@ For each journaled table that does not have a primary key, the assistant display
 
 - **Use existing field** (only shown for tables with at least one field eligible to be a primary key): designates one of the table fields as the primary key. When you choose this option, the assistant suggests the most appropriate field by default. If you want to use another field or if the assistant fails to identify a particularly suitable field (the assistant displays *Select a field*), click on the second menu in the row to display the list of eligible fields.
 
-- **Create a new field:** creates a new primary key field in the table. This field will have the same characteristics as the one [added by default when a new table is created](#default-primary-key-field). By default, the assistant proposes to create a field of the Longint type, named “ID”. You can modify the name and type of default primary key fields in the [Preferences](../Preferences/structure.md#primary-key). You can also change the name and/or type of the field directly in the Primary key manager window.
+- **Create a new field:** creates a new primary key field in the table. This field will have the same characteristics as the one [added by default when a new table is created](#default-primary-key-field). Por defecto, el asistente propone crear un campo del tipo Longint, llamado “ID”. You can modify the name and type of default primary key fields in the [Preferences](../Preferences/structure.md#primary-key). You can also change the name and/or type of the field directly in the Primary key manager window.
 
 - **Do not log this table:** unchecks the [**Include in Log File**](#include-in-log-file) option for the table. Puede elegir esta opción en el caso de tablas temporales. After you validate this dialog box, a “Warning” status is assigned to the table.
 
