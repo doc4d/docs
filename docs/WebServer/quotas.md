@@ -236,9 +236,9 @@ Usage measures over the last 30 days let you analyze traffic volumes and peaks (
 | `in.requests` | [`nbRequestsPerHour`](../API/QuotaManagerClass.md#nbrequestsperhour), [`nbRequestsPerMin`](../API/QuotaManagerClass.md#nbrequestspermin) |
 | `activeSessionsPeak` | [`nbSessions`](../API/QuotaManagerClass.md#nbsessions) |
 | `activeGuestSessionsPeak` | [`nbGuestSessions`](../API/QuotaManagerClass.md#nbguestsessions) |
-| `in.sessionBytes` | `inBytesPerHourPerSession`, `inBytesPerMinPerSession` |
-| `out.sessionBytes` | `outBytesPerHourPerSession`, `outBytesPerMinPerSession` |
-| `in.sessionRequests` | `nbRequestsPerHourPerSession`, `nbRequestsPerMinPerSession` |
+| `in.sessionBytes` | [`inBytesPerHourPerSession`](../API/QuotaManagerClass.md#inbytesperhourpersession), [`inBytesPerMinPerSession`](../API/QuotaManagerClass.md#inbytesperminpersession) |
+| `out.sessionBytes` | [`outBytesPerHourPerSession`](../API/QuotaManagerClass.md#outbytesperhourpersession), [`outBytesPerMinPerSession`](../API/QuotaManagerClass.md#outbytesperminpersession) |
+| `in.sessionRequests` | [`nbRequestsPerHourPerSession`](../API/QuotaManagerClass.md#nbrequestsperhourpersession), [`nbRequestsPerMinPerSession`](../API/QuotaManagerClass.md#nbrequestsperminpersession) |
 | `peakSessionEntitySetCount` | [`nbEntitySetsPerSession`](../API/QuotaManagerClass.md#nbentitysetspersession) |
 
 The `in.peakMinuteBytes`, `out.peakMinuteBytes` and `in.peakMinuteRequests` values help refine the per-minute quotas.
