@@ -12,6 +12,7 @@ title: リリースノート
 - [ドロップダウンリスト](../FormObjects/dropdownList_Overview.md) の見た目と感覚をより細かく制御できるようになりました:
   - [新しい`popup` および `pull-down` フライアウトオプション](../FormObjects/properties_Display.md#フライアウトモード); 新しい[`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) および [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) コマンドが追加されました。
   - 項目の属性は、例えば`selectable` あるいは `color` などは[プロパティを通してカスタマイズ可能](../FormObjects/dropdownList_Overview.md#オブジェクトエントリで項目をカスタマイズ) になり、Windows (*Fluent UI*) およびmacOS 上でレンダリングされるようになりました。また[`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) および [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties) コマンドにおいて新しい*selectable* 引数がサポートされるようになりました。
+- The automatic object index has been renamed ["Object standard"](../Develop/structure-indexes.md#object-standard-index) to clearly differentiate it from vector indexes available for object fields. The new `Object standard index` constant is available with [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index).
 - New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
 - [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R6): 4D 21 R6 で修正されたバグのリストです)。
 
