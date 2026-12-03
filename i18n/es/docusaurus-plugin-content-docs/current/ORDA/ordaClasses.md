@@ -959,11 +959,6 @@ exposed Function <functionName>
 ```
 
 ```4d
-// declare an exposed MCP function
-exposed MCP Function <functionName>
-```
-
-```4d
 // declarar un alias expuesto
 exposed Alias <attributeName> <targetPath>   
 ```
