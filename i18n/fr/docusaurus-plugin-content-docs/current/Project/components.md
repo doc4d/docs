@@ -364,7 +364,7 @@ Le gestionnaire de dépendances lit le fichier `dependencies.json` de chaque com
 :::note Notes
 
 - Les fichiers `dependencies.json` sont ignorés dans les composants chargés depuis le dossier [**Components**](architecture.md#components).
-- You can retrieve the dependency list ordered for compilation using the [`Project dependencies`](../commands/project-dependencies) command.
+- Vous pouvez récupérer la liste des dépendances ordonnées en vue de la compilation en utilisant la commande [`Project dependencies`](../commands/project-dependencies).
 
 :::
 

@@ -966,11 +966,6 @@ exposed Function <functionName>
 ```
 
 ```4d
-// 公開されたMCP 関数の宣言
-exposed MCP Function <functionName>
-```
-
-```4d
 // 公開されたエイリアスの宣言
 exposed Alias <attributeName> <targetPath>   
 ```

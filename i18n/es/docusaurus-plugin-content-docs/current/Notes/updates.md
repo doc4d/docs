@@ -12,6 +12,7 @@ Lea [**Novedades en 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/), la 
 - More control over [drop-down lists](../FormObjects/dropdownList_Overview.md) look and feel:
   - [new `popup` and `pull-down` flyout options](../FormObjects/properties_Display.md#flyout-mode); new [`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) and [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) commands.
   - item attributes are now [customizable through properties](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries) like `selectable` or `color` and rendered on Windows (*Fluent UI*) and macOS; new *selectable* parameter supported by [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) and [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties).
+- The automatic object index has been renamed ["Object standard"](../Develop/structure-indexes.md#object-standard-index) to clearly differentiate it from vector indexes available for object fields. The new `Object standard index` constant is available with [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index).
 - New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
 - [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/21_R6): lista de todos los bugs que se han corregido en 4D 21 R6.
 
@@ -50,7 +51,7 @@ Lea [**Las novedades en 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/),
 
 :::warning Precisión por defecto de los vectores
 
-In 4D 21 R5 and higher, vectors are created with a [32-bit precision by default](../API/VectorClass.md#4dvectornew). In previous releases, only 64-bit precision was available. If you reopen a project containing vectors created in 4D 21 R5 or later using default precision (or explicitly set to 32-bit) with an ealier version, those vectors will be empty and their values will be lost.
+In 4D 21 R5 and higher, vectors are created with a [32-bit precision by default](../API/VectorClass.md#4dvectornew). En versiones anteriores, solo se disponía de una precisión de 64 bits. If you reopen a project containing vectors created in 4D 21 R5 or later using default precision (or explicitly set to 32-bit) with an ealier version, those vectors will be empty and their values will be lost.
 
 :::
 

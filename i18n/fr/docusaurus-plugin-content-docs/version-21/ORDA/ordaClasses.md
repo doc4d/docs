@@ -1006,7 +1006,7 @@ $status:=$remoteDS.Schools.registerNewStudent($student) // OK
 $id:=$remoteDS.Schools.computeIDNumber() // Erreur "Unknown member method"
 ```
 
-## `onHTTPGet` keyword
+## `onHTTPGet`
 
 Utilisez le mot-clé `onHTTPGet` pour déclarer des fonctions qui peuvent être appelées par des requêtes HTTP utilisant le verbe `GET`. Ces fonctions peuvent renvoyer n'importe quel contenu web, par exemple en utilisant la classe [`4D.OutgoingMessage`](../API/OutgoingMessageClass.md).
 
@@ -1030,9 +1030,9 @@ Le mot-clé `exposed` doit également être ajouté dans ce cas, sinon une erreu
 
 :::caution
 
-`onHTTPGet` lets the function also be called with GET, for example by following a link. Depending on the session cookie's [`SameSite` value](../WebServer/webServerConfig.md#session-cookie-samesite), a link on another website can then send a request that runs in the session of the user logged in to your application.
+`onHTTPGet` permet également d'appeler la fonction via une requête GET, par exemple en cliquant sur un lien. En fonction de la [valeur `SameSite`](../WebServer/webServerConfig.md#session-cookie-samesite) du cookie de session, un lien présent sur un autre site web peut alors envoyer une requête qui s'exécutera dans la session de l'utilisateur connecté à votre application.
 
-Use `onHTTPGet` only for functions that read and return content, such as a file to download, a picture or a report. Do not use `onHTTPGet` for a function that changes anything (i.e. that creates, modifies or deletes data, issues or revokes credentials, sends a message).
+N'utilisez `onHTTPGet` que pour les fonctions qui lisent et renvoient du contenu, comme un fichier à télécharger, une image ou un rapport. N'utilisez pas `onHTTPGet` pour une fonction qui modifie quoi que ce soit (c'est-à-dire qui crée, modifie ou supprime des données, ajoute ou révoque des droits, envoie un message).
 
 :::
 

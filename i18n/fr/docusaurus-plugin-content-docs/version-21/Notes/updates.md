@@ -9,6 +9,17 @@ Lisez [**Les nouveautés de 4D 21**](https://blog.4d.com/fr/whats-new-in-4d-21lt
 
 :::
 
+## 4D 21.3 LTS
+
+#### Points forts
+
+- [**Liste des bugs corrigés**](https://developer.4d.com/FixedBugsList/versions/21.3) : liste de tous les bugs qui ont été corrigés dans 4D 21.3.
+
+#### License Verification and Activation
+
+Starting with 4D 21.3 LTS, an update to a newer build (such as from 21.2 to 21.3) triggers an automatic license verification (similar to what 4D has been doing for Feature Releases for several years).  
+The process requires an internet connection with access to `4d.com` and runs fully automatically for deployment products (such as 4D Server or 4D Desktop), as long as the current license was activated on the current computer. For 4D Developer licenses (provided through the 4D Partner contract), license handling works through your 4D account, as described in the [4D Developer automatic activation](https://blog.4d.com/4d-developer-automatic-activation/) blog post. While you are [signed in](../GettingStarted/Installation.md#sign-in), it works fully automatically. If you are not signed in, you might need to enter your credentials.
+
 ## 4D 21.2 LTS
 
 #### Points forts
@@ -305,22 +316,22 @@ Si vos applications 4D utilisent des connexions TLS, il est recommandé de mettr
 
 ## Tableau des bibliothèques (4D 21 LTS)
 
-| Bibliothèque | Version courante                       | Mise à jour dans 4D | Commentaire                                                                                                                                           |
-| ------------ | -------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BoringSSL    | 9b86817                                | **21**              | Utilisé pour QUIC                                                                                                                                     |
-| CEF          | 7258                                   | **21**              | Chromium 139                                                                                                                                          |
-| Hunspell     | 1.7.2  | 20                  | Utilisé pour la vérification orthographique dans les formulaires 4D et 4D Write Pro                                                                   |
-| ICU          | 77.1                   | **21**              | Cette mise à jour entraîne une reconstruction automatique des index alphanumériques, textes et objets.                                |
-| libldap      | 2.6.10 | **21**              |                                                                                                                                                       |
-| libsasl      | 2.1.28 | 20                  |                                                                                                                                                       |
-| Liblsquic    | 4.2.0  | 20 R10              | Utilisé pour QUIC                                                                                                                                     |
-| Libuv        | 1.51.0 | **21**              | Utilisé pour QUIC                                                                                                                                     |
-| libZip       | 1.11.4 | **21**              | Utilisé par les classes zip, 4D Write Pro, les composants svg et serverNet                                                                            |
-| LZMA         | 5.8.1  | **21**              |                                                                                                                                                       |
-| ngtcp2       | 1.18.0 | **21**              | Utilisé pour QUIC                                                                                                                                     |
-| OpenSSL      | 3.5.7  | **21**              |                                                                                                                                                       |
-| PDFWriter    | 4.7.0  | **21**              | Utilisé pour [`WP Export document`](../WritePro/commands/wp-export-document.md) et [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
-| SpreadJS     | 17.1.0 | 20 R7               | Voir [ce blog post](https://blog.4d.com/4d-view-pro-whats-new-in-4d-20-r7/) pour un aperçu des nouvelles fonctionnalités.             |
-| webKit       | WKWebView                              | 19                  |                                                                                                                                                       |
-| Xerces       | 3.3.0  | **21**              | Utilisé pour les commandes XML                                                                                                                        |
-| Zlib         | 1.3.1  | **21**              |                                                                                                                                                       |
+| Bibliothèque | Version courante                       | Mise à jour dans 4D      | Commentaire                                                                                                                                           |
+| ------------ | -------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BoringSSL    | 9b86817                                | **21**                   | Utilisé pour QUIC                                                                                                                                     |
+| CEF          | 7258                                   | **21**                   | Chromium 139                                                                                                                                          |
+| Hunspell     | 1.7.2  | 20                       | Utilisé pour la vérification orthographique dans les formulaires 4D et 4D Write Pro                                                                   |
+| ICU          | 77.1                   | **21**                   | Cette mise à jour entraîne une reconstruction automatique des index alphanumériques, textes et objets.                                |
+| libldap      | 2.6.10 | **21**                   |                                                                                                                                                       |
+| libsasl      | 2.1.28 | 20                       |                                                                                                                                                       |
+| Liblsquic    | 4.2.0  | 20 R10                   | Utilisé pour QUIC                                                                                                                                     |
+| Libuv        | 1.51.0 | **21**                   | Utilisé pour QUIC                                                                                                                                     |
+| libZip       | 1.11.4 | **21**                   | Utilisé par les classes zip, 4D Write Pro, les composants svg et serverNet                                                                            |
+| LZMA         | 5.8.1  | **21**                   |                                                                                                                                                       |
+| ngtcp2       | 1.18.0 | **21**                   | Utilisé pour QUIC                                                                                                                                     |
+| OpenSSL      | 3.5.10 | **21.3** |                                                                                                                                                       |
+| PDFWriter    | 4.7.0  | **21**                   | Utilisé pour [`WP Export document`](../WritePro/commands/wp-export-document.md) et [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
+| SpreadJS     | 17.1.0 | 20 R7                    | Voir [ce blog post](https://blog.4d.com/4d-view-pro-whats-new-in-4d-20-r7/) pour un aperçu des nouvelles fonctionnalités.             |
+| webKit       | WKWebView                              | 19                       |                                                                                                                                                       |
+| Xerces       | 3.3.0  | **21**                   | Utilisé pour les commandes XML                                                                                                                        |
+| Zlib         | 1.3.1  | **21**                   |                                                                                                                                                       |
