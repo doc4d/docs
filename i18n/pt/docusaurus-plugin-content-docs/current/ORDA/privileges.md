@@ -29,7 +29,7 @@ Permissões controlam o acesso a objetos ou funções de armazenamento de dados.
 
 ## Escopo
 
-As permissões se aplicam a **sessões web e REST**: [requisições REST](../REST/gettingStarted.md), incluindo [páginas Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), [`Open datastore`](../commands/open-datastore) sessões, [sessões MCP](../WebServer/mcp-server.md) e **código 4D executado em um processo web**. Isso inclui [funções expostas](./ordaClasses.md), [HTTP request handlers](../WebServer/http-request-handler.md), o [método de banco de dados On Web Connection](../commands/on-web-connection-database-method), e qualquer código chamado por eles. Por exemplo, uma chamada de função permitida ainda falha se a função ler uma dataclass para a qual a sessão não tem permissão de leitura.
+As permissões se aplicam a **sessões web e REST**: [requisições REST](../REST/gettingStarted.md), incluindo [páginas Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), [`Open datastore`](../commands/open-datastore) sessões, e **código 4D executado em um processo web**. Isso inclui [funções expostas](./ordaClasses.md), [HTTP request handlers](../WebServer/http-request-handler.md), o [método de banco de dados On Web Connection](../commands/on-web-connection-database-method), e qualquer código chamado por eles. Por exemplo, uma chamada de função permitida ainda falha se a função ler uma dataclass para a qual a sessão não tem permissão de leitura.
 
 :::info Exception
 
