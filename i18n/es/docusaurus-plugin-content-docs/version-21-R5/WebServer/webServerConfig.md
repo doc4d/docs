@@ -583,17 +583,17 @@ Hay tres valores disponibles:
 
 #### Incidencia en las funciones expuestas
 
-Any web page open in a user's browser can make that browser send requests to your application. If the user has opened a 4D web session in the same browser, the `SameSite` value determines whether these requests carry the 4D session cookie:
+Toda página web abierta en el navegador de un usuario puede hacer que dicho navegador envíe solicitudes a su aplicación. If the user has opened a 4D web session in the same browser, the `SameSite` value determines whether these requests carry the 4D session cookie:
 
 - con la cookie, la solicitud se ejecuta en la sesión del usuario. This can be intended (from an intranet portal, for example), but a malicious website can use it to act on behalf of the user (cross-site request forgery, CSRF);
 - sin la cookie, la solicitud se ejecuta como invitado.
 
-In both cases, the function is executed only if the privileges of that session allow it.
+En ambos casos, la función solo se ejecuta si los privilegios de esa sesión lo permiten.
 
-| Solicitud procedente de otra página web para                                                                  | "Strict"                 | "Lax"                                                                            | "None"                                                                                 |
-| ------------------------------------------------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| an [exposed](../ORDA/ordaClasses.md#exposed-vs-non-exposed-functions) function (POST only) | Se ejecuta como invitado | Se ejecuta como invitado                                                         | Se ejecuta en la sesión del usuario (formulario, script)            |
-| an exposed [onHTTPGet](../ORDA/ordaClasses.md#onhttpget-keyword) function (GET and POST)   | Se ejecuta como invitado | Runs in the user's session through a link or a redirection; as a guest otherwise | Runs in the user's session (link, redirection, image, form, script) |
+| Solicitud procedente de otra página web para                                                                   | "Strict"                 | "Lax"                                                                                                                    | "None"                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| una función [expuesta](../ORDA/ordaClasses.md#exposed-vs-non-exposed-functions) (solo POST) | Se ejecuta como invitado | Se ejecuta como invitado                                                                                                 | Se ejecuta en la sesión del usuario (formulario, script)                              |
+| una función expuesta [onHTTPGet](../ORDA/ordaClasses.md#onhttpget-keyword) (GET y POST)     | Se ejecuta como invitado | Se ejecuta en la sesión del usuario a través de un enlace o una redirección; en caso contrario, se ejecuta como invitado | Se ejecuta en la sesión del usuario (enlace, redirección, imagen, formulario, script) |
 
 :::note Notas
 
