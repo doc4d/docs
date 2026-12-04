@@ -15,10 +15,10 @@ Lisez [**Les nouveautés de 4D 21**](https://blog.4d.com/fr/whats-new-in-4d-21lt
 
 - [**Liste des bugs corrigés**](https://developer.4d.com/FixedBugsList/versions/21.3) : liste de tous les bugs qui ont été corrigés dans 4D 21.3.
 
-#### License Verification and Activation
+#### Vérification et activation de la licence
 
-Starting with 4D 21.3 LTS, an update to a newer build (such as from 21.2 to 21.3) triggers an automatic license verification (similar to what 4D has been doing for Feature Releases for several years).  
-The process requires an internet connection with access to `4d.com` and runs fully automatically for deployment products (such as 4D Server or 4D Desktop), as long as the current license was activated on the current computer. For 4D Developer licenses (provided through the 4D Partner contract), license handling works through your 4D account, as described in the [4D Developer automatic activation](https://blog.4d.com/4d-developer-automatic-activation/) blog post. While you are [signed in](../GettingStarted/Installation.md#sign-in), it works fully automatically. If you are not signed in, you might need to enter your credentials.
+À partir de la version 4D 21.3 LTS, une mise à jour vers une version plus récente (par exemple, de la version 21.2 à la version 21.3) déclenche une vérification automatique de la licence (à l'instar de ce que 4D fait depuis plusieurs années pour les versions Feature Release).  
+Ce processus nécessite une connexion Internet permettant d'accéder à `4d.com` et s'exécute de manière entièrement automatique pour les produits de déploiement (tels que 4D Server ou 4D Desktop), à condition que la licence en cours de validité ait été activée sur l'ordinateur utilisé. Pour les licences 4D Developer (fournies dans le cadre du contrat de partenariat 4D), la gestion des licences s'effectue via votre compte 4D, comme décrit dans l'article de blog [Activation automatique de 4D Developer](https://blog.4d.com/4d-developer-automatic-activation/). Lorsque vous êtes [connecté](../GettingStarted/Installation.md#sign-in), cela fonctionne de manière entièrement automatique. Si vous n'êtes pas connecté, vous devrez saisir vos identifiants.
 
 ## 4D 21.2 LTS
 

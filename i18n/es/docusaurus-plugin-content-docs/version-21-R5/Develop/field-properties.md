@@ -37,7 +37,7 @@ Para recuperar el nombre de la clase asociada en tiempo de ejecución, utilice l
 
 ### Clase `4D.Vector`
 
-Si asigna `4D.Vector` como la clase de un campo de tipo Object, define un **campo vectorial**. Such fields store embeddings and can be used to query data using AI features. See the [`4D.Vector` class](../API/VectorClass.md) documentation to see how to query with vectors.
+Si asigna `4D.Vector` como la clase de un campo de tipo Object, define un **campo vectorial**. Estos campos almacenan vectores y pueden utilizarse para consultar datos mediante funcionalidades de IA. Consulte la documentación de la [clase `4D.Vector`](../API/VectorClass.md) para ver cómo realizar consultas con vectores.
 
 Note that the [**4D Embedding Studio** component](https://corner.4d.com/component/4d-embedding-studio) can help you configuring and updating your 4D.Vector fields.
 
