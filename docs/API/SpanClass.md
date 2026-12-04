@@ -19,7 +19,7 @@ The `Span` class lets your code end a custom span of the [OpenTelemetry connecto
 
 A span is one timed operation of a trace. A custom span starts when it is created and lasts until its [`.end()`](#end) function is called. Until then, it is the current span of the process: the spans created meanwhile in the process (methods, commands, database calls...) are its children.
 
-If the `Span` object is released before `.end()` is called (for example when the variable that holds it is cleared at the end of the method), the span is ended at that moment.
+If the code does not call `.end()`, the span is ended when the method that created it returns, whatever the categories of the configuration. It is sent with that end time.
 
 When the connector is stopped, `.startSpan()` returns an inert `Span` object: its functions do nothing and raise no error.
 
@@ -41,7 +41,7 @@ When the connector is stopped, `.startSpan()` returns an inert `Span` object: it
 
 The `.end()` function <!-- REF #SpanClass.end().Summary -->ends the span<!-- END REF -->. The span is then sent with the other spans, and the span that was current before it was created becomes the current span of the process again.
 
-Calling `.end()` on a span that is already ended does nothing.
+Calling `.end()` on a span that is already ended does nothing: the span keeps the end time of the first call. This also applies to a span that 4D ended when the method that created it returned.
 
 #### Example
 
@@ -75,7 +75,7 @@ $span.end() // does nothing: the span is already ended
 
 The `.setAttributes()` function <!-- REF #SpanClass.setAttributes().Summary -->adds *attributes* to the span<!-- END REF -->.
 
-In *attributes*, pass an object with one property per attribute. The property name is the attribute name. Its value can be a Text, a Number, a Boolean, or a collection of values of one of these types. Integer numbers are sent as integers. Any other value is sent as its JSON text. An attribute that already exists is replaced.
+In *attributes*, pass an object with one property per attribute. The property name is the attribute name. Its value can be a Text, a Number, a Boolean, or a collection whose elements are all of one of these types (an empty collection is accepted). Integer numbers are sent as integers. Any other value (object, date, null, collection of mixed types...) is ignored without error, and the other attributes of the call are still recorded. An attribute that already exists is replaced.
 
 Unlike [`OpenTelemetry.setAttributes()`](OpenTelemetryClass.md#setattributes), which applies to the current span of the process, this function applies to the span on which it is called, even if it is not the current span.
 

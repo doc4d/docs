@@ -754,16 +754,21 @@ The log configuration file is a `.json` file that must comply with the following
                     }
                 },
                 "exporter": {
-                    "description": "\"otlp\" (default) or \"file\" (OpenTelemetryTraces.jsonl in the Logs folder)",
+                    "description": "\"otlp\" (default) or \"file\" (4DOpenTelemetry.jsonl in the Logs folder, appended to across starts)",
                     "type": "string"
                 },
                 "resourceAttributes": {
-                    "description": "Attributes added to the resource of the traces",
+                    "description": "Attributes added to the resource of the traces (Text, Number or Boolean values), merged with OTEL_RESOURCE_ATTRIBUTES",
                     "type": "object"
                 },
                 "httpBodies": {
                     "description": "Record the bodies of the HTTP requests and responses (default false)",
                     "type": "boolean"
+                },
+                "httpBodyMaxSize": {
+                    "description": "Maximum size in UTF-8 bytes of a recorded body, cut without splitting a character (default 4096, ignored unless httpBodies is true)",
+                    "type": "integer",
+                    "minimum": 1
                 }
             }
         }
@@ -784,7 +789,7 @@ The log configuration file is a `.json` file that must comply with the following
 The `openTelemetry` section starts the [OpenTelemetry connector](opentelemetry.md) before any code runs. It contains:
 
 - `state`: 1 starts the connector, 0 stops it if the file started it,
-- the properties of the configuration object of [`OpenTelemetry.start()`](../API/OpenTelemetryClass.md#start): `endpoint`, `serviceName`, `samplingRatio`, `headers`, `categories`, `exporter`, `resourceAttributes`, and `httpBodies`.
+- the properties of the configuration object of [`OpenTelemetry.start()`](../API/OpenTelemetryClass.md#start): `endpoint`, `serviceName`, `samplingRatio`, `headers`, `categories`, `exporter`, `resourceAttributes`, `httpBodies`, and `httpBodyMaxSize`.
 
 ```json
 {
@@ -799,9 +804,11 @@ The `openTelemetry` section starts the [OpenTelemetry connector](opentelemetry.m
 }
 ```
 
-The values are checked when the connector starts: if a value is wrong (for example a `samplingRatio` of 2), the connector is not started and the error is written in the [diagnostic log](#4ddiagnosticlogtxt). The section is ignored on a remote 4D.
+With `"exporter": "file"`, the spans are written in the `4DOpenTelemetry.jsonl` file of the [Logs folder](../Project/architecture.md#logs), one OTLP JSON object per line. Each start of the connector adds its spans at the end of the file.
 
-The `OTEL_*` environment variables win over the same settings of the section (see [Starting the connector at startup](opentelemetry.md#starting-the-connector-at-startup)).
+The values are checked when the connector starts: if a value of the section or of an [`OTEL_*` environment variable](opentelemetry.md#environment-variables) is wrong (for example a `samplingRatio` of 2), the connector is not started and the error is written in the [diagnostic log](#4ddiagnosticlogtxt). The section is ignored on a remote 4D.
+
+The `OTEL_*` environment variables win over the same settings of the section, and the properties passed by code to [`OpenTelemetry.start()`](../API/OpenTelemetryClass.md#start) win over both. A property that the code omits takes the value of the variable, else of the section, even when the section has `state` 0 (see [Configuration precedence](opentelemetry.md#configuration-precedence)).
 
 - **forceConfiguration**: when the file has `"forceConfiguration": true`, the calls by code are ignored: [`OpenTelemetry.start()`](../API/OpenTelemetryClass.md#start) returns `success` **False** with an error, and [`OpenTelemetry.stop()`](../API/OpenTelemetryClass.md#stop) does nothing.
 - **Load logs configuration file**: on 4D Server, the [Load logs configuration file](../ServerWindow/maintenance.md#load-logs-configuration-file) button of the Maintenance page also applies the `openTelemetry` section. When the logs are stopped from the Maintenance page, the connector is stopped only if the file started it.

@@ -47,7 +47,7 @@ You want to trace the REST requests and the database calls of the application, a
 var $result : Object
 $result:=OpenTelemetry.start({exporter: "file"; categories: {rest: True; database: True}})
 If ($result.success)
-	// the spans are written in the OpenTelemetryTraces.jsonl file of the Logs folder
+	// the spans are written in the 4DOpenTelemetry.jsonl file of the Logs folder
 End if
 ```
 
