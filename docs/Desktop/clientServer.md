@@ -10,9 +10,9 @@ title: Client/Server
 
 - **remote projects** are [.4DProject](Project/architecture.md) files opened by 4D Server and accessed with 4D in remote mode. The server sends a .4dz version of the project ([compressed format](building.md#build-compiled-structure)) to the remote 4D, thus structure files are read-only. This configuration is usually used for application testing.
 
-![](../assets/en/getStart/localremote.png)
+  ![](../assets/en/getStart/localremote.png)
 
-> Connecting to a remote project from the **same machine as 4D Server** allows modifying the project files. This [specific feature](#using-4d-and-4d-server-on-the-same-machine) allows to develop a client/server application in the same context as the deployment context.
+> Connecting to a remote 4D Server project [**from the same machine as the server**](#using-4d-and-4d-server-on-the-same-machine) or [**in development mode**](#development-mode) are specific features allowing you to modify the project files. 
 
 ## Opening a merged client/server application
 
@@ -30,6 +30,7 @@ The first time you connect to a 4D Server project via a remote 4D, you will usua
 To connect remotely to a 4D Server project:
 
 1. Do one of the following:
+
    - Select **Connect to 4D Server** in the Welcome Wizard dialog
    - Select **Open/Remote Project...** from the **File** menu or the **Open** toolbar button.
 
@@ -55,18 +56,6 @@ If the published project is not displayed in the **Available** list, select **Cu
 Once this page assigns a server, clicking the **OK** button will allow you to connect to the server.
 
 Once a connection to the server has been established, the remote project will be listed on the **Recent** tab.
-
-### Updating project files on the server
-
-4D Server automatically creates and sends the remote machines a [.4dz version](building.md#build-compiled-structure) of the *.4DProject* project file (not compressed) in interpreted mode.
-
-- An updated .4dz version of the project is automatically produced when necessary, *i.e.* when the project has been modified and reloaded by 4D Server. The project is reloaded:
-  - automatically, when the 4D Server application window comes to the front of the OS or when the 4D application on the same machine saves a modification (see below).
-  - when the [`RELOAD PROJECT`](../commands/reload-project) command is executed. Calling this command is necessary for example when you have pulled a new version of the project from the source control platform.
-
-### Updating project files on remote machines
-
-When an updated .4dz version of the project has been produced on 4D Server, connected remote 4D machines must log out and reconnect to 4D Server in order to benefit from the updated version.
 
 
 ### Development mode
@@ -110,6 +99,26 @@ This feature is designed for small-size development teams who are used to work o
 [Developing Concurrently on 4D Server in Project Mode](https://blog.4d.com/developing-concurrently-on-4d-server-in-project-mode/)
 
 :::
+
+
+### Force the update of the local resources  
+
+This option causes systematic updating of the local resources on the client machine when it connects. The local resources are the structural information related to the project that are stored on each client machine.
+
+As a rule, updating of the local resources is automatic on the remote machine each time it connects, when the structure of the database has been modified between two connections. Most of the time, this option is unnecessary. Nevertheless, in certain specific cases, it may be necessary to force the update.
+
+
+### Updating project files on the server
+
+4D Server automatically creates and sends the remote machines a [.4dz version](building.md#build-compiled-structure) of the *.4DProject* project file (not compressed) in interpreted mode.
+
+- An updated .4dz version of the project is automatically produced when necessary, *i.e.* when the project has been modified and reloaded by 4D Server. The project is reloaded:
+  - automatically, when the 4D Server application window comes to the front of the OS or when the 4D application on the same machine saves a modification (see below).
+  - when the [`RELOAD PROJECT`](../commands/reload-project) command is executed. Calling this command is necessary for example when you have pulled a new version of the project from the source control platform.
+
+### Updating project files on remote machines
+
+When an updated .4dz version of the project has been produced on 4D Server, connected remote 4D machines must log out and reconnect to 4D Server in order to benefit from the updated version.
 
 
 
@@ -226,48 +235,49 @@ All commands that are likely to generate modal dialog boxes on the server machin
 
 Here is the list of the commands that should NOT be used within stored procedures executed on the server. If one of the following commands is used within a stored procedure, an alert will be displayed indicating that this command cannot be executed on 4D Server. The error #67 is returned; it can be intercepted through a method installed in the [`ON ERR CALL`](../commands/on-err-call) command.
 
-[`ADD RECORD`](../commands/add-record)
-[`APPEND MENU ITEM`](../commands/append-menu-item)
-[`POST OUTSIDE CALL`](../commands/post-outside-call)
-[`CHANGE LICENSES`](../commands/change-licenses)
-[`Count menu items`](../commands/count-menu-items)
-[`Count menus`](../commands/count-menus)
-[`DELETE MENU ITEM`](../commands/delete-menu-item)
-[`DISABLE MENU ITEM`](../commands/disable-menu-item)
-[`DISPLAY SELECTION`](../commands/display-selection)
-[`EDIT ACCESS`](../commands/edit-access)
-[`ENABLE MENU ITEM`](../commands/enable-menu-item)
-[`FILTER EVENT`](../commands/filter-event)
-[`Get menu item`](../commands/get-menu-item)
-[`Get menu item key`](../commands/get-menu-item-key)
-[`Get menu item mark`](../commands/get-menu-item-mark)
-[`Get menu item style`](../commands/get-menu-item-style)
-[`Get menu title`](../commands/get-menu-title)
-[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)
-[`INSERT MENU ITEM`](../commands/insert-menu-item)
-[`Menu selected`](../commands/menu-selected)
-[`MODIFY RECORD`](../commands/modify-record)
-[`MODIFY SELECTION`](../commands/modify-selection)
-[`ON EVENT CALL`](../commands/on-event-call)
-[`QUERY BY EXAMPLE`](../commands/query-by-example)
-[`QR REPORT`](../commands/qr-report)
-[`REMOVE PICTURE FROM LIBRARY`](../commands/remove-picture-from-library)
-[`SET MENU ITEM`](../commands/set-menu-item)
-[`SET MENU ITEM SHORTCUT`](../commands/set-menu-item-shortcut)
-[`SET MENU ITEM MARK`](../commands/set-menu-item-mark)
-[`SET MENU ITEM STYLE`](../commands/set-menu-item-style)
-[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)
-[`SET USER ALIAS`](../commands/set-user-alias)
-[`SHOW MENU BAR`](../commands/show-menu-bar)
+[`ADD RECORD`](../commands/add-record)   
+[`APPEND MENU ITEM`](../commands/append-menu-item)   
+[`POST OUTSIDE CALL`](../commands/post-outside-call)   
+[`CHANGE LICENSES`](../commands/change-licenses)   
+[`Count menu items`](../commands/count-menu-items)   
+[`Count menus`](../commands/count-menus)   
+[`DELETE MENU ITEM`](../commands/delete-menu-item)   
+[`DISABLE MENU ITEM`](../commands/disable-menu-item)   
+[`DISPLAY SELECTION`](../commands/display-selection)   
+[`EDIT ACCESS`](../commands/edit-access)   
+[`ENABLE MENU ITEM`](../commands/enable-menu-item)   
+[`FILTER EVENT`](../commands/filter-event)   
+[`Get menu item`](../commands/get-menu-item)   
+[`Get menu item key`](../commands/get-menu-item-key)   
+[`Get menu item mark`](../commands/get-menu-item-mark)   
+[`Get menu item style`](../commands/get-menu-item-style)   
+[`Get menu title`](../commands/get-menu-title)   
+[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)  
+[`INSERT MENU ITEM`](../commands/insert-menu-item)   
+[`Menu selected`](../commands/menu-selected)   
+[`MODIFY RECORD`](../commands/modify-record)   
+[`MODIFY SELECTION`](../commands/modify-selection)   
+[`ON EVENT CALL`](../commands/on-event-call)   
+[`QUERY BY EXAMPLE`](../commands/query-by-example)  
+[`QR REPORT`](../commands/qr-report)   
+[`REMOVE PICTURE FROM LIBRARY`](../commands/remove-picture-from-library)  
+[`SET MENU ITEM`](../commands/set-menu-item)   
+[`SET MENU ITEM SHORTCUT`](../commands/set-menu-item-shortcut)   
+[`SET MENU ITEM MARK`](../commands/set-menu-item-mark)  
+[`SET MENU ITEM STYLE`](../commands/set-menu-item-style)   
+[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)   
+[`SET USER ALIAS`](../commands/set-user-alias)   
+[`SHOW MENU BAR`](../commands/show-menu-bar)   
 
-Commands with no effect on the server
+#### Commands with no effect on the server 
+
 The following commands have no effect when they are executed within a stored procedure on the server. No specific error code is returned.
 
-[`GRAPH`](../commands/graph)
-[`MESSAGES OFF`](../commands/messages-off)
-[`MESSAGES ON`](../commands/messages-on)
-[`SET MENU BAR`](../commands/set-menu-bar)
-[`SHOW TOOL BAR`](../commands/show-tool-bar)
+[`GRAPH`](../commands/graph)   
+[`MESSAGES OFF`](../commands/messages-off)   
+[`MESSAGES ON`](../commands/messages-on)   
+[`SET MENU BAR`](../commands/set-menu-bar)   
+[`SHOW TOOL BAR`](../commands/show-tool-bar)   
 
 #### How to Start a Stored Procedure  
 
@@ -417,7 +427,7 @@ Each client has a local copy of this folder. The contents of the local folder ar
 Moreover, client machines can be dynamically "notified" during a session when the contents of the **Resources** folder of the server application are modified by a developer. This notification can be triggered:
 
 - either automatically by the server, two minutes after the last modification made by a client (this delay helps to avoid inopportune notification in the case where numerous files are being copied).
-- or manually via the **Notify clients** command in the action menu of the [**Resources explorer**][Using the Resources explorer](https://doc.4d.com/4Dv20/4D/20.2/Using-the-Resources-explorer.300-6750254.en.html) on the Toolbox of the client machine at the origin of the modification.
+- or manually via the **Notify clients** command in the action menu of the [**Resources explorer**](https://doc.4d.com/4Dv20/4D/20.2/Using-the-Resources-explorer.300-6750254.en.html) on the Toolbox of the client machine at the origin of the modification.
 - or by programming, via a [`NOTIFY RESOURCES FOLDER MODIFICATION`](../commands/notify-resources-folder-notification) command. This command is useful when the contents of the **Resources** folder are modified on the server machine via a stored procedure.
 
 On the client side, the way the notification of any modifications will be handled depending on the [**Update "Resources" folder during a session**](../settings/client-server.md#update-resources-folder-during-a-session) setting value. This can also be set individually via the [`Auto synchro resources folder` selector of the `SET DATABASE PARAMETER`](../commands/set-database-parameter#auto-synchro-resources-folder-48) command. Three choices are available: **no synchronization**, **auto synchronization** or **ask**. For more information, please refer to the [**Network and Client-Server options** section](../settings/client-server.md#update-resources-folder-during-a-session).
