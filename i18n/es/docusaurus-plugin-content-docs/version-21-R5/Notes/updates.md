@@ -15,7 +15,7 @@ Lea [**Las novedades en 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/),
 - 4D.Vector fields: [new specific icon](../Develop/field-properties.md#4dvector-class) and new [dedicated index types](../Develop/structure-indexes.md#vector-index).
 - Support of vector indexes in [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index) 4D language commands.
 - Nueva función [dataClass.getIndexes()](../API/DataClassClass.md#getindexes).
-- New [`.precision` property](../API/VectorClass.md#precision) in `4D.Vector` class objects.
+- Nueva [propiedad `.precision`](../API/VectorClass.md#precision) en los objetos de la clase `4D.Vector`.
 - Acceso directo a la [plataforma 4D Corner](https://corner.4d.com/) desde el [gestor de dependencias](../Project/components.md#using-4d-corner).
 - Nueva propiedad [`WebServer.quotas`](../API/WebServerClass.md#quotas) y clase [`4D.QuotaManager`](../API/QuotaManagerClass.md) mejorada para configurar [las cuotas del servidor web](../WebServer/quotas.md).
 - Text Area and Input objects: New [top padding](../FormObjects/properties_CoordinatesAndSizing.md#top-padding), [bottom padding](../FormObjects/properties_CoordinatesAndSizing.md#bottom-padding), [left padding](../FormObjects/properties_CoordinatesAndSizing.md#left-padding), [right padding](../FormObjects/properties_CoordinatesAndSizing.md#right-padding) with related [CSS support](../FormEditor/createStylesheet.md#attribute-mapping). Soporte de [alineación vertical](../FormObjects/properties_Text.md#vertical-alignment).
@@ -33,7 +33,7 @@ Lea [**Las novedades en 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/),
 
 :::warning Precisión por defecto de los vectores
 
-In 4D 21 R5 and higher, vectors are created with a [32-bit precision by default](../API/VectorClass.md#4dvectornew). En versiones anteriores, solo se disponía de una precisión de 64 bits. If you reopen a project containing vectors created in 4D 21 R5 or later using default precision (or explicitly set to 32-bit) with an ealier version, those vectors will be empty and their values will be lost.
+En 4D 21 R5 y versiones posteriores, los vectores se crean con una [precisión de 32 bits por defecto](../API/VectorClass.md#4dvectornew). En versiones anteriores, solo se disponía de una precisión de 64 bits. If you reopen a project containing vectors created in 4D 21 R5 or later using default precision (or explicitly set to 32-bit) with an ealier version, those vectors will be empty and their values will be lost.
 
 :::
 
