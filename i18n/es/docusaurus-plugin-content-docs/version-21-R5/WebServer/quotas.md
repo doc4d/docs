@@ -106,7 +106,7 @@ Si se supera una cuota de bytes de salida mientras se envía una respuesta, se i
 
 Las cuotas de limitación de velocidad utilizan intervalos de tiempo fijos. Cuando se alcanza una cuota, las solicitudes posteriores se rechazan hasta el fin de la ventana actual de un minuto o de una hora. La respuesta **HTTP 429 Too Many Requests** incluye un encabezado `Retry-After` que indica el tiempo que hay que esperar antes de enviar otra solicitud.
 
-When one of concurrent quotas (`nbSessions`, `nbGuestSessions`, and `nbEntitySetsPerSession`) is reached, the response includes an empty `Retry-After` header until the quota is no longer reached.
+Cuando se alcanza las quotas simultáneas (`nbSessions`, `nbGuestSessions` y `nbEntitySetsPerSession`), la respuesta incluye un encabezado `Retry-After` vacío hasta que no se supere dicho límite.
 
 Las cuotas de bytes de entrada se aplican a todos los datos recibidos en una solicitud, incluidos sus encabezados y su cuerpo. Los límites de bytes de salida se calculan en función del tamaño de la respuesta sin comprimir, independientemente de la configuración de compresión del servidor web.
 
