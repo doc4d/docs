@@ -13,12 +13,12 @@ title: リリースノート
 
 #### ハイライト
 
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21.3): 4D 21.3 で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/2026/229/release-note-version-21/))。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21.3): 4D 21.3 で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
-#### License Verification and Activation
+#### ライセンスの検証とアクティベーション
 
-Starting with 4D 21.3 LTS, an update to a newer build (such as from 21.2 to 21.3) triggers an automatic license verification (similar to what 4D has been doing for Feature Releases for several years).  
-The process requires an internet connection with access to `4d.com` and runs fully automatically for deployment products (such as 4D Server or 4D Desktop), as long as the current license was activated on the current computer. For 4D Developer licenses (provided through the 4D Partner contract), license handling works through your 4D account, as described in the [4D Developer automatic activation](https://blog.4d.com/4d-developer-automatic-activation/) blog post. While you are [signed in](../GettingStarted/Installation.md#sign-in), it works fully automatically. If you are not signed in, you might need to enter your credentials.
+4D 21.3 LTS 以降、より新しいビルドへのアップデート(例えば21.2 から21.3 など)は、自動ライセンス検証をトリガーします(ここ何年も4D がR リリースに対して行ってきたことと似ています)。  
+このプロセスは `4d.com` へのアクセスが可能なインターネット接続を必要とし、配布された製品環境(4D Server や 4D Desktop など)内では、カレントのライセンスがカレントのコンピューターに対して有効化されている限りは完全に自動的に実行されます。 (4D パートナー契約を通して提供される)4D Developer ライセンスに対しては、ライセンス管理は4D アカウントを通して行われます。詳細は[4D Developer 自動アクティベーション](https://blog.4d.com/4d-developer-automatic-activation/) のblog 記事内にまとめられています。[ログイン](../GettingStarted/Installation.md#ログイン) している場合、これは完全に自動に動作します。ログインしていない場合、ログイン情報を入力する必要がある場合があります。
 
 ## 4D 21.2 LTS
 
