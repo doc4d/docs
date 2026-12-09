@@ -8,7 +8,7 @@ This section describes specificities and features related to the development of 
 
 :::info
 
-See also [ORDA optimizations](../ORDA/client-server-optimization.md) for client/server applications.   
+See also [ORDA client/server optimizations](../ORDA/client-server-optimization.md).   
 
 :::
 
