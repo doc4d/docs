@@ -28,29 +28,41 @@ Some data is also collected at regular intervals.
 
 |Data|Type|Notes|
 |---|----|---|
-| appServer | Object | Object containing application server information |
-| appServer.hits | Number | Number of requests from internal processes  |
-| appServer.bytesIn | Number | Bytes received by internal processes  |
-| appServer.bytesOut | Number | Bytes sent by internal processes   |
-| appServer.executionTime | Number | CPU execution time for internal processes  |
 |cacheMissBytes|Object|Number of bytes missed from cache |
 |cacheMissCount|Object|Number of reads missed in the cache |
 |cacheReadBytes|Object|Number of bytes read from cache|
 |cacheReadCount|Object|Number of reads in the cache |
 |classUsage|Object|Number of instances of certain language classes|
 |connectionSystems|Collection|Client OS without the build number (in parenthesis) and number of clients using it|
+|databases[].appServer | Object | Object containing application server information |
+|databases[].appServer.hits | Number | Number of requests from internal processes  |
+|databases[].appServer.bytesIn | Number | Bytes received by internal processes  |
+|databases[].appServer.bytesOut | Number | Bytes sent by internal processes   |
+|databases[].appServer.executionTime | Number | Execution time of the requests from internal processes, in milliseconds (elapsed time) |
 |databases[].backupSettings|Object|Current backup settings values|
 |databases[].cacheSize|Number|Cache size in bytes|
 |databases[].compatibilitySettings|Object|Enabled Compatibility settings|
+|databases[].dbServer | Object | Object containing DB4D server information |
+|databases[].dbServer.hits | Number | Number of requests from internal processes |
+|databases[].dbServer.bytesIn | Number | Bytes received by internal processes  |
+|databases[].dbServer.bytesOut | Number | Bytes sent by internal processes  |
+|databases[].dbServer.executionTime | Number | Execution time of the requests from internal processes, in milliseconds (elapsed time) |
 |databases[].externalDatastoreOpened|Number|Number of calls to `Open datastore`|
 |databases[].fluentUI|Boolean|True if Use Fluent UI on Windows setting is checked|
 |databases[].flushCacheInterval|Number|Defined time period between each automatic saving of the data cache|
 |databases[].id|Number|Database ID|
 |databases[].internalDatastoreOpened|Number|Number of times the datastore is opened by an external server|
 |databases[].maxConcurrent4DClients|Number|Maximum number of simultaneous 4D Client sessions (using a 4D Client license) over the collection interval |
+|databases[].maxConcurrentMcpSessions|Number|Maximum number of simultaneous MCP sessions over the collection interval (0 if no MCP session was opened). MCP sessions are not counted in `maxConcurrentRestSessions` and `maxConcurrentWebSessions`|
 |databases[].maxConcurrentRestSessions|Number|Maximum number of simultaneous REST sessions over the collection interval|
 |databases[].maxConcurrentWebSessions|Number|Maximum number of simultaneous Web sessions (4DACTION and SOAP) over the collection interval|
-|databases[].maximum4DClientConnections|Number|Maximum number of 4D Client connections to the server |
+|databases[].maximum4DClientConnections|Number|Maximum number of connections to the server: 4D Client connections, and web, REST, and MCP sessions |
+|databases[].mcpServer | Object | Object containing MCP server information. Only written once the MCP server URLs have received a request during the collection interval, like `restServer`. Its counters include the requests received on these URLs while the MCP server is not running |
+|databases[].mcpServer.hits | Number | Number of hits (HTTP requests) on the MCP server URLs (`/mcp`, URLs under `/mcp/`, and the OAuth endpoints of the MCP server), refused requests included |
+|databases[].mcpServer.bytesIn | Number | Bytes received by the MCP server |
+|databases[].mcpServer.bytesOut | Number | Bytes sent by the MCP server |
+|databases[].mcpServer.executionTime | Number | Execution time of the requests to the MCP server, in milliseconds (elapsed time, including the execution of the tools they call) |
+|databases[].mcpServerStarted|Boolean|True if the MCP server was running at any time during the collection interval|
 |databases[].numberOfDistinctClients|Number|Distinct count of client persistent UUID seen over collection interval|
 |databases[].numberOfFields|Number|Number of fields|
 |databases[].numberOfKeepRecordSyncInfo|Number|Number of tables with the "Enable Replication" option checked|
@@ -61,24 +73,44 @@ Some data is also collected at regular intervals.
 |databases[].remoteDebugger4DRemoteAttachments|Number|Number of attachments to the remote debugger from a remote 4D|
 |databases[].remoteDebuggerQodlyAttachments|Number|Number of attachments to the remote debugger from Qodly|
 |databases[].remoteDebuggerVSCodeAttachments|Number|Number of attachments to the remote debugger from VS Code|
+|databases[].restServer | Object | Object containing REST server information |
+|databases[].restServer.hits | Number | Number of hits on the REST server  |
+|databases[].restServer.bytesIn | Number | Bytes received by the REST server   |
+|databases[].restServer.bytesOut | Number | Bytes sent by the REST server  |
+|databases[].restServer.executionTime | Number | Execution time of the requests to the REST server, in milliseconds (elapsed time) |
 |databases[].sdi|Boolean|True if Use SDI mode on Windows setting is checked|
+|databases[].soapServer | Object | Object containing SOAP server information |
+|databases[].soapServer.hits | Number | Number of hits on the SOAP server  |
+|databases[].soapServer.bytesIn | Number | Bytes received by the SOAP server  |
+|databases[].soapServer.bytesOut | Number | Bytes sent by the SOAP server  |
+|databases[].soapServer.executionTime | Number | Execution time of the requests to the SOAP server, in milliseconds (elapsed time) |
+|databases[].sqlServer | Object | Object containing SQL server information |
+|databases[].sqlServer.hits | Number | Number of SQL queries executed  |
+|databases[].sqlServer.bytesIn | Number | Bytes received by the SQL engine  |
+|databases[].sqlServer.bytesOut | Number | Bytes sent by the SQL engine  |
+|databases[].sqlServer.executionTime | Number | Execution time of the SQL queries, in milliseconds (elapsed time) |
 |databases[].structureHash|Text||
 |databases[].uniqueID|Text (hashed string)|Unique id associated to the database (*Polynomial Rolling hash of the database name*)|
 |databases[].uptime|Number|Time elapsed (in seconds) between two collection events|
 |databases[].uuid|Text|Database UUID|
 |databases[].webIPAddressesNumber|Number|Number of different IP addresses that made a request to 4D Server |
-|databases[].webMaxScalableSessions|Number|Maximum number of scalable sessions on the server |
+|databases[].webMaxScalableSessions|Number|Maximum number of scalable sessions on the server, all kinds included (web, REST, and MCP sessions) |
 |databases[].webScalableSessions|Boolean|True if scalable sessions are activated |
+|databases[].webServer | Object | Object containing Web server information|
+|databases[].webServer.hits | Number | Number of hits on the Web server  |
+|databases[].webServer.bytesIn | Number | Bytes received by the Web server  |
+|databases[].webServer.bytesOut | Number | Bytes sent by the Web server   |
+|databases[].webServer.executionTime | Number | Execution time of the requests to the Web server, in milliseconds (elapsed time) |
+|databases[].webStaticServer | Object | Object containing the static Web server information |
+|databases[].webStaticServer.hits | Number | Number of hits on the static Web server   |
+|databases[].webStaticServer.bytesIn | Number | Bytes received by the static Web server   |
+|databases[].webStaticServer.bytesOut | Number | Bytes sent by the static Web server  |
+|databases[].webStaticServer.executionTime | Number | Execution time of the requests to the static Web server, in milliseconds (elapsed time) |
 |dataSegment1.diskReadBytes|Object|Number of bytes read in the data file |
 |dataSegment1.diskReadCount|Object|Number of reads in the data file |
 |dataSegment1.diskWriteBytes|Object|Number of bytes written in the data file |
 |dataSegment1.diskWriteCount|Object|Number of writes in the data file |
 |dataSize|Number|Data file size in bytes|
-| dbServer | Object | Object containing DB4D server information |
-| dbServer.hits | Number | Number of requests from internal processes |
-| dbServer.bytesIn | Number | Bytes received by internal processes  |
-| dbServer.bytesOut | Number | Bytes sent by internal processes  |
-| dbServer.executionTime | Number | CPU execution time for internal processes |
 |encryptedConnections|Boolean|True if client/server connections are encrypted|
 |externalPHP|Boolean|True if the client performs a call to `PHP execute` and uses its own version of php |
 |general.buildNumber|Number|Build number of the 4D application|
@@ -114,36 +146,15 @@ Some data is also collected at regular intervals.
 |phpCall|Number|Number of calls to `PHP execute` |
 |plugins|Collection|List of loaded plugins|
 |QueryBySQL|Number|Number of calls to `QUERY BY SQL`|
-| restServer | Object | Object containing REST server information |
-| restServer.bytesIn | Number | Bytes received by the REST server   |
-| restServer.bytesOut | Number | Bytes sent by the REST server  |
-| restServer.hits | Number | Number of hits on the REST server  |
-| restServer.executionTime | Number | CPU execution time for  the REST WEB server  |
-| soapServer | Object | Object containing SOAP server information |
-| soapServer.bytesIn | Number | Bytes received by the SOAP server  |
-| soapServer.bytesOut | Number | Bytes sent by the SOAP server  |
-| soapServer.hits | Number | Number of hits on the SOAP server  |
-| soapServer.executionTime | Number | CPU execution time for the SOAP server |
 |SQLBeginEndStatement|Number|Number of uses of `Begin SQL` / `End SQL`|
 |SQLLoginInternal|Number|Number of calls to `SQL LOGIN` using SQL_INTERNAL|
-| sqlServer | Object | Object containing SQL server information |
-| sqlServer.hits | Number | Number of SQL queries executed  |
-| sqlServer.bytesIn | Number | Bytes received by the SQL engine  |
-| sqlServer.bytesOut | Number | Bytes sent by the SQL engine  |
-| sqlServer.executionTime | Number | CPU execution time for SQL queries |
 |usingQUICNetworkLayer|Boolean|True if the database uses the QUIC network layer|
-| totalExecutionTime | Number | Total CPU execution time: sum of all request types |
-| totalRequests | Number | Total requests: sum of web, REST, SOAP, SQL, and internal traffic  |
-| webServer | Object | Object containing Web server information|
-| webServer.bytesIn | Number | Bytes received by the Web server  |
-| webServer.bytesOut | Number | Bytes sent by the Web server   |
-| webServer.hits | Number | Number of hits on the Web server  |
-| webServer.executionTime | Number | CPU execution time for the Web server   |
-| webStaticServer | Object | Object containing the static Web server information |
-| webStaticServer.bytesIn | Number | Bytes received by the static Web server   |
-| webStaticServer.bytesOut | Number | Bytes sent by the static Web server  |
-| webStaticServer.hits | Number | Number of hits on the static Web server   |
-| webStaticServer.executionTime | Number | CPU execution time for the static Web server  |
+
+:::note MCP server items
+
+The MCP server items let 4D tell apart applications where the MCP server is off (`mcpServerStarted` is False), on but unused (`mcpServerStarted` is True, no `mcpServer` object), and used (`maxConcurrentMcpSessions` is 1 or more). Requests received by the MCP server, including the ones it refuses, are counted only in the `mcpServer` counters, not in the counters of the other servers. No information about the MCP tools, their calls, or the MCP clients is collected.
+
+:::
 
 
 
@@ -167,4 +178,4 @@ The file is sent to the following server address: `https://dcollector.4d.com` (i
 
 You can disable the automatic data collection in [client/server built applications](../Desktop/building.md#clientserver-page).
 
-To disable the collection, pass the value **False** to the [`ServerDataCollection`](https://doc.4d.com/4Dv20/4D/20/ServerDataCollection.300-6335775.en.html) key in the `buildApp.4DSettings` file, used to build the client/server application.
+To disable the collection, pass the value **False** to the [`ServerDataCollection`](../BuildApplication/client-server.md#serverdatacollection) key in the `buildApp.4DSettings` file, used to build the client/server application.
