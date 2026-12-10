@@ -1006,7 +1006,7 @@ $status:=$remoteDS.Schools.registerNewStudent($student) // OK
 $id:=$remoteDS.Schools.computeIDNumber() // Error "Unknown member method"
 ```
 
-## Palabra clave onHTTPGet
+## Palabra clave `onHTTPGet`
 
 Utilice la palabra clave `onHTTPGet` para declarar funciones que pueden ser llamadas a través de peticiones HTTP utilizando el verbo `GET`. Estas funciones pueden devolver cualquier contenido web, por ejemplo utilizando la clase [`4D.OutgoingMessage`](../API/OutgoingMessageClass.md).
 
@@ -1030,7 +1030,9 @@ En este caso también debe añadirse la palabra clave `exposed`, de lo contrario
 
 :::caution
 
-Como este tipo de llamada es una acción que se ofrece fácilmente, el desarrollador debe asegurarse de que no se realiza ninguna acción sensible en dichas funciones.
+`onHTTPGet` permite que la función también sea llamada con GET, por ejemplo siguiendo un enlace. Depending on the session cookie's [`SameSite` value](../WebServer/webServerConfig.md#session-cookie-samesite), a link on another website can then send a request that runs in the session of the user logged in to your application.
+
+Utilice `onHTTPGet` sólo para funciones que leen y devuelvan contenidos, como un archivo para descargar, una imagen o un informe. No utilices `onHTTPGet` para una función que realice cambios de ningún tipo (es decir, que cree, modifique o elimine datos, emita o revoque credenciales, o envíe un mensaje).
 
 :::
 

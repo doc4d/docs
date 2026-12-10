@@ -23,7 +23,7 @@ Session objects are returned by the [`Session`](../commands/session) command. Th
 
 The following types of sessions are supported by this class:
 
-- [**Web user sessions**](WebServer/sessions.md): Web user sessions are available when [scalable sessions are enabled in your project](WebServer/sessions.md#enabling-web-sessions). They are used for Web connections (including REST access), and are controlled by assigned [privileges](../ORDA/privileges.md).
+- [**Web user sessions**](../WebServer/sessions.md): Web user sessions are available when [scalable sessions are enabled in your project](../WebServer/sessions.md#enabling-web-sessions). They are used for Web connections (including REST access), and are controlled by assigned [privileges](../ORDA/privileges.md).
 - [**Remote user sessions**](../Desktop/sessions.md#remote-user-sessions): In client/server applications, remote users have their own sessions, managed from the client and from the server.
 - [**Stored procedures sessions**](../Desktop/sessions.md#stored-procedure-sessions): Virtual user session for all stored procedures executed on the server.
 - [**Standalone sessions**](../Desktop/sessions.md#standalone-sessions): Local session object returned in single-user application (useful in development and test phases of client/server applications). 
@@ -747,10 +747,10 @@ The following properties of the `4D.QuotaManager` object are available for the s
 
 |Property||Type|Writable|Description|
 |---|---|---|---|---|
-|[nbEntitySets](./QuotaManagerClass.md#nbentitysets)||Integer|yes|Maximum allowed number of entity sets in server's memory. *Undefined* = no quotas applied|
+|[nbEntitySets](./QuotaManagerClass.md#nbentitysets)||Integer|yes|Maximum allowed number of entity sets in server memory. *Undefined* = no quotas applied|
 |[defaultEntitySetTimeout](./QuotaManagerClass.md#defaultentitysettimeout) ||Integer|yes|Default inactivity timeout for entity sets in memory (seconds)|
 |[maxEntitySetTimeout](./QuotaManagerClass.md#maxentitysettimeout) ||Integer|yes|Maximum inactivity timeout for entity sets in memory (seconds)|
-|currentValues||Object|no||
+|[currentValues](./QuotaManagerClass.md#currentvalues)||Object|no|Current usage values reported for the session.|
 ||nbEntitySets|Integer|no|Number of entity sets currently in memory. *Undefined* = no entity set in memory|
 
 When you modify a value, it is immediately taken into account by the server (no need to restart) and will be applied to further REST requests. 
@@ -774,7 +774,8 @@ Session.quotas.nbEntitySets:=50
 
 #### See also
 
-[QuotaManager class](./QuotaManagerClass.md)
+[QuotaManager class](./QuotaManagerClass.md)<br/>
+[Web server quotas](../WebServer/quotas.md)
 
 
 

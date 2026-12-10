@@ -27,7 +27,7 @@ La liste fournit les informations suivantes :
 - **Date de connexion** : date et heure auxquelles la session a été établie.
 - **Temps CPU** : temps CPU consommé par la session depuis sa création.
 - **Activité** : pourcentage de l'activité du serveur actuellement consacré à la session (valeur dynamique).
-- **Statut** : statut de la session. Les sessions client peuvent être **Online**, **[Sleeping](../Desktop/clientServer.md#management-of-sleeping-client-sessions)** ou **[Unreachable](../Desktop/clientServer.md#management-of-unreachable-peer)**. Les sessions Web, REST et SOAP ont toujours le statut **Online**.
+- **Statut** : statut de la session. Les sessions client peuvent être **Online**, **[Sleeping](#management-of-sleeping-client-sessions)** ou **[Unreachable](#management-of-unreachable-peer)**. Les sessions Web, REST et SOAP ont toujours le statut **Online**.
 
 Des informations supplémentaires sont disponibles dans le volet de détails lorsqu'une session est sélectionnée.
 
@@ -185,5 +185,5 @@ Un délai d'expiration de la session QUIC est automatiquement utilisé pour gér
 - Si la connexion n'est pas rétablie avant l'expiration du délai de la session QUIC, celle-ci est fermée.
   - Dans le cas d'une session distante fermée depuis le serveur, une ligne de warning est enregistrée dans le [journal de diagnostic](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt).
   - Dans le cas d'une session serveur fermée à partir d'une machine distante, une boîte de dialogue d'avertissement est affichée afin que l'utilisateur puisse redémarrer l'application distante ou quitter :  
-    ![](../assets/en/Desktop/remote-not-responding.png)
+  ![](../assets/en/Desktop/remote-not-responding.png)
 

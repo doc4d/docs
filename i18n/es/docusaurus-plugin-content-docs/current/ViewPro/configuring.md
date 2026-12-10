@@ -332,16 +332,16 @@ Los atributos de orientación se utilizan para especificar la dirección del dis
 
 Los atributos página se utilizan para especificar la configuración general de impresión del documento.
 
-| Propiedad       | Tipo         | Descripción                                                                                                                                                                                                                                                                |
-| --------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| blackAndWhite   | boolean      | Impresión sólo en blanco y negro. <p>Valor por defecto = false</p><p>**Nota**: este atributo no afecta a los archivos PDF. Se mantienen los colores en los PDF.</p>                                        |
-| centering       | entero largo | Como se centran los contenidos en la página impresa. Valores disponibles: `vk print centering both`, `vk print centering horizontal`, `vk print centering none` (por defecto), `vk print centering vertical`            |
-| firstPageNumber | entero largo | El número de página a imprimir en la primera página. Valor por defecto = 1                                                                                                                                                                                 |
-| pageOrder       | entero largo | Las páginas del pedido se imprimen. Valores disponibles: `vk print page order auto` (por defecto), `vk print page order down then over`, `vk print page order over then down`.                          |
-| pageRange       | text         | El rango de páginas a imprimir                                                                                                                                                                                                                                             |
-| qualityFactor   | entero largo | El factor de calidad para la impresión (1 - 8).  Cuanto mayor sea el factor de calidad, mejor será la calidad de impresión, sin embargo, el rendimiento de impresión puede verse afectado. <p>Valor por defecto = 2</p> |
-| useMax          | boolean      | Sólo se imprimen columnas y líneas con datos.<p>Valor predeterminado = true</p>                                                                                                                                                                            |
-| zoomFactor      | real         | La cantidad para ampliar o reducir la página impresa.<p>Valor predeterminado = 1</p>                                                                                                                                                                       |
+| Propiedad       | Tipo         | Descripción                                                                                                                                                                                                                                                            |
+| --------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| blackAndWhite   | boolean      | Impresión sólo en blanco y negro. <p>Valor por defecto = false</p><p>**Nota**: este atributo no afecta a los archivos PDF. Se mantienen los colores en los PDF.</p>                                    |
+| centering       | entero largo | Como se centran los contenidos en la página impresa. Valores disponibles: `vk print centering both`, `vk print centering horizontal`, `vk print centering none` (por defecto), `vk print centering vertical`        |
+| firstPageNumber | entero largo | El número de página a imprimir en la primera página. Valor por defecto = 1                                                                                                                                                                             |
+| pageOrder       | entero largo | Las páginas del pedido se imprimen. Valores disponibles: `vk print page order auto` (por defecto), `vk print page order down then over`, `vk print page order over then down`.                      |
+| pageRange       | text         | El rango de páginas a imprimir                                                                                                                                                                                                                                         |
+| qualityFactor   | entero largo | El factor de calidad para la impresión (1 - 8).  Cuanto mayor sea el factor de calidad, mejor será la calidad de impresión, aunque el rendimiento de la impresión puede verse afectado.<p>Valor por defecto = 2</p> |
+| useMax          | boolean      | Sólo se imprimen columnas y líneas con datos.<p>Valor por defecto = true</p>                                                                                                                                                                           |
+| zoomFactor      | real         | La cantidad para ampliar o reducir la página impresa.<p>Valor por defecto = 1</p>                                                                                                                                                                      |
 
 ### Tamaño del papel
 
@@ -402,7 +402,7 @@ Los atributos de marca de agua se utilizan para superponer texto o una imagen en
 
 \* Si utiliza el tipo texto, pase la ruta de archivo (absoluta o relativa) de la imagen. Si pasa una ruta relativa, el archivo debe estar situado junto al archivo de estructura de la base de datos. En Windows, la extensión del archivo debe ser indicada. No importa el tipo utilizado para establecer una imagen, la imagen en sí (no una referencia) se almacena en el área de 4D View Pro y es devuelta por [VP Get print info](commands/vp-get-print-info.md).
 
-## Style Objects {#style-objects} {#style-objects}
+## Style Objects {#style-objects}
 
 Los objetos de estilo y las hojas de estilo de 4D View Pro le permiten controlar los aspectos gráficos y el aspecto de sus documentos 4D View Pro.
 

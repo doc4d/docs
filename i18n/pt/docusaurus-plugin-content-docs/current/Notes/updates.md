@@ -3,6 +3,24 @@ id: updates
 title: Notas de lançamento
 ---
 
+## 4D 21 R6
+
+Leia [**O que há de novo no 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/), o post do blog que lista todos os novos recursos e aprimoramentos em 4D 21 R6.
+
+#### Destaques
+
+- Mais controle sobre a aparência e o comportamento de [listas suspensas](../FormObjects/dropdownList_Overview.md):
+    - [novas opções de flyout `popup` e `pull-down`](../FormObjects/properties_Display.md#flyout-mode); novos comandos [`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) e [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode).
+    - atributos de itens agora são [personalizáveis por propriedades](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries) como `selectable` ou `color` e renderizados no Windows (*Fluent UI*) e macOS; novo parâmetro *selectable* suportado pelos comandos [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) e [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties).
+- O índice automático de objeto foi renomeado para ["Object standard"](../Develop/structure-indexes.md#object-standard-index) para diferenciar claramente dos índices vetoriais disponíveis para campos objeto. A nova constante `Object standard index` está disponível com [`CREATE INDEX`](../commands/create-index) e [`SET INDEX`](../commands/set-index).
+- Novo comando [`Project dependencies`](../commands/project-dependencies) que retorna as dependências do projeto na ordem necessária para compilar.
+- [**Lista de erros corrigida**](https://developer.4d.com/FixedBugsList/versions/21_R6): lista de todos os bugs corrigidos em 4D 21 R6.
+
+#### Mudanças de comportamento
+
+- Em uma [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) ou [hierarchical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) usada como uma [drop-down list](../FormObjects/dropdownList_Overview.md), atributos de itens (estilo, cor...) agora são renderizados no Windows (*Fluent UI*) e macOS. Antes, isso só era suportado com [menus](../Menus/overview.md) em versões anteriores.
+- [Herança de permissões](../ORDA/privileges.md#inherited-permissions): uma permissão de função agora herda cada ação que não lista de seu singleton ou dataclass, depois do datastore, e uma permissão **promote** nunca concede **execute**. Anteriormente, uma permissão de função singleton que definia apenas **promote** recorria à permissão **execute** do datastore, o que podia abrir uma função restrita para toda sessão autorizada a executar no datastore (por exemplo via REST). Para manter um privilégio capaz de chamar uma função promovida, liste-o na permissão **execute** da função.
+
 ## 4D 21 R5
 
 Leia [**O que há de novo no 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/), o post do blog que lista todos os novos recursos e aprimoramentos em 4D 21 R5.
@@ -12,8 +30,30 @@ Leia [**O que há de novo no 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-
 - Support of S/MIME email signing through new [`4D.SMTPTransporter`](../API/SMTPTransporterClass.md) class properties: [`.certificate`](../API/SMTPTransporterClass.md#certificate) or [`.certificateName`](../API/SMTPTransporterClass.md#certificatename) (certificate providing), and [`.certificatePassword`](../API/SMTPTransporterClass.md#certificatepassword).
 - You can now [compile a component directly from the host](../Project/compiler.md#compile-components).
 - Support of list forms in [**fluent UI** rendering](../FormEditor/forms.md#fluent-ui-rendering) on Windows.
+- 4D.Vector fields: [new specific icon](../Develop/field-properties.md#4dvector-class) and new [dedicated index types](../Develop/structure-indexes.md#vector-index).
+- Support of vector indexes in [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index) 4D language commands.
+- New [dataClass.getIndexes()](../API/DataClassClass.md#getindexes) API function.
+- New [`.precision` property](../API/VectorClass.md#precision) in `4D.Vector` class objects.
 - Direct access to the [4D Corner platform](https://corner.4d.com/) from the [Dependency manager](../Project/components.md#using-4d-corner).
-- [**Lista de erros corrigida**](https://bugs.4d.fr/fixedbugslist?version=21_R5): lista de todos os bugs corrigidos em 4D 21 R5.
+- New [`WebServer.quotas`](../API/WebServerClass.md#quotas) property and enhanced [`4D.QuotaManager`](../API/QuotaManagerClass.md) class to configure [Web server quotas](../WebServer/quotas.md).
+- Text Area and Input objects: New [top padding](../FormObjects/properties_CoordinatesAndSizing.md#top-padding), [bottom padding](../FormObjects/properties_CoordinatesAndSizing.md#bottom-padding), [left padding](../FormObjects/properties_CoordinatesAndSizing.md#left-padding), [right padding](../FormObjects/properties_CoordinatesAndSizing.md#right-padding) with related [CSS support](../FormEditor/createStylesheet.md#attribute-mapping). Support for [vertical alignment](../FormObjects/properties_Text.md#vertical-alignment).
+- New [`OBJECT SET PADDING`](../commands/object-set-padding) and [`OBJECT Get padding`](../commands/object-get-padding) commands to manage padding by programming.
+- New inner border design for [custom buttons](../FormObjects/button_overview.md#custom), [custom check boxes](../FormObjects/checkbox_overview.md#custom) and [custom radio buttons](../FormObjects/radio_overview.md#custom): support of [fill color](../FormObjects/properties_BackgroundAndBorder.md#background-color--fill-color) and [corner radius](../FormObjects/properties_BackgroundAndBorder.md#corner-radius) properties; new [Border width](../FormObjects/properties_BackgroundAndBorder.md#border-width) property.
+- Support of ["System rounded" border line style](../FormObjects/properties_BackgroundAndBorder.md#border-line-style) property for [inputs](../FormObjects/input_overview.md), compliant with macOS *Liquid glass* design. Also supported by [`OBJECT SET BORDER STYLE`](../commands/object-set-border-style) and [`OBJECT GET BORDER STYLE`](../commands/object-get-border-style) commands.
+- New ["Border color" property](../FormObjects/properties_BackgroundAndBorder.md#border-color) available for most form objects. [`OBJECT SET RGB COLORS`](../commands/object-set-rgb-colors) and [`OBJECT GET RGB COLORS`](../commands/object-get-rgb-colors) commands support a new *borderColor* parameter.
+- [New **Code editor** preference](../Preferences/methods.md#code-editor) to use automatically the 4D code editor or VS Code when creating or opening 4D methods and classes.
+- [Novo componente **4D Embedding Studio**](../embedding-studio/overview.md) que ajuda você a criar e gerenciar embeddings vetoriais dentro de suas entities.
+- [**Lista de erros corrigida**](https://developer.4d.com/FixedBugsList/versions/21_R5): lista de todos os bugs corrigidos em 4D 21 R5.
+
+#### Mudanças de comportamento
+
+- For consistency, the **corner radius** property has been moved from the ["Coordinates & Sizing"](../FormObjects/properties_CoordinatesAndSizing.md) to the ["Background and Border"](../FormObjects/properties_BackgroundAndBorder.md#corner-radius) section of the Property List.
+
+:::warning Default vector precision
+
+No 4D 21 R5 e superior, vetores são criados com [precisão de 32 bits por padrão](../API/VectorClass.md#4dvectornew). Em versões anteriores, apenas precisão de 64 bits estava disponível. Se você reabrir um projeto contendo vetores criados no 4D 21 R5 ou posterior usando precisão padrão (ou explicitamente definida para 32 bits) em uma versão anterior, esses vetores estarão vazios e seus valores serão perdidos.
+
+:::
 
 ## 4D 21 R4
 
@@ -22,18 +62,18 @@ Leia [**O que há de novo no 4D v21 R4**](https://blog.4d.com/whats-new-in-4d-21
 #### Destaques
 
 - AI: On macOS, end users can enhance or summarize texts thanks to the Apple Intelligence **Writing Tools**, available as a [property](../FormObjects/properties_Entry.md#writing-tools) and a [standard action](../Desktop/standard-actions) for [4D Write Pro](../FormObjects/writeProArea_overview.md) and [input](../FormObjects/input_overview.md) form objects.
-- Enhanced [support of client/server disconnections](../Desktop/clientServer.md#management-of-unreachable-peer) with QUIC network layer: new [`QUIC session timeout`](../commands/set-database-parameter#quick-session-timeout-135) database parameter, new [`unreachableSince` session.info](../API/SessionClass.md#info) property.
+- Enhanced [support of client/server disconnections](../Desktop/clientServer.md#management-of-unreachable-peer) with QUIC network layer: new [`QUIC session timeout`](../commands/set-database-parameter#quic-session-timeout-135) database parameter, new [`unreachableSince` session.info](../API/SessionClass.md#info) property.
 - Multi-level list style sheets are now [supported in 4D Write Pro Interface](../WritePro/writeprointerface#multi-level-list-style-sheets), allowing users to create and manage structured multi-level lists directly from the toolbar and sidebar.
 - New [`defer`](../commands/defer) command to declare some code to be always executed at method or function exit; new [`Deferred formulas`](../commands/deferred-formulas) command to get the list of deferred formulas.
 - New session [`.quotas` property](../API/SessionClass.md#quotas) to configure REST thresholds for sessions.
 - New [`4D.QuotaManager`](../API/QuotaManagerClass.md) class to handle threshold objects for protecting the server.
 - New [`$entityset/$release`](../REST/$entityset.md#entitysetrelease) REST request to delete entity sets from server cache.
 - Improved session information in the 4D Server Administration window in a new [**Sessions**](../ServerWindow/sessions.md) page (formerly **Users**).
-- [**Lista de erros corrigida**](https://bugs.4d.fr/fixedbugslist?version=21_R4): lista de todos os bugs corrigidos em 4D 21 R4.
+- [**Lista de erros corrigida**](https://developer.4d.com/FixedBugsList/versions/21_R4): lista de todos os bugs corrigidos em 4D 21 R4.
 
 #### Mudanças de comportamento
 
-- The **`GET /Employee/$entityset/<entitySetID>?$method=release`** REST syntax is **deprecated** and should no longer be used. To delete entity sets, you must now use [`/$entityset/$release` with a POST verb](./$entityset.md).
+- The **`GET /Employee/$entityset/<entitySetID>?$method=release`** REST syntax is **deprecated** and should no longer be used. To delete entity sets, you must now use [`/$entityset/$release` with a POST verb](../REST/$entityset.md).
 
 ## 4D 21 R3
 
@@ -52,7 +92,7 @@ Leia [**O que há de novo no 4D v21 R3**](https://blog.4d.com/whats-new-in-4d-21
 - Support of [`server` keyword](../Concepts/classes.md#server) for ORDA data model functions and shared/session singleton functions.
 - New [printing renderer](../FormEditor/forms.md#print-rendering-engine) for forms on Liquid glass and Fluent UI interfaces. New compatibility options to [enable the renderer on Classic interfaces](../FormEditor/forms.md#legacy-print-renderer).
 - Dependencies: support of [components stored on GitLab repositories](../Project/components.md#configuring-a-gitlab-repository).
-- [**Lista de erros corrigida**](https://bugs.4d.fr/fixedbugslist?version=21_R3): lista de todos os bugs corrigidos em 4D 21 R3.
+- [**Lista de erros corrigida**](https://developer.4d.com/FixedBugsList/versions/21_R3): lista de todos os bugs corrigidos em 4D 21 R3.
 
 #### Support of Liquid glass on macOS
 
@@ -81,7 +121,7 @@ Leia [**O que há de novo no 4D v21 R2**](https://blog.4d.com/whats-new-in-4d-21
 - You can [customize the icons of your components](../Extensions/develop-components.md#custom-icon).
 - 4D AIKit component: new [File API](../aikit/Classes/OpenAIFilesAPI.md) class to implement **file upload** features.
 - [**Find in Design**](../Project/search-replace.md#search-in-components) and [**Replace in content**](../Project/search-replace.md#replace-in-content) features can now support editable components.
-- [**Lista de erros corrigida**](https://bugs.4d.fr/fixedbugslist?version=21_R2): lista de todos os bugs corrigidos em 4D 21 R2.
+- [**Lista de erros corrigida**](https://developer.4d.com/FixedBugsList/versions/21_R2): lista de todos os bugs corrigidos em 4D 21 R2.
 
 #### Prévia do desenvolvedor
 
@@ -99,20 +139,19 @@ Leia [**O que há de novo no 4D v21 R2**](https://blog.4d.com/whats-new-in-4d-21
 | Biblioteca      | Versão atual                           | Atualizado em 4D | Comentário                                                                                                                                         |
 | --------------- | -------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CEF             | 7258                                   | 21               | Chromium 139                                                                                                                                       |
-| Hunspell        | 7.3.27 | 20               | Usado para verificação ortográfica em formulários 4D e 4D Write Pro                                                                                |
+| Hunspell        | 1.7.2 | 20               | Usado para verificação ortográfica em formulários 4D e 4D Write Pro                                                                                |
 | ICU             | 77.1                   | 21               | This upgrade forces an automatic rebuild of alphanumeric, text and object indexes.                                                 |
 | libldap         | 2.6.10 | 21               |                                                                                                                                                    |
 | libsasl         | 2.1.28 | 20               |                                                                                                                                                    |
-| Liblsquic       | 4.2.0  | 20 R10           | Usado para QUIC                                                                                                                                    |
-| Libuv           | 1.52.1 | **21 R4**        | Usado para QUIC                                                                                                                                    |
+| Libuv           | 1.53.0 | 21 R5            | Usado para QUIC                                                                                                                                    |
 | libZip          | 1.11.4 | 21               | Utilizado pelos componentes zip class, 4D Write Pro, svg e serverNet                                                                               |
 | LZMA            | 5.8.1  | 21               |                                                                                                                                                    |
-| ngtcp2          | 1.24.0 | **21 R4**        | Usado para QUIC                                                                                                                                    |
-| OpenSSL         | 4.0.1  | **21 R5**        |                                                                                                                                                    |
+| ngtcp2          | 1.26.0 | **21 R6**            | Usado para QUIC                                                                                                                                    |
+| OpenSSL         | 4.1.1  | **21 R6**        |                                                                                                                                                    |
 | PDFWriter       | 4.7.0  | 21               | Used for [`WP Export document`](../WritePro/commands/wp-export-document.md) and [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
 | SpreadJS        | 18.2.0 | 21 R2            | Veja [este post de blog](https://blog.4d.com/4d-view-pro-whats-new-in-4d-21-r2/) para uma visão geral dos novos recursos                           |
 | webKit          | WKWebView                              | 19               |                                                                                                                                                    |
-| Windows App SDK | 2                                      | **21 R4**        | Used for [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering)                                                                         |
+| Windows App SDK | 2                                      | 21 R4            | Used for [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering)                                                                         |
 | Xerces          | 3.3.0  | 21               | Used for XML commands                                                                                                                              |
 | Zlib            | 1.3.1  | 21               |                                                                                                                                                    |
 

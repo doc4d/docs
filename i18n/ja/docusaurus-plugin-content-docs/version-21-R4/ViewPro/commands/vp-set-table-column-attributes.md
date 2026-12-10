@@ -22,7 +22,7 @@ title: VP SET TABLE COLUMN ATTRIBUTES
 | 引数         | 型       |    | 説明                                             |
 | ---------- | ------- | -- | ---------------------------------------------- |
 | vpAreaName | Text    | -> | 4D View Pro フォームオブジェクト名                        |
-| tableName  | Text    | -> | Table name                                     |
+| tableName  | Text    | -> | 表組みの名称                                         |
 | column     | Integer | -> | 表の列のインデックス                                     |
 | attributes | Object  | -> | *column* の列に適用する属性                             |
 | sheet      | Integer | -> | シートのインデックス (省略した場合はカレントシート) |
@@ -41,7 +41,7 @@ title: VP SET TABLE COLUMN ATTRIBUTES
 | プロパティ               | 型       | 説明                                                                                                                                               |
 | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | dataField           | text    | データコンテキストにおける、表の列のプロパティ名。                                                                                                                        |
-| name                | text    | 表の列の名前。 表組み内でユニークでなくてはなりません。 すでに他の列で使われている場合、名前は適用されず、自動的にデフォルトの名前が使われます。                                                                        |
+| name                | text    | 表の列の名前。表組み内でユニークでなくてはなりません。すでに他の列で使われている場合、名前は適用されず、自動的にデフォルトの名前が使われます。                                                                          |
 | formula             | text    | 列の各セルにフォーミュラを設定します。 SpreadJS のドキュメント [Structured Reference Formulas](https://developer.mescius.com/spreadjs/docs/features/tablegen/structref) 参照 |
 | footerText          | text    | 列のフッター値                                                                                                                                          |
 | footerFormula       | text    | 列のフッターのフォーミュラ。                                                                                                                                   |

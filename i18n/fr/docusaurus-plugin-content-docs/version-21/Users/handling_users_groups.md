@@ -27,8 +27,8 @@ Le Super_Utilisateur peut :
 - créer des utilisateurs et des groupes,
 - affecter des privilèges d’accès aux groupes,
 - utiliser le mode Développement.
-  En monoposte, les droits d'accès du Super_Utilisateur sont toujours utilisés.
-  En mode client/serveur, l'affectation d'un mot de passe au Super_Utilisateur affiche la boîte de dialogue de connexion.  L'accès au mode Développement est en lecture seule.
+En monoposte, les droits d'accès du Super_Utilisateur sont toujours utilisés.
+En mode client/serveur, l'affectation d'un mot de passe au Super_Utilisateur affiche la boîte de dialogue de connexion.  L'accès au mode Développement est en lecture seule.
 
 Après le Super_Utilisateur, le second plus puissant utilisateur est **l’Administrateur**, qui est en général responsable de la gestion du système d’accès et des fonctionnalités d'administration.
 
@@ -58,7 +58,7 @@ L'éditeur des utilisateurs se trouve dans la boîte à outils de 4D.
 
 ![](../assets/en/Users/editor.png)
 
-> L'éditeur des utilisateurs et des groupes peut être affiché au moment de l'exécution à l'aide de la commande [EDIT ACCESS](../commands-legacy/edit-access.md).
+> L'éditeur des utilisateurs et des groupes peut être affiché au moment de l'exécution à l'aide de la commande [EDIT ACCESS](../commands/edit-access).
 > Toute la configuration des utilisateurs et des groupes peut également être modifiée pendant l'exécution de l'application à l'aide des commandes du langage 4D du thème `Utilisateurs et groupes`.
 
 ### Ajouter et modifier des utilisateurs
@@ -68,28 +68,28 @@ Vous utilisez l’éditeur d’utilisateurs pour créer des comptes utilisateurs
 Pour ajouter un utilisateur depuis la boite à outils :
 
 1. Sélectionnez **Boîte à outils > Utilisateurs** dans le menu **Développement** ou cliquez sur le bouton **Boîte outils** de la barre d’outils de 4D.
-   4D affiche la fenêtre d’édition des utilisateurs.
+4D affiche la fenêtre d’édition des utilisateurs.
 
 La liste des utilisateurs affiche tous les utilisateurs, y compris [le Super_Utilisateur et l'l’Administrateur](#designer-and-administrator).
 
 2. Cliquez sur le bouton ![](../assets/en/Users/PlussNew.png) situé au-dessous de la liste des utilisateurs.
-   OU
-   Cliquez avec le bouton droit de la souris dans la Liste des utilisateurs et choisissez la commande **Ajouter** ou **Dupliquer** dans le menu contextuel.
+OU
+Cliquez avec le bouton droit de la souris dans la Liste des utilisateurs et choisissez la commande **Ajouter** ou **Dupliquer** dans le menu contextuel.
 
 > La commande **Dupliquer** permet de créer rapidement plusieurs utilisateurs ayant des caractéristiques communes.
 
 4D ajoute un nouvel utilisateur à la liste, nommé par défaut "Nouvel utilisateurN".
 
 3. Saisissez le nom du nouvel utilisateur.
-   Saisissez le nom du nouvel utilisateur. Vous pouvez renommer un utilisateur à tout moment en utilisant la commande **Renommer** du menu contextuel, ou en utilisant la combinaison Alt+clic (Windows) ou Option+clic (macOS) ou en cliquant deux fois sur un nom.
+Saisissez le nom du nouvel utilisateur. Vous pouvez renommer un utilisateur à tout moment en utilisant la commande **Renommer** du menu contextuel, ou en utilisant la combinaison Alt+clic (Windows) ou Option+clic (macOS) ou en cliquant deux fois sur un nom.
 
 4. Pour saisir le mot de passe de l’utilisateur, cliquez sur le bouton **Modifier...** dans la zone des propriétés de l’utilisateur et saisissez deux fois le mot de passe dans la boite de dialogue.
-   Vous pouvez saisir jusqu’à 15 caractères alphanumériques. L’éditeur de mots de passe tient compte de la casse des caractères (majuscules ou minuscules).
+Vous pouvez saisir jusqu’à 15 caractères alphanumériques. L’éditeur de mots de passe tient compte de la casse des caractères (majuscules ou minuscules).
 
 > Les utilisateurs peuvent modifier leur mot de passe à tout moment en fonction des options de la page Sécurité des propriétés de la structure, ou à l'aide de la commande `CHANGE PASSWORD`.
 
 5. Définissez le ou les groupe(s) d’appartenance de l’utilisateur à l’aide du tableau “Membre des groupes”.
-   Vous pouvez ajouter l’utilisateur sélectionné à un groupe en cochant l’option correspondante dans la colonne Membre.
+Vous pouvez ajouter l’utilisateur sélectionné à un groupe en cochant l’option correspondante dans la colonne Membre.
 
 L’appartenance des utilisateurs aux groupes peut également être définie par groupe dans la [page Groupes](#configuring-groups).
 
@@ -119,21 +119,21 @@ Attention, une fois créé, un groupe ne peut pas être supprimé. Si vous souha
 Pour créer un groupe :
 
 1. Sélectionnez **Boîte à outils > Groupes** dans le menu **Développement** ou cliquez sur le bouton **Boîte outils** de la barre d’outils de 4D puis cliquez sur le bouton **Groupes**.
-   4D affiche la fenêtre d’édition des groupes. La liste des groupes affiche tous les groupes du projet d'application.
+4D affiche la fenêtre d’édition des groupes. La liste des groupes affiche tous les groupes du projet d'application.
 
 2. Cliquez sur le bouton ![](../assets/en/Users/PlussNew.png) situé au-dessous de la liste des groupes.\
-   OU
-   Cliquez avec le bouton droit de la souris dans la liste des groupes et choisissez la commande **Ajouter** ou **Dupliquer** dans le menu contextuel.  
-   OU
-   Cliquez avec le bouton droit de la souris dans la liste des groupes et choisissez la commande **Ajouter** ou **Dupliquer** dans le menu contextuel.
+OU
+Cliquez avec le bouton droit de la souris dans la liste des groupes et choisissez la commande **Ajouter** ou **Dupliquer** dans le menu contextuel.  
+OU
+Cliquez avec le bouton droit de la souris dans la liste des groupes et choisissez la commande **Ajouter** ou **Dupliquer** dans le menu contextuel.
 
 > La commande Dupliquer permet de créer rapidement plusieurs groupes ayant des caractéristiques communes.
 
 4D ajoute un nouveau groupe à la liste, nommé par défaut "Nouveau groupe1".
 
 3. Saisissez le nom du nouveau groupe.
-   Le nom du groupe peut avoir une longueur maximale de 15 caractères.
-   Vous pouvez renommer un groupe à tout moment en utilisant la commande **Renommer** du menu contextuel, ou en utilisant la combinaison Alt+clic (Windows) ou Option+clic (macOS) ou en cliquant deux fois sur un nom.
+Le nom du groupe peut avoir une longueur maximale de 15 caractères.
+Vous pouvez renommer un groupe à tout moment en utilisant la commande **Renommer** du menu contextuel, ou en utilisant la combinaison Alt+clic (Windows) ou Option+clic (macOS) ou en cliquant deux fois sur un nom.
 
 ### Placer des utilisateurs ou des groupes dans des groupes
 
@@ -150,19 +150,17 @@ Placer des groupes dans d’autres groupes permet de créer une hiérarchie d’
 
 Pour supprimer un utilisateur ou un groupe d’un autre groupe, il suffit de désélectionner l’option correspondante dans la liste des membres.
 
-### Assigning a license to a group
+### Attribution d'une licence à un groupe
 
-You can assign a group privileges to any [extensions](../Extensions/overview.md) installed in the project. This includes all the 4D and third-party plug-ins and components.
+Vous pouvez attribuer des privilèges de groupe à n'importe quelle [extension](../Extensions/overview.md) installée dans le projet. Cela inclut l'ensemble des plug-ins et composants 4D ainsi que ceux développés par des tiers.
 
-Distributing access to the extensions lets you control the use of the licenses you possess for these extensions. Any users that do not belong to the access group of an extension cannot load this extension.
+La répartition des droits d'accès aux extensions vous permet de contrôler l'utilisation des licences dont vous disposez pour ces extensions en environnement client/serveur. Les utilisateurs qui n'appartiennent pas au groupe d'accès d'une extension ne peuvent pas charger cette extension.
 
 > Les licences utilisées demeurent associées aux comptes utilisateurs 4D dans le groupe, durant toute la session 4D.
 
-The “Plug-in” area on the Groups page of the tool box lists all the extensions requiring a license loaded by the 4D application. To give a group access to an extension, you simply need to check the corresponding option.
+La zone "Plug-ins" de la page **Groupes** de la Boîte à outils répertorie toutes les extensions [nécessitant une licence](../Admin/licenses.md) chargées par l'application 4D. Pour donner à un groupe l'accès à une extension, il suffit de cocher l'option correspondante.
 
 ![](../assets/en/Users/plugins.png)
-
-The **4D Client Web Server** (*deprecated as of 4D 21*) and **4D Client SOAP Server** items let you control the possibility of Web and SOAP (Web Services) publication for each 4D in remote mode. En effet, ces licences sont considérées par 4D Server comme des licences de plug-ins. Ainsi, comme pour un plug-in, vous pouvez restreindre le droit d’utiliser ces licences à un groupe d’utilisateurs spécifique.
 
 ### Un schéma d’accès hiérarchique
 
@@ -173,14 +171,14 @@ Dans cet exemple, un utilisateur appartient à l’un des trois groupes définis
 Les groupes sont hiérarchisés afin que les privilèges soient correctement affectés aux utilisateurs de chacun des groupes.
 
 - Le groupe Direction générale ne contient que les utilisateurs de “haut niveau”.
-  ![](../assets/en/Users/schema1.png)
+![](../assets/en/Users/schema1.png)
 
-- finance contient les utilisateurs du groupe Direction générale.
-  ![](../assets/en/Users/schema2.png)
+- Le groupe Finances comprend à la fois des utilisateurs chargés de la gestion des données et des utilisateurs de la Direction générale ; par conséquent, les utilisateurs de la Direction générale disposent également des privilèges du groupe Finances.
+![](../assets/en/Users/schema2.png)
 
 - Le groupe Comptabilité contient des opérateurs de saisie mais aussi les utilisateurs des groupes Dir. finance et donc Direction générale. Super_Utilisateur et Administrateur
-  Super_Utilisateur et Administrateur
-  Super_Utilisateur et Administrateur
+Super_Utilisateur et Administrateur
+![](../assets/en/Users/schema3.png)
 
 Vous pouvez ensuite décider des privilèges affectés à chaque groupe suivant le niveau de responsabilité des utilisateurs qu’il contient.
 
@@ -199,7 +197,7 @@ Ces accès sont définis dans la boîte de dialogue Paramètres. L'exemple suiva
 
 ![](../assets/en/Users/Access1.png)
 
-Vous utilisez également des groupes pour [distribuer les licences disponibles](#assigning-a-group-to-a-plug-in-or-to-a-server). Cette distribution est définie dans l'éditeur Groupes.
+Vous utilisez également des groupes pour [distribuer les licences disponibles](#assigning-a-license-to-a-group). Cette distribution est définie dans l'éditeur Groupes.
 
 ## Fichier directory.json
 
@@ -211,4 +209,5 @@ Ce fichier peut être stocké aux emplacements suivants, en fonction de vos beso
 - Si vous souhaitez utiliser un fichier de répertoire spécifique pour chaque fichier de données, enregistrez le fichier **directory.json** dans le dossier des paramètres de données, c'est-à-dire dans le [dossier "Settings" du dossier "Data"](../Project/architecture.md#settings-user-data). Si un fichier **directory.json** se trouve à cet emplacement, il est prioritaire par rapport au fichier du dossier Settings utilisateur. Cette configuration personnalisée/locale des utilisateurs et des groupes ne sera pas modifiée par une mise à niveau de l'application.
 
 > Pour permettre des changements sûrs de mots de passe et d'appartenance à des groupes dans un environnement déployé, vous pouvez inclure votre fichier **directory.json** dans l'application serveur pendant le build, en utilisant l'[option correspondante du build application](../Desktop/building.md#incorporer-les-utilisateurs-et-les-groupes-du-projet-dans-l'application-serveur-construite).
+
 

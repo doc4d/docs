@@ -939,12 +939,13 @@ $arch.save() //courseName et name sont "Archaeology II"
 
 ## Fonctions exposées et non exposées
 
-Pour des raisons de sécurité, toutes vos fonctions de classe du modèle de données, y compris les [attributs calculés](#computed-attributes-1), les [attributs alias](#alias-attributes-1) et les [fonctions singleton partagées](../Concepts/classes.md#shared-singleton) ne sont **pas exposées** par défaut aux **requêtes distantes** (elles sont donc privées).
+For security reasons, all of your data model class functions, including [computed attributes](#computed-attributes-1) and [alias attributes](#alias-attributes-1), as well as [shared singleton functions](../Concepts/classes.md#shared-singleton) and [MCP functions](#mcp-functions) are **not exposed** (i.e., private) by default to **remote requests**.
 
 Les requêtes distantes incluent :
 
 - Les requêtes envoyées par des applications 4D distantes connectées via `Open datastore`
 - Les requêtes REST, y compris les requêtes provenant de [pages Qodly](https://developer.4d.com/qodly/)
+- Requests sent to the [MCP server](../WebServer/mcp-server.md)
 
 > Les requêtes client/serveur 4D standard ne sont pas impactées. Les fonctions de classe de modèle de données sont toujours disponibles dans cette architecture.
 
@@ -1017,7 +1018,7 @@ $status:=$remoteDS.Schools.registerNewStudent($student) // OK
 $id:=$remoteDS.Schools.computeIDNumber() // Erreur "Unknown member method"
 ```
 
-## onHTTPGet
+## `onHTTPGet`
 
 Utilisez le mot-clé `onHTTPGet` pour déclarer des fonctions qui peuvent être appelées par des requêtes HTTP utilisant le verbe `GET`. Ces fonctions peuvent renvoyer n'importe quel contenu web, par exemple en utilisant la classe [`4D.OutgoingMessage`](../API/OutgoingMessageClass.md).
 
@@ -1041,7 +1042,9 @@ Le mot-clé `exposed` doit également être ajouté dans ce cas, sinon une erreu
 
 :::caution
 
-Comme ce type d'appel est une action facile d'accès, le développeur doit s'assurer qu'aucune action sensible n'est effectuée dans ces fonctions.
+`onHTTPGet` permet également d'appeler la fonction via une requête GET, par exemple en cliquant sur un lien. En fonction de la [valeur `SameSite`](../WebServer/webServerConfig.md#session-cookie-samesite) du cookie de session, un lien présent sur un autre site web peut alors envoyer une requête qui s'exécutera dans la session de l'utilisateur connecté à votre application.
+
+N'utilisez `onHTTPGet` que pour les fonctions qui lisent et renvoient du contenu, comme un fichier à télécharger, une image ou un rapport. N'utilisez pas `onHTTPGet` pour une fonction qui modifie quoi que ce soit (c'est-à-dire qui crée, modifie ou supprime des données, ajoute ou révoque des droits, envoie un message).
 
 :::
 
@@ -1092,4 +1095,5 @@ Elle peut être appelée par la requête HTTP GET suivante :
 ```
 IP:port/rest/Products/getThumbnail ?$params='["Yellow Pack",200,200]'
 ```
+
 

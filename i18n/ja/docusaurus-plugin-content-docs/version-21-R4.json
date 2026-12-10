@@ -1,6 +1,6 @@
 {
   "version.label": {
-    "message": "21 R4 BETA",
+    "message": "21 R4",
     "description": "The label for version 21-R4"
   },
   "sidebar.docs.category.Getting Started": {
@@ -296,7 +296,7 @@
     "description": "The label for category 'SQL' in sidebar 'docs'"
   },
   "sidebar.docs.category.String-key": {
-    "message": "文字列",
+    "message": "String",
     "description": "The label for category 'String' in sidebar 'docs'"
   },
   "sidebar.docs.category.Structure-Access-key": {
@@ -838,5 +838,9 @@
   "sidebar.docs.category.4D Server Window": {
     "message": "4D Server ウィンドウ",
     "description": "The label for category '4D Server Window' in sidebar 'docs'"
+  },
+  "sidebar.docs.doc.Desktop sessions": {
+    "message": "Desktop sessions",
+    "description": "The label for the doc item 'Desktop sessions' in sidebar 'docs', linking to the doc Desktop/desktop-sessions"
   }
 }

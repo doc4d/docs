@@ -6,12 +6,6 @@ title: Serveur Web
 
 4D en mode local et 4D Server incluent un moteur de serveur web (aussi appelé serveur HTTP) qui vous permet de concevoir et de publier de puissantes applications web qui peuvent tirer le meilleur parti de vos bases de données 4D.
 
-:::warning Fonctionnalité obsolète
-
-L'utilisation du serveur web sur un 4D distant est **dépréciée** à partir de 4D 21. Il n'est plus recommandé d'utiliser cette fonctionnalité.
-
-:::
-
 ## Administration simplifiée
 
 Vous pouvez démarrer ou arrêter la publication de l'application web à tout moment. Pour ce faire, il suffit de sélectionner une commande dans un menu ou d'exécuter une ligne de code.
@@ -37,7 +31,7 @@ La sécurité des données est présente à tous les stades d'implémentation du
 
 - **Sandboxing** via la définition d'un [dossier HTML racine](webServerConfig.md#root-folder) par défaut
 
-- **Contrôle de l'utilisation des ressources du serveur** (par exemple, option [nombre maximal de process web simultanés](webServerConfig.md#maximum-concurrent-web-processes)).
+- **Contrôle de l'utilisation des ressources du serveur** grâce aux [quotas du serveur web](quotas.md) et à des options telles que le [nombre maximal de process web simultanés](webServerConfig.md#maximum-concurrent-web-processes).
 
 > Consultez le document [4D Security guide](https://blog.4d.com/4d-security-guide/) pour une vue d'ensemble des fonctions de sécurité de 4D.
 
@@ -67,3 +61,8 @@ Le serveur web 4D offre un accès aux données stockées dans vos applications 4
 
 Le serveur web 4D offre un accès aux données stockées dans vos applications 4D à travers des pages de template et des URLs spécifiques.
 
+:::warning Fonctionnalité obsolète
+
+L'utilisation du serveur web sur un 4D distant (4D client) est **dépréciée** à partir de 4D 21. Il est recommandé de ne plus utiliser cette fonctionnalité.
+
+:::

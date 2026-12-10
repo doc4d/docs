@@ -53,7 +53,7 @@ La compilación requiere una [licencia apropiada](../Admin/licenses.md). Sin est
 
 </details>
 
-While developing your application, you can compile the components used by the host project directly from the host project, without having to open them separately. When the host project contains one or more *eligible* components (see [Requirements](#requirements) below), an additional menu is displayed in the Compiler window. Este menú le permite seleccionar el/los proyecto(s) a compilar:
+Mientras desarrolla su aplicación, puede compilar los componentes utilizados por el proyecto anfitrión directamente desde el proyecto anfitrión, sin tener que abrirlos por separado. Cuando el proyecto anfitrión contiene uno o más componentes *elegibles* (ver los [Requisitos](#requirements) abajo), aparece un menú adicional en la ventana del compilador. Este menú le permite seleccionar el/los proyecto(s) a compilar:
 
 - solo el proyecto anfitrión (por defecto)
 - el proyecto anfitrión y todos sus componentes elegibles
@@ -63,39 +63,45 @@ While developing your application, you can compile the components used by the ho
 
 :::note
 
-You can open the Compiler window from the **Methods>Component Methods** section of the Explorer: right-click on an eligible component name and select **Compiler...** from the contextuel menu.
+Puede abrir la ventana Compilador desde la sección **Métodos>Métodos de componentes** del Explorador: haga clic derecho en el nombre de un componente elegible y seleccione **Compilador...** en el menú contextual.
 
 :::
 
-En la ventana del compilador se muestra una lista de componentes que se están compilando. If an error is detected in a component, its compilation is stopped but the process continues for other components.
+En la ventana del compilador se muestra una lista de componentes que se están compilando. Si se detecta un error en un componente, se detiene su compilación, pero el proceso continúa con los demás componentes.
 
 - Los componentes que contengan al menos un error se pueden desplegar para mostrar la lista de errores y aparecen **en negrita**.
 - Los componentes que tengan al menos una advertencia se pueden desplegar para mostrar la lista de advertencias.
 - Los componentes sin errores no se pueden desplegar.
 
+:::note
+
+If your components must be compiled in a dependency order, consider using the [`Project dependencies`](../commands/project-dependencies) command with the [`Compile project`](../commands/compile-project) command to organize an ordered component compilation sequence.
+
+:::
+
 #### Requisitos
 
-To be eligible for compilation from the host project, a component must comply with the following requirements:
+Para que un componente pueda ser compilado desde el proyecto principal, debe cumplir los siguientes requisitos:
 
 - el componente utiliza la [arquitectura del proyecto](../Project/architecture.md),
-- the component's [interpreted code](../Concepts/interpreted.md) is available and the component is not [running in compiled mode](#run-compiled),
+- el [código interpretado](../Concepts/interpreted.md) del componente está disponible y el componente no se está [ejecutando en modo compilado](#run-compiled),
 - el componente utiliza declaraciones de [tipado directo](#enabling-direct-typing).
 
 :::note
 
-The additional menu is not displayed if the project does not contain any eligible component.
+El menú adicional no se muestra si el proyecto no contiene ningún componente elegible.
 
 :::
 
 #### Propiedades y ajustes del compilador
 
-All available features of the Compiler window are applied to the selected component(s): **Compile**, **Check syntax**, **Clear compiled code**.
+Todas las funcionalidades disponibles de la ventana del compilador se aplican a los componentes seleccionados: **Compilar**, **Verificar sintaxis**, **Borrar código compilado**.
 
-The [Settings](../settings/) cannot be edited when a component is selected (the button is dimmed).
+Los [Parámetros](../settings/) no se pueden editar cuando hay un componente seleccionado (el botón aparece atenuado).
 
-Each component's [settings](../settings/) are applied for the compilation, except the [error file and symbol file generation options](#compilation-options): settings of the host project override the component's options. When enabled, [error and warning file](#error-file) as well as [symbol file](#symbol-file) of each component are stored in the [**Logs** folder of the host project](../Project/architecture.md#logs), within a dedicated folder (the name of the folder is the component name).
+Los [parámetros](../settings/) de cada componente se aplican durante la compilación, salvo las [opciones de generación de archivos de errores y de símbolos](#compilation-options): los ajustes del proyecto principal prevalecen sobre las opciones del componente. Cuando está activa esta opción, el [archivo de errores y advertencias](#error-file) y el [archivo de símbolos](#symbol-file) de cada componente se almacenan en la [carpeta **Logs** del proyecto principal](../Project/architecture.md#logs), en una carpeta específica (el nombre de la carpeta es el nombre del componente).
 
-When you start a compilation or a syntax check, every processed project is listed in the compiler window. If errors or warnings are detected, they are displayed in hierarchical lists beneath the corresponding project. Los proyectos que contienen errores aparecen en **negrita**:
+Cuando inicia una compilación o una verificación de sintaxis, cada proyecto procesado se muestra en la ventana del compilador. Si se detectan errores o advertencias, estos se muestran en listas jerárquicas debajo del proyecto correspondiente. Los proyectos que contienen errores aparecen en **negrita**:
 
 ![](../assets/en/Project/compile-components-errors.png)
 
@@ -297,7 +303,7 @@ Estas dos listas contienen cuatro columnas:
   - Si la variable se encontró en un método formulario, se da el nombre del formulario, precedido por el nombre de la tabla y (FM).
   - Si la variable se encontró en un método objeto, se da el nombre del método objeto, precedido por el nombre del formulario, el nombre de la tabla y por (OM).
   - Si la variable es un objeto de un formulario y no aparece en ningún método proyecto, formulario, objeto o trigger, se indica el nombre del formulario en el que aparece, precedido de (F).
-    Al final de cada lista, puede encontrar los tamaños de las variables proceso e interproceso en bytes.
+Al final de cada lista, puede encontrar los tamaños de las variables proceso e interproceso en bytes.
 
 > Al compilar, el compilador no puede determinar en qué proceso se utiliza una determinada variable proceso. Una variable proceso puede tener un valor diferente en cada proceso. En consecuencia, todas las variables proceso se duplican sistemáticamente cuando se lanza cada nuevo proceso: por lo tanto, es aconsejable vigilar la cantidad de memoria que ocuparán. También hay que tener en cuenta que el espacio para las variables proceso no está relacionado con el tamaño de la pila del proceso.
 

@@ -352,56 +352,6 @@ $str:=String("hello"+\
 "!")
 ```
 
-## Commentaires
-
-Les commentaires sont des lignes d’instructions inactives. Ces lignes ne sont pas interprétées par le programme (4D n’applique aucun style spécifique à l’intérieur de la ligne de commentaire) et ne sont pas exécutées lorsque la méthode est appelée.
-
-Voici deux manières de créer des commentaires :
-
-- `//` pour créer une ligne de commentaire
-- `/...**/` pour les blocs de commentaire en ligne et multi-lignes.
-
-Les deux styles de commentaires peuvent être utilisés simultanément.
-
-#### Commentaires sur une seule ligne (`//commentaire`)
-
-Insérez les caractères `//` au début de la ligne ou après une instruction pour ajouter une ligne de commentaire. Exemple :
-
-```4d
-//Ceci est un commentaire
-For($vCounter;1;100) //Début de la boucle
-  //commentaire
-  //commentaire
-  //commentaire
-End for
-```
-
-#### Commentaires en ligne ou multilignes (`/*comment*/`)
-
-Encadrez le contenu avec les caractères `/*` ... `*/` pour créer des blocs de commentaires en ligne ou multi-lignes. Les blocs de commentaire en ligne et multi-lignes commencent par `/*` et se terminent par `*/`.
-
-- Les **lignes de commentaires en ligne** - peuvent être insérées n'importe où dans le code. Exemple :
-
-```4d
-For /* ligne de commentaire */ ($vCounter;1;100)
- ...
-End for
-```
-
-- Les **blocs de commentaires multi-lignes** permettent de commenter un nombre illimité de lignes. Les blocs de commentaires peuvent être imbriqués (ce qui est utile, étant donné que l'éditeur de code 4D prend en charge les blocs condensés). Exemple :
-
-```4d
-For ($vCounter;1;100)
-/*
-commentaires  
-	/*
-	autres commentaires
-	*/
-*/
-...
-End for
-```
-
 ## Séquences d’échappement
 
 Le langage 4D vous permet d'utiliser des séquences d'échappement (aussi appelées caractères d'échappement). Une séquence d’échappement est une suite de caractères permettant de remplacer un caractère “spécial”.
@@ -431,7 +381,7 @@ Les conventions suivantes sont utilisées dans la documentation du langage 4D :
 - les caractères `{ }` (accolades) indiquent des paramètres facultatifs. Par exemple, `.delete({ option : Integer })` signifie que le paramètre *option* peut être omis lors de l'appel de la fonction.
 - le mot-clé `any` est utilisé pour les paramètres pouvant prendre n'importe quelle valeur (nombre, chaîne de caractères, booléen, date, heure, objet, collection...).
 - lorsqu'un paramètre peut accepter plusieurs types, ceux-ci sont énumérés et séparés par des virgules, par exemple : `value : Text, Real, Date, Time`
-  Cela signifie que le paramètre *value* peut être de type Text OU Real OU Date OU Time.
+Cela signifie que le paramètre *value* peut être de type Text OU Real OU Date OU Time.
 - **paramètre variable** : la notation `...param : Type` indique de 0 à un nombre illimité de paramètres du même type. Par exemple, `.concat( value : any { ;...valueN : any }) : Collection` signifie qu'un nombre illimité de valeurs de n'importe quel type peut être passé à la fonction.
 - **groupe variable de paramètres** : la notation `{ ; ...(param1 : Type ; param2 : Type)}` indique de 1 à un nombre illimité de groupes de paramètres. Par exemple, `COLLECTION TO ARRAY( collection : Collection ; array : Array { ; propertyName : Text}{ ; ...(array : Array ; propertyName : Text) })` signifie qu'un nombre illimité de couples de valeurs de type tableau/texte peut être passé à la commande.
 

@@ -38,41 +38,6 @@ La variable associée à la case à cocher retourne la valeur 2 lorsque celle-ci
 
 Vous pouvez affecter une [action standard](properties_Action.md#standard-action) à une case à cocher pour gérer les attributs des zones de texte. Par exemple, si vous sélectionnez l'action standard `fontBold`, à l'exécution la case à cocher permettra de gérer l'attribut "gras" du texte sélectionné dans la zone de texte courante.
 
-Seules les actions qui peuvent représenter un statut vrai/faux (actions "à coche") sont prises en charge par cet objet :
-
-| Actions prises en charge            | Conditions d'utilisation (le cas échéant) |
-| ----------------------------------- | ------------------------------------------------------------ |
-| avoidPageBreakInsideEnabled         | Zones 4D Write Pro uniquement                                |
-| fontItalic                          |                                                              |
-| fontBold                            |                                                              |
-| fontLinethrough                     |                                                              |
-| fontSubscript                       | Zones 4D Write Pro uniquement                                |
-| fontSuperscript                     | Zones 4D Write Pro uniquement                                |
-| fontUnderline                       |                                                              |
-| font/showDialog                     | Mac uniquement                                               |
-| htmlWYSIWIGEnabled                  | Zones 4D Write Pro uniquement                                |
-| section/differentFirstPage          | Zones 4D Write Pro uniquement                                |
-| section/differentLeftRightPages     | Zones 4D Write Pro uniquement                                |
-| spell/autoCorrectionEnabled         |                                                              |
-| spell/autoDashSubstitutionsEnabled  | Mac uniquement                                               |
-| spell/autoLanguageEnabled           | Mac uniquement                                               |
-| spell/autoQuoteSubstitutionsEnabled | Mac uniquement                                               |
-| spell/autoSubstitutionsEnabled      |                                                              |
-| spell/enabled                       |                                                              |
-| spell/grammarEnabled                | Mac uniquement                                               |
-| spell/showDialog                    | Mac uniquement                                               |
-| spell/visibleSubstitutions          |                                                              |
-| visibleBackground                   | Zones 4D Write Pro uniquement                                |
-| visibleFooters                      | Zones 4D Write Pro uniquement                                |
-| visibleHeaders                      | Zones 4D Write Pro uniquement                                |
-| visibleHiddenChars                  | Zones 4D Write Pro uniquement                                |
-| visibleHorizontalRuler              | Zones 4D Write Pro uniquement                                |
-| visiblePageFrames                   | Zones 4D Write Pro uniquement                                |
-| visibleReferences                   |                                                              |
-| widowAndOrphanControlEnabled        | Zones 4D Write Pro uniquement                                |
-
-Pour plus d'informations sur ces actions, veuillez vous reporter à la section [Actions standard](properties_Action.md#standard-action).
-
 ## Styles des boutons "Case à cocher"
 
 Les cases à cocher utilisent [les styles de bouton](properties_TextAndPicture.md#button-style) pour contrôler l'apparence générale de la case à cocher ainsi que ses propriétés disponibles. Il est possible d'appliquer différents styles prédéfinis aux cases à cocher. Plusieurs variantes peuvent être obtenues en combinant ces propriétés/comportements.
@@ -103,6 +68,8 @@ Le style Classique du bouton case à cocher correspond à un système de case à
 		}
 ```
 
+Le style Classique propose une [propriété supplémentaire](#additional-properties-for-flat-and-regular-check-boxes) : la propriété [Three-States](properties_Display.md#three-states).
+
 ### A plat
 
 Le style plat du bouton case à cocher a un design minimaliste. Le graphisme du style A plat est particulièrement utile pour les formulaires à imprimer.
@@ -123,6 +90,8 @@ Le style plat du bouton case à cocher a un design minimaliste. Le graphisme du 
 			"height": 20			
 			}
 ```
+
+Le style A plat propose une [propriété supplémentaire](#additional-properties-for-flat-and-regular-check-boxes) : la propriété [Three-States](properties_Display.md#three-states).
 
 ### Bouton barre outils
 
@@ -355,11 +324,7 @@ Le style Disclosure est nommé "roundedDisclosure" dans la [grammaire JSON du st
 
 ### Personnalisé
 
-Le style de case à cocher personnalisé accepte une image d'arrière-plan personnalisée et permet de gérer des propriétés spécifiques :
-
-- [Chemin d'accès à l'arrière-plan](properties_TextAndPicture.md#background-pathname)
-- [Décalage de l'icône](properties_TextAndPicture.md#icon-offset)
-- [Marge horizontale](properties_TextAndPicture.md#horizontal-margin) et [Marge verticale](properties_TextAndPicture.md#vertical-margin)
+Le style de case à cocher Personnalisé permet d'utiliser une image d'arrière-plan personnalisée et de gérer des [propriétés supplémentaires](#additional-properties-for-custom-check-boxes) telles que le [décalage de l'icône](properties_TextAndPicture.md#icon-offset) et les [marges](properties_TextAndPicture.md#horizontal-margin).
 
 Il est généralement associé à une [image à 4 états](properties_TextAndPicture.md#number-of-states), qui peut être utilisée en conjonction avec une [image d'arrière-plan à 4 états](properties_TextAndPicture.md#background-pathname).
 
@@ -383,6 +348,45 @@ Il est généralement associé à une [image à 4 états](properties_TextAndPict
 		}
 ```
 
+## Actions standard prises en charge
+
+Seules les actions qui peuvent représenter un statut vrai/faux (actions "à coche") sont prises en charge par cet objet :
+
+| Actions prises en charge                                                                                              | Conditions d'utilisation (le cas échéant) |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| [avoidPageBreakInside](../WritePro/user-legacy/standard-actions.md#action-avoidpagebreakinside)                       | Zones 4D Write Pro uniquement                                |
+| [fontItalic](../Desktop-legacy/standard-actions.md#fontitalic)                                                        |                                                              |
+| [fontBold](../Desktop-legacy/standard-actions.md#fontbold)                                                            |                                                              |
+| [fontLinethrough](../Desktop-legacy/standard-actions.md#fontlinethrough)                                              |                                                              |
+| [fontSubscript](../WritePro/user-legacy/standard-actions.md#action-fontsubscript)                                     | Zones 4D Write Pro uniquement                                |
+| [fontSuperscript](../WritePro/user-legacy/standard-actions.md#action-fontsuperscript)                                 | Zones 4D Write Pro uniquement                                |
+| [fontUnderline](../Desktop-legacy/standard-actions.md#fontunderline)                                                  |                                                              |
+| [font/showDialog](../Desktop-legacy/standard-actions.md#fontshowdialog)                                               | Mac uniquement                                               |
+| [htmlWYSIWIGEnabled](../WritePro/user-legacy/standard-actions.md#action-htmlwysiwigenabled)                           | Zones 4D Write Pro uniquement                                |
+| [section/differentFirstPage](../WritePro/user-legacy/standard-actions.md#action-section-differentfirstpage)           | Zones 4D Write Pro uniquement                                |
+| [section/differentLeftRightPages](../WritePro/user-legacy/standard-actions.md#action-section-differentleftrightpages) | Zones 4D Write Pro uniquement                                |
+| [spell/autoCorrectionEnabled](../Desktop-legacy/standard-actions.md#spellautocorrectionenabled)                       |                                                              |
+| [spell/autoDashSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautodashsubstitutionsenabled)         | Mac uniquement                                               |
+| [spell/autoLanguageEnabled](../Desktop-legacy/standard-actions.md#spellautolanguageenabled)                           | Mac uniquement                                               |
+| [spell/autoQuoteSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautoquotesubstitutionsenabled)       | Mac uniquement                                               |
+| [spell/autoSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautosubstitutionsenabled)                 |                                                              |
+| [spell/enabled](../Desktop-legacy/standard-actions.md#spellenabled)                                                   |                                                              |
+| [spell/grammarEnabled](../Desktop-legacy/standard-actions.md#spellgrammarenabled)                                     | Mac uniquement                                               |
+| [spell/showDialog](../Desktop-legacy/standard-actions.md#spellshowdialog)                                             | Mac uniquement                                               |
+| [spell/visibleSubstitutions](../Desktop-legacy/standard-actions.md#spellvisiblesubstitutions)                         |                                                              |
+| [visibleBackground](../WritePro/user-legacy/standard-actions.md#action-visiblebackground)                             | Zones 4D Write Pro uniquement                                |
+| [visibleFooters](../WritePro/user-legacy/standard-actions.md#action-visiblefooters)                                   | Zones 4D Write Pro uniquement                                |
+| [visibleHeaders](../WritePro/user-legacy/standard-actions.md#action-visibleheaders)                                   | Zones 4D Write Pro uniquement                                |
+| [visibleHiddenChars](../WritePro/user-legacy/standard-actions.md#action-visiblehiddenchars)                           | Zones 4D Write Pro uniquement                                |
+| [visibleHorizontalRuler](../WritePro/user-legacy/standard-actions.md#action-visiblehorizontalruler)                   | Zones 4D Write Pro uniquement                                |
+| [visiblePageFrames](../WritePro/user-legacy/standard-actions.md#action-visiblepageframes)                             | Zones 4D Write Pro uniquement                                |
+| [visibleReferences](../Desktop-legacy/standard-actions.md#visiblereferences)                                          |                                                              |
+| [widowAndOrphanControlEnabled](../WritePro/user-legacy/standard-actions.md#action-widowandorphancontrolenabled)       | Zones 4D Write Pro uniquement                                |
+
+Pour plus d'informations sur ces actions, veuillez vous reporter à la section [Actions standard](properties_Action.md#standard-action).
+
+Voir également le [tableau de compatibilité des actions standard](../Desktop-legacy/standard-actions.md#supported-form-objects).
+
 ## Propriétés prises en charge
 
 Toutes les cases à cocher partagent une même série de propriétés de base :
@@ -392,11 +396,19 @@ Toutes les cases à cocher partagent une même série de propriétés de base :
 > (1) Non pris en charge par les styles [Regular](#regular) et [Flat](#flat).<br/>
 > (2) Non pris en charge par les styles [Regular](#regular), [Flat](#flat), [Disclosure](#disclosure) et [Collapse/Expand](#collapseexpand).
 
-Des propriétés spécifiques supplémentaires sont disponibles, en fonction du [style de bouton](#check-box-button-styles) :
+### Propriétés supplémentaires pour les cases à cocher personnalisées
 
-- Custom: [Background pathname](properties_TextAndPicture.md#background-pathname) - [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) - [Icon Offset](properties_TextAndPicture.md#icon-offset) - [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
-- Flat, Regular: [Trois états](properties_Display.md#three-states)
+Des propriétés spécifiques supplémentaires sont disponibles pour les cases à cocher de type [personnalisé](#custom) :
+
+[Background pathname](properties_TextAndPicture.md#background-pathname) - [Border color](./properties_BackgroundAndBorder.md#border-color) - [Border width](./properties_BackgroundAndBorder.md#border-width) - [Corner radius](./properties_BackgroundAndBorder.md#corner-radius) - [Fill color](./properties_BackgroundAndBorder.md#background-color--fill-color) - [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) - [Icon Offset](properties_TextAndPicture.md#icon-offset) - [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
+
+### Propriétés supplémentaires pour les cases à cocher à plat et classiques
+
+Une propriété spécifique supplémentaire est disponible pour les cases à cocher de style [A plat](#flat) et [Classique](#regular) :
+
+[Three-States](properties_Display.md#three-states)
 
 ## Événements pris en charge
 
 [On Begin Drag Over](../Events/onBeginDragOver.md) - [On Clicked](../Events/onClicked.md) - [On Double Clicked](../Events/onDoubleClicked.md) - [On Drag Over](../Events/onDragOver.md) - [On Drop](../Events/onDrop.md) - [On Losing focus](../Events/onLosingFocus.md) - [On Mouse Enter](../Events/onMouseEnter.md) - [On Mouse Leave](../Events/onMouseLeave.md) - [On Mouse Move](../Events/onMouseMove.md) - [On Printing Break](../Events/onPrintingBreak.md) - [On Printing Detail](../Events/onPrintingDetail.md) - [On Printing Footer](../Events/onPrintingFooter.md) - [On Unload](../Events/onUnload.md) - [On Validate](../Events/onValidate.md)
+

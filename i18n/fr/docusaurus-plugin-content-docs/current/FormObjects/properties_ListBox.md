@@ -84,7 +84,7 @@ L'événement `On Close Detail` est alors généré lorsqu'un enregistrement aff
 
 Cette propriété permet de spécifier l'ensemble à utiliser pour gérer les enregistrements en surbrillance dans la list box (lorsque la source de données **Tableaux** est sélectionnée, un tableau booléen portant le même nom que la list box est utilisé).
 
-4D crée un ensemble par défaut appelé *ListBoxSetN* où *N* commence à 0 et est incrémenté en fonction du nombre de list box dans le formulaire. Si nécessaire, vous pouvez modifier l'ensemble par défaut. Si nécessaire, vous pouvez modifier l'ensemble par défaut. Il est ensuite maintenu automatiquement par 4D. Si l'utilisateur sélectionne une ou plusieurs lignes dans la list box, l'ensemble est immédiatement mis à jour. Si vous souhaitez sélectionner une ou plusieurs lignes par programmation, vous pouvez appliquer les commandes du thème "Ensembles" à cet ensemble.
+4D crée un ensemble par défaut appelé *ListBoxSetN* où *N* commence à 0 et est incrémenté en fonction du nombre de list box dans le formulaire. Si nécessaire, vous pouvez modifier la configuration par défaut. Si nécessaire, vous pouvez modifier l'ensemble par défaut. Il est ensuite maintenu automatiquement par 4D. Si l'utilisateur sélectionne une ou plusieurs lignes dans la list box, l'ensemble est immédiatement mis à jour. Si vous souhaitez sélectionner une ou plusieurs lignes par programmation, vous pouvez appliquer les commandes du thème "Ensembles" à cet ensemble.
 
 > - L'état de surbrillance des lignes de la list box et l'état de surbrillance des enregistrements de la table sont totalement indépendants.
 > - Si la propriété "Highlight Set" ne contient pas de nom, il ne sera pas possible d'effectuer des sélections dans la list box.
@@ -164,15 +164,9 @@ Nombre de colonnes qui ne peuvent pas être déplacées pendant l'exécution.
 
 ## Nombre de colonnes
 
-Définit le nombre de colonnes de la list box.
+Définit la longueur de la [collection de colonnes](#columns) de la listbox.
 
 > Vous pouvez ajouter ou supprimer des colonnes dynamiquement par programmation, en utilisant des commandes telles que [`LISTBOX INSERT COLUMN`](../commands/listbox-insert-column) ou [`LISTBOX DELETE COLUMN`](../commands/listbox-delete-column).
-
-#### Grammaire JSON
-
-| Nom         | Type de données | Valeurs possibles          |
-| ----------- | --------------- | -------------------------- |
-| columnCount | integer         | minimum: 1 |
 
 #### Objets pris en charge
 
@@ -247,7 +241,7 @@ Désigne l'option permettant aux utilisateurs de sélectionner des lignes :
 
 - **Aucun** : Les lignes ne peuvent pas être sélectionnées si ce mode est choisi. Cliquer dans la listbox n'aura aucun effet à moins que l'option [Saisie sur clic unique](properties_Entry.md#single-click-edit) soit activée. Les touches de navigation ne font que faire défiler la liste ; l'événement formulaire `On Selection Change` n'est pas généré.
 - **Ligne unique** : Ce mode permet de sélectionner une ligne à la fois. Un clic sur une ligne la sélectionne. Un **Ctrl+clic** (Windows) ou **Commande+clic** (macOS) sur une ligne fait basculer son état (sélectionné ou non).  
-  Les touches fléchées Haut et Bas sélectionnent l'enregistrement précédent/suivant dans la liste. Les autres touches de navigation font défiler la liste. L'événement formulaire `On Selection Change` est généré chaque fois qu'in change de ligne courante.
+Les touches fléchées Haut et Bas sélectionnent l'enregistrement précédent/suivant dans la liste. Les autres touches de navigation font défiler la liste. L'événement formulaire `On Selection Change` est généré chaque fois qu'in change de ligne courante.
 - **Multilignes** : Ce mode permet de sélectionner simultanément plusieurs lignes.
 
 #### Grammaire JSON

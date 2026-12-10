@@ -73,7 +73,7 @@ Pour chaque requête, les champs suivants sont enregistrés :
 | server\_duration &#124; exec\_duration | Dépend de l'endroit où le journal est généré :<li>_server\*duration\* lorsqu'il est généré sur le client --Temps en microsecondes pris par le serveur pour traiter la requête et retourner une réponse. B à F dans l'image ci-dessous, OU</li><li>_exec\*duration\* lors de sa génération sur le serveur --Temps pris en microsecondes pour que le serveur traite la requête. B à E dans l'image ci-dessous.</li> |
 | write\_duration                                                                  | Temps pris en microsecondes pour l'envoi de la :<li>Requête (lorsqu'elle est exécutée sur le client). A à B dans l'image ci-dessous.</li><li>Réponse (lorsqu'elle est exécutée sur le serveur). E à F dans l'image ci-dessous.</li>                                                                                                                                                                   |
 | task_kind                                                                         | Préemptif ou coopératif (respectivement 'p' ou 'c')                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| rtt                                                                                                    | Temps en microsecondes pris par le client pour envoyer la requête et pour qu'elle soit reçue par le serveur. De A à D et de E à H dans l'image ci-dessous.<li>Seulement mesuré lors de l'utilisation de la couche réseau ServerNet, renvoie 0 lorsqu'il est utilisé avec l'ancienne couche réseau.</li><li>Pour les versions de Windows antérieures à Windows 10 ou Windows Server 2016, l'appel renverra 0.</li>                                           |
+| rtt                                                                                                    | Temps en microsecondes pris par le client pour envoyer la requête et pour qu'elle soit reçue par le serveur. A à D et E à H dans l'image ci-dessous.<li>Uniquement mesuré lors de l'utilisation de la couche réseau ServerNet, renvoie 0 lors de l'utilisation de la couche réseau legacy.</li><li>Pour les versions de Windows antérieures à Windows 10 ou Windows Server 2016, l'appel renvoie 0.</li>                                                    |
 | extra                                                                                                  | Informations supplémentaires relatives au contexte, par exemple le nom de la dataclass et/ou le nom de l'attribut dans le cas d'une requête ORDA                                                                                                                                                                                                                                                                                                                                                                            |
 
 Acheminement de la requête :
@@ -152,6 +152,15 @@ Les champs suivants sont enregistrés pour Requête et Réponse :
 | TimeStamp       | Horodatage en millisecondes (depuis le démarrage du système)      |
 | ConnectionID    | Connexion UUID (UUID du VTCPSocket utilisé pour la communication) |
 | SequenceNumber  | Numéro d'opération séquentiel et unique dans la session de log                       |
+
+:::caution
+
+Considérez ce fichier journal comme une information confidentielle. Il contient les en-têtes de requête et de réponse et, dans les modes qui enregistrent les corps des messages, les corps des requêtes et des réponses.
+
+- Les informations d'authentification présentes dans les en-têtes sont masquées : `Authorization` et `Proxy-Authorization` ; les cookies (`Cookie`, `Set-Cookie`) ne conservent que leur schéma, le préfixe d'un token et ses 4 derniers caractères, ce qui permet tout de même de distinguer deux d'entre eux (par exemple `Authorization: Bearer 4dfgt_…k3Zq`). Aucune information relative aux identifiants `Basic` et `Digest` n'est conservée.
+- Le corps des requêtes et des réponses, y compris les paramètres et les résultats de vos fonctions, est consigné tel quel : si une fonction reçoit ou renvoie un secret (un mot de passe, un token), celui-ci apparaît dans le journal.
+
+:::
 
 ## 4DHTTPClientLog.txt
 
@@ -315,33 +324,33 @@ Ce chemin d'accès au journal est retourné par la commande `Get 4D file`.
 
 Pour démarrer ce journal :
 
-```4d
-$server:=New object
-...
-//SMTP
-$server.logFile:="MySMTPAuthLog.txt"
-$transporter:=SMTP New transporter($server)
-
-// POP3
-$server.logFile:="MyPOP3AuthLog.txt"
-$transporter:=POP3 New transporter($server)
-
-//IMAP
-$server.logFile:="MyIMAPAuthLog.txt"
-$transporter:=IMAP New transporter($server)
-```
+ ```4d
+ $server:=New object
+ ...
+ //SMTP
+ $server.logFile:="MySMTPAuthLog.txt"
+ $transporter:=SMTP New transporter($server)
+ 
+ // POP3
+ $server.logFile:="MyPOP3AuthLog.txt"
+ $transporter:=POP3 New transporter($server)
+ 
+ //IMAP
+ $server.logFile:="MyIMAPAuthLog.txt"
+ $transporter:=IMAP New transporter($server)
+ ```
 
 #### Contenu
 
 Pour chaque requête, les champs suivants sont enregistrés :
 
-| Colonne # | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1         | Numéro d'opération séquentiel et unique dans la session de log                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 2         | Date et heure au format RFC3339 (yyyy-mm-ddThh:mm:ss.ms)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 3         | ID du Process 4D                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| 4         | ID unique du process                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 5         | <ul><li>Information de démarrage de session SMTP, POP3 ou IMAP, y compris le nom d'hôte du serveur, le numéro de port TCP utilisé pour se connecter au serveur SMTP, POP3 ou IMAP et statut TLS, ou</li><li>données échangées entre le serveur et le client, commençant par "S <" (données reçues du serveur SMTP, POP3, ou IMAP) ou "C >" (données envoyées par le client SMTP, POP3 ou IMAP) : liste du mode d'authentification envoyée par le serveur et le mode d'authentification sélectionné, toute erreur signalée par le serveur SMTP, POP3, ou IMAP, information d'en-tête du mail envoyé (version standard seulement) et si le mail est sauvegardé sur le serveur, ou</li><li>information de clôture de session SMTP, POP3, ou IMAP</li></ul> |
+| Colonne # | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1         | Numéro d'opération séquentiel et unique dans la session de log                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 2         | Date et heure au format RFC3339 (yyyy-mm-ddThh:mm:ss.ms)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 3         | ID du Process 4D                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 4         | ID unique du process                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 5         | <ul><li>Information de démarrage de session SMTP, POP3 ou IMAP, y compris le nom d'hôte du serveur, le numéro de port TCP utilisé pour se connecter au serveur SMTP, POP3 ou IMAP et statut TLS, ou</li><li>données échangées entre le serveur et le client, commençant par "S <" (données reçues du serveur SMTP, POP3, ou IMAP) ou "C >" (données envoyées par le client SMTP, POP3 ou IMAP) : liste du mode d'authentification envoyée par le serveur et le mode d'authentification sélectionné, toute erreur signalée par le serveur SMTP, POP3, ou IMAP, information d'en-tête du mail envoyé (version standard seulement) et si le mail est sauvegardé sur le serveur, ou</li><li>information de clôture de session SMTP, POP3, ou IMAP</li></ul></ul> |
 
 ## Requêtes ORDA
 

@@ -9,17 +9,28 @@ Lea [**Novedades en 4D 21**](https://blog.4d.com/whats-new-in-4d-21lts/), la ent
 
 :::
 
+## 4D 21.3 LTS
+
+#### Lo más destacado
+
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/21.3): lista de todos los bugs que se han corregido en 4D 21.3.
+
+#### License Verification and Activation
+
+Starting with 4D 21.3 LTS, an update to a newer build (such as from 21.2 to 21.3) triggers an automatic license verification (similar to what 4D has been doing for Feature Releases for several years).  
+The process requires an internet connection with access to `4d.com` and runs fully automatically for deployment products (such as 4D Server or 4D Desktop), as long as the current license was activated on the current computer. For 4D Developer licenses (provided through the 4D Partner contract), license handling works through your 4D account, as described in the [4D Developer automatic activation](https://blog.4d.com/4d-developer-automatic-activation/) blog post. While you are [signed in](../GettingStarted/Installation.md#sign-in), it works fully automatically. If you are not signed in, you might need to enter your credentials.
+
 ## 4D 21.2 LTS
 
 #### Lo más destacado
 
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=21.2): lista de todos los bugs que se han corregido en 4D 21.2.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/21.2): lista de todos los bugs que se han corregido en 4D 21.2.
 
 ## 4D 21.1 LTS
 
 #### Lo más destacado
 
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=21.1): lista de todos los bugs que se han corregido en 4D 21.1.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/21.1): lista de todos los bugs que se han corregido en 4D 21.1.
 
 ## 4D 21 LTS
 
@@ -42,7 +53,7 @@ Lea [**Novedades en 4D 21**](https://blog.4d.com/whats-new-in-4d-21lts/), la ent
 - Lenguaje 4D:
   - Nuevos comandos "trim" para eliminar los espacios iniciales y finales de una cadena: [`Trim`](../commands/trim.md), [`Trim start`](../commands/trim-start.md) y [`Trim end`](../commands/trim-end.md).
   - Los comandos [`Num`](../commands/num.md) y [`String`](../commands/string.md) han sido actualizados para soportar conversiones en diferentes bases (radix).
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=21): lista de todos los bugs que se han corregido en 4D 21.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/21): lista de todos los bugs que se han corregido en 4D 21.
 - [Notas de la versión de Qodly Pro 4D\*\*](https://developer.4d.com/qodly/4DQodlyPro/release-notes): novedades de Qodly Studio.
 
 #### Cambios de comportamiento
@@ -94,7 +105,7 @@ Lea las [**Novedades en 4D 20 R10**](https://blog.4d.com/en-whats-new-in-4d-20-R
   - Por coherencia, los comandos [`Create entity selection`](../commands/create-entity-selection.md) y [`USE ENTITY SELECTION`](../commands/use-entity-selection.md) han sido movidos del tema ["4D Environment"](../commands/theme/4D_Environment.md) al ["Selection"](../commands/theme/Selection.md).
   - Nuevos comandos [`OBJECT SET DATA SOURCE FORMULA`](../commands/object-set-data-source-formula.md) y [`OBJECT Get data source formula`](../commands/object-get-data-source-formula.md) para asignar y leer los objetos `Formula` como fuentes de datos para los objetos de formulario.
   - [`LISTBOX SET PROPERTY`](../commands/listbox-set-property.md) y [`LISTBOX Get property`](../commands/listbox-get-property.md) soportan tres nuevas constantes: `lk current item`, `lk current item position` y `lk selected items expression`.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R10): lista de todos los bugs que se han corregido en 4D 20 R10.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R10): lista de todos los bugs que se han corregido en 4D 20 R10.
 
 #### Cambios de comportamiento
 
@@ -123,7 +134,7 @@ Lea [**Novedades en 4D 20 R9**](https://blog.4d.com/en-whats-new-in-4d-20-R9/), 
 - Los siguientes retrollamadas del comando VP ahora esperan que todas las funciones personalizadas de 4D completen sus cálculos: [VP IMPORT DOCUMENT](../ViewPro/commands/vp-import-document.md), [VP IMPORT FORM BLOB](../ViewPro/commands/vp-import-from-blob.md), [VP IMPORT FROM OBJECT](../ViewPro/commands/vp-import-from-object.md), y [VP FLUSH COMMANDS](../ViewPro/commands/vp-flush-commands.md).
 - Nuevas funcionalidades [4D Netkit](https://developer.4d.com/4D-NetKit/) para administrar los calendarios Google y Microsoft 365; capacidad para usar el servidor web local para autenticación OAuth 2.0.
 - Interfaz 4D Write Pro: Nueva [IA integrada](../WritePro/writeprointerface.md#integrated-ai) para interactuar con **chatGTP** desde sus documentos 4D Write Pro.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R9): lista de todos los bugs que se han corregido en 4D 20 R9.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R9): lista de todos los bugs que se han corregido en 4D 20 R9.
 
 ### 4D 20 R8
 
@@ -148,7 +159,7 @@ Lea [**Novedades en 4D 20 R8**](https://blog.4d.com/en-whats-new-in-4d-20-R8/), 
 - Lenguaje 4D:
   - Comandos modificados: [`FORM EDIT`](../commands/form-edit.md)
   - Las funciones [`.sign()`](../API/CryptoKeyClass.md#sign) y [`.verify()`](../API/CryptoKeyClass.md#verify) de la clase [4D.CryptoKey](../API/CryptoKeyClass.md) soportan Blob en el parámetro *message*.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R8): lista de todos los bugs que se han corregido en 4D 20 R8.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R8): lista de todos los bugs que se han corregido en 4D 20 R8.
 
 #### Cambios de comportamiento
 
@@ -178,7 +189,7 @@ Lea [**Novedades en 4D 20 R7**](https://blog.4d.com/en-whats-new-in-4d-20-R7/), 
 - 4D Write Pro:
   - Nuevo comando: [WP DELETE SECTION](../WritePro/commands/wp-delete-section.md)
   - Comandos modificados: [WP DELETE SUBSECTION](../WritePro/commands/wp-delete-subsection.md) y [WP RESET ATTRIBUTES](../WritePro/commands/wp-reset-attributes.md)
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R7): lista de todos los bugs que se han corregido en 4D 20 R7.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R7): lista de todos los bugs que se han corregido en 4D 20 R7.
 
 #### Cambios de comportamiento
 
@@ -193,19 +204,19 @@ Lea [**Novedades en 4D 20 R6**](https://blog.4d.com/en-whats-new-in-4d-20-R6/), 
 #### Lo más destacado
 
 - Soporte de operadores de comparación en las [referencias de objeto](../Concepts/dt_object.md#object-operators) y las [referencias de colección](../Concepts/dt_collection.md#collection-operators). [`collection.query()`](../API/CollectionClass.md#query) ahora soporta las [referencias de objeto y de colección como valores de consulta](../API/CollectionClass.md#object-or-collection-reference-as-value).
-- Cuando un componente tiene un [espacio de nombres declarado](../Extensions/develop-components.md#declarar-el-espacio-de-nombres-del-componente), sus clases ahora se comparten automáticamente entre todos los componentes cargados en el proyecto del host por[`cs`](../Concepts/classes.md#cs).[`cs`](../Concepts/classes.md#cs).
+- Cuando un componente tiene un [espacio de nombres declarado](../Extensions/develop-components.md#declarar-el-espacio-de-nombres-del-componente), sus clases ahora se comparten automáticamente entre todos los componentes cargados en el proyecto del host por[`cs`](../Concepts/classes.md#cs).[`cs`](../Concepts/classes.md#cs).[`cs`](../Concepts/classes.md#cs).
 - Gestión de componentes: soporte de [componentes almacenados en GitHub](../Project/components.md#components-stored-on-github).
 - Nueva función [`entitySelection.clean()`](../API/EntitySelectionClass.md#clean) y API REST [`$clean`](../REST/$clean.md) para obtener una nueva entity selection basada en la entity selection original pero sin sus entidades eliminadas.
 - Nueva función [`session.getPrivileges()`](../API/SessionClass.md#getprivileges) y API REST [`$info/privileges`](../REST/$info.md) para inspeccionar los privilegios de sesión más fácilmente durante la depuración.
 - Nuevo archivo [4DCEFParameters.json](../FormObjects/webArea_overview.md#4dcefparametersjson) para personalizar las áreas web anidadas de 4D.
 - Nueva clase [HTTPAgent](../API/HTTPAgentClass.md) y nueva propiedad [`agent`](../API/HTTPRequestClass.md#options-parameter) para la clase HTTPRequest.
 - Nuevas funciones [`enableState()`](../API/WebFormClass.md) y [`disableState()`](../API/WebFormClass.md) para controlar los estados de las páginas Qodly desde el servidor.
-- Nueva [\\`API$singleton](../REST/$singleton.md) para llamar las funciones singleton expuestas desde REST y nuevos [privilegios asociados](../ORDA/privileges.md).
+- Nueva [\\\`API$singleton](../REST/$singleton.md) para llamar las funciones singleton expuestas desde REST y nuevos [privilegios asociados](../ORDA/privileges.md).
 - Un [nuevo botón de parámetros](../settings/web.md#activate-rest-authentication-through-dsauthentify-function) le ayuda a actualizar su proyecto para utilizar el modo REST "conexión forzada" (el método base `On REST Authentication` es ahora obsoleto).
 - Una [nueva pestaña de parámetros](../Project/compiler.md#warnings) permite definir la generación de advertencias de forma global.
 - Varios comandos, principalmente del tema "entorno 4D", son ahora hilo seguro, así como algunos selectores de los comandos [`SET DATABASE PARAMETER`](../commands-legacy/set-database-parameter.md)/[`Get database parameter`](../commands-legacy/get-database-parameter.md).
 - Nuevo [componente 4D-QPDF](https://github.com/4d/4D-QPDF) que ofrece el comando `PDF Get attachments` para extraer los archivos adjuntos de un documento PDF/A3.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R6): lista de todos los bugs que se han corregido en 4D 20 R6.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R6): lista de todos los bugs que se han corregido en 4D 20 R6.
 
 #### Cambios de comportamiento
 
@@ -227,7 +238,7 @@ Lea [**Novedades en 4D 20 R5**](https://blog.4d.com/en-whats-new-in-4d-20-R5/), 
 - Nuevo modo [forzar login para peticiones REST](../REST/authUsers.md#force-login-mode) con un [soporte específico en Qodly Studio for 4D]((developer.4d.com/qodly/4DQodlyPro/force-login)).
 - Nuevo parámetro REST [$format](../REST/$format.md).
 - El objeto [`Session`](../commands/session.md) está ahora disponible en sesiones de usuario remotas y en sesiones de procedimientos almacenados.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R5): lista de todos los bugs que se han corregido en 4D 20 R5.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R5): lista de todos los bugs que se han corregido en 4D 20 R5.
 
 #### Cambios de comportamiento
 
@@ -240,7 +251,7 @@ Lea [**Novedades en 4D 20 R4**](https://blog.4d.com/en-whats-new-in-4d-v20-R4/),
 
 #### Lo más destacado
 
-- Soporte de [formato de cifrado ECDSA\\`](../Admin/tls.md#encryption) para certificados TLS.
+- Soporte de [formato de cifrado ECDSA\\\`](../Admin/tls.md#encryption) para certificados TLS.
 - Las conexiones TLS cliente/servidor y servidor SQL ahora se [configuran dinámicamente](../Admin/tls.md#enabling-tls-with-the-other-servers) (no se requieren archivos de certificado).
 - Formato HTML directo para [exportaciones de definición de estructura](https://doc.4d.com/4Dv20R4/4D/20-R4/Exporting-and-importing-structure-definitions.300-6654851.en.html).
 - Nuevo [Code Live Checker](../code-editor/write-class-method.md#warnings-and-errors) que mejora el control del código durante los pasos de declaración, comprobación de sintaxis y compilación para evitar errores de ejecución.
@@ -250,7 +261,7 @@ Lea [**Novedades en 4D 20 R4**](https://blog.4d.com/en-whats-new-in-4d-v20-R4/),
 - Nuevo comando [`HTTP Parse message`](../commands/http-parse-message.md).
 - Nueva opción de compatibilidad [Impresión no bloqueante](../settings/compatibility.md).
 - Nuevo [modo de edición](../Admin/dataExplorer.md#editing-data) en el Explorador de datos.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R4): lista de todos los bugs que se han corregido en 4D 20 R4.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R4): lista de todos los bugs que se han corregido en 4D 20 R4.
 
 #### Cambios de comportamiento
 
@@ -274,7 +285,7 @@ Lea [**Novedades en 4D 20 R3**](https://blog.4d.com/en-whats-new-in-4d-20-vR3/),
 - Los parámetros del archivo de registro se guardan ahora [con el archivo de datos actual](../Backup/settings.md#log-management)
 - Nueva sintaxis para [declarar parámetros variádicos](../Concepts/parameters.md#declaring-variadic-parameters)
 - 4D View Pro: soporte de la [importación](../ViewPro/commands/vp-import-from-blob) y de la [exportación](../ViewPro/commands/vp-export-to-blob) de documentos 4D View Pro al formato Blob.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R3): lista de todos los bugs que se han corregido en 4D 20 R3.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R3): lista de todos los bugs que se han corregido en 4D 20 R3.
 
 #### Cambios de comportamiento
 
@@ -297,7 +308,7 @@ Si sus aplicaciones 4D utilizan conexiones TLS, se recomienda actualizar a 4D 20
 - Nueva capa de red QUIC [configuración de interfaz](../settings/client-server.md#network-layer).
 - 4D View Pro: soporte del formato de archivo **.sjs** para [la importación](../ViewPro/commands/vp-import-document) y la [exportación](../ViewPro/commands/vp-export-document) de documentos.
 - Interfaz Write Pro 4D: nuevo [Asistente de tablas](../WritePro/writeprointerface.md).
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=20_R2): lista de todos los bugs que se han corregido en 4D 20 R2.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/20_R2): lista de todos los bugs que se han corregido en 4D 20 R2.
 
 #### Cambios de comportamiento
 
@@ -305,22 +316,22 @@ Si sus aplicaciones 4D utilizan conexiones TLS, se recomienda actualizar a 4D 20
 
 ## Tabla de librerías (4D v21 LTS)
 
-| Librería  | Versión actual                         | Actualizado en 4D | Comentario                                                                                                                                             |
-| --------- | -------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| BoringSSL | 9b86817                                | **21**            | Utilizado para QUIC                                                                                                                                    |
-| CEF       | 7258                                   | **21**            | Chromium 139                                                                                                                                           |
-| Hunspell  | 1.7.2  | 20                | Utilizado para la corrección ortográfica en formularios 4D y 4D Write Pro                                                                              |
-| ICU       | 77.1                   | **21**            | Esta actualización fuerza una reconstrucción automática de los índices alfanuméricos, textos y objetos.                                |
-| libldap   | 2.6.10 | **21**            |                                                                                                                                                        |
-| libsasl   | 2.1.28 | 20                |                                                                                                                                                        |
-| Liblsquic | 4.2.0  | 20 R10            | Utilizado para QUIC                                                                                                                                    |
-| Libuv     | 1.51.0 | **21**            | Utilizado para QUIC                                                                                                                                    |
-| libZip    | 1.11.4 | **21**            | Utilizado por los componentes zip class, 4D Write Pro, svg y serverNet                                                                                 |
-| LZMA      | 5.8.1  | **21**            |                                                                                                                                                        |
-| ngtcp2    | 1.18.0 | **21**            | Utilizado para QUIC                                                                                                                                    |
-| OpenSSL   | 3.5.7  | **21**            |                                                                                                                                                        |
-| PDFWriter | 4.7.0  | **21**            | Utilizado para [`WP Export document`](../WritePro/commands/wp-export-document.md) y [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
-| SpreadJS  | 17.1.0 | 20 R7             | Consulte [esta entrada de blog](https://blog.4d.com/4d-view-pro-whats-new-in-4d-20-r7/) para obtener una visión general de las nuevas funciones        |
-| webKit    | WKWebView                              | 19                |                                                                                                                                                        |
-| Xerces    | 3.3.0  | **21**            | Utilizado para comandos XML                                                                                                                            |
-| Zlib      | 1.3.1  | **21**            |                                                                                                                                                        |
+| Librería  | Versión actual                         | Actualizado en 4D        | Comentario                                                                                                                                             |
+| --------- | -------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BoringSSL | 9b86817                                | **21**                   | Utilizado para QUIC                                                                                                                                    |
+| CEF       | 7258                                   | **21**                   | Chromium 139                                                                                                                                           |
+| Hunspell  | 1.7.2  | 20                       | Utilizado para la corrección ortográfica en formularios 4D y 4D Write Pro                                                                              |
+| ICU       | 77.1                   | **21**                   | Esta actualización fuerza una reconstrucción automática de los índices alfanuméricos, textos y objetos.                                |
+| libldap   | 2.6.10 | **21**                   |                                                                                                                                                        |
+| libsasl   | 2.1.28 | 20                       |                                                                                                                                                        |
+| Liblsquic | 4.2.0  | 20 R10                   | Utilizado para QUIC                                                                                                                                    |
+| Libuv     | 1.51.0 | **21**                   | Utilizado para QUIC                                                                                                                                    |
+| libZip    | 1.11.4 | **21**                   | Utilizado por los componentes zip class, 4D Write Pro, svg y serverNet                                                                                 |
+| LZMA      | 5.8.1  | **21**                   |                                                                                                                                                        |
+| ngtcp2    | 1.18.0 | **21**                   | Utilizado para QUIC                                                                                                                                    |
+| OpenSSL   | 3.5.10 | **21.3** |                                                                                                                                                        |
+| PDFWriter | 4.7.0  | **21**                   | Utilizado para [`WP Export document`](../WritePro/commands/wp-export-document.md) y [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
+| SpreadJS  | 17.1.0 | 20 R7                    | Consulte [esta entrada de blog](https://blog.4d.com/4d-view-pro-whats-new-in-4d-20-r7/) para obtener una visión general de las nuevas funciones        |
+| webKit    | WKWebView                              | 19                       |                                                                                                                                                        |
+| Xerces    | 3.3.0  | **21**                   | Utilizado para comandos XML                                                                                                                            |
+| Zlib      | 1.3.1  | **21**                   |                                                                                                                                                        |

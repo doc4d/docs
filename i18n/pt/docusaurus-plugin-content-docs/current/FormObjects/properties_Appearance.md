@@ -15,7 +15,7 @@ Além disso, no macOS, a propriedade do botão padrão modifica a aparência do 
 
 > O botão tem de ter uma altura padrão para obter o aspeto de botão predefinido.
 
-No Windows, o conceito de "escolha recomendada" não é compatível: somente o botão focalizado tem uma aparência diferente em tempo de execução e a tecla **Enter** está vinculada ao botão focalizado. No entanto, no editor de formulários 4D, o botão padrão é representado por um contorno azul:
+No Windows, o conceito de "escolha recomendada" não é compatível: somente o botão focalizado tem uma aparência diferente em tempo de execução e a tecla **Enter** está vinculada ao botão focalizado. However, in the 4D form editor, the default button is represented with a blue outline when using [regular](button_overview.md#regular) or [flat](button_overview.md#flat) style (no specific outline is drawn when using [custom](button_overview.md#custom) style):
 
 ![](../assets/en/FormObjects/property_defaultButtonWindows.en.png)
 
@@ -27,7 +27,27 @@ No Windows, o conceito de "escolha recomendada" não é compatível: somente o b
 
 #### Objectos suportados
 
-[Botão regular](button_overview.md#regular) - [Botão plano](button_overview.md#regular)
+[Custom Button](button_overview.md#custom) - [Regular Button](button_overview.md#regular) - [Flat Button](button_overview.md#regular)
+
+---
+
+## Exibir fonte da fórmula como símbolo
+
+Exibe o texto fonte das fórmulas como símbolos quando as expressões são mostradas como referências.
+
+#### Gramática JSON
+
+| Nome                   | Tipo de dados | Valores possíveis         |
+| ---------------------- | ------------- | ------------------------- |
+| displayFormulaAsSymbol | boolean       | true (padrão), false      |
+
+#### Objectos suportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ---
 
@@ -137,7 +157,7 @@ Define a resolução do ecrã para o conteúdo da área 4D Write Pro. Por padrã
 
 ---
 
-## Mostrar fundo
+## Mostrar fundo e elementos ancorados
 
 Apresenta/oculta as imagens de fundo e a cor de fundo.
 
@@ -146,6 +166,26 @@ Apresenta/oculta as imagens de fundo e a cor de fundo.
 | Nome           | Tipo de dados | Valores possíveis                       |
 | -------------- | ------------- | --------------------------------------- |
 | showBackground | boolean       | true (padrão), false |
+
+#### Objectos suportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
+
+---
+
+## Mostrar imagens vazias ou não suportadas
+
+Exibe/oculta um retângulo preto para imagens que não podem ser carregadas ou calculadas (imagens vazias ou imagens em um formato não suportado).
+
+#### Gramática JSON
+
+| Nome             | Tipo de dados | Valores possíveis         |
+| ---------------- | ------------- | ------------------------- |
+| showEmptyImages  | boolean       | true (padrão), false      |
 
 #### Objectos suportados
 
@@ -325,6 +365,34 @@ Com a propriedade Mostrar as referências ativada, a referência é apresentada:
 
 ---
 
+## Mostrar bordas de tabela
+
+Exibe bordas internas e externas de tabelas como linhas pontilhadas quando essas bordas estão parcial ou totalmente invisíveis. Isso facilita o layout da página (mais acessível, redimensionamento mais visual) e a entrada de dados (conveniente no caso de células mescladas, por exemplo).
+
+![](../assets/en/FormObjects/visible.png)
+
+:::tip Related blog post
+
+[4D Write Pro: Make Hidden Table Borders Visible (Temporarily)](https://blog.4d.com/4d-write-pro-make-hidden-table-borders-visible-temporarily/)
+
+:::
+
+#### Gramática JSON
+
+| Nome             | Tipo de dados | Valores possíveis         |
+| ---------------- | ------------- | ------------------------- |
+| showTableBorders | boolean       | true, false (padrão)      |
+
+#### Objectos suportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
+
+---
+
 ## Mostrar régua vertical
 
 Muestra/oculta la regla vertical cuando la vista del documento está en modo [Página](#view-mode).
@@ -355,7 +423,7 @@ Quando os controles de aba com uma direção personalizada são exibidos no Wind
 
 | Nome            | Tipo de dados | Valores possíveis |
 | --------------- | ------------- | ----------------- |
-| labelsPlacement | boolean       | "top", "bottom"   |
+| labelsPlacement | text          | "top", "bottom"   |
 
 #### Objectos suportados
 
@@ -379,7 +447,7 @@ Quando os controles de aba com uma direção personalizada são exibidos no Wind
 
 #### Veja também
 
-[Guia de referência de 4D View Pro](.../ViewPro/getting-started.md)
+[Guia de referência de 4D View Pro](../ViewPro/getting-started.md)
 
 ---
 

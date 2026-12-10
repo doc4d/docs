@@ -1,6 +1,6 @@
 ---
 id: vp-get-table-column-attributes
-title: VP Get column attributes
+title: VP Get table column attributes
 ---
 
 <details><summary>履歴</summary>
@@ -22,7 +22,7 @@ title: VP Get column attributes
 | 引数         | 型       |                             | 説明                                             |
 | ---------- | ------- | --------------------------- | ---------------------------------------------- |
 | vpAreaName | Text    | ->                          | 4D View Pro フォームオブジェクト名                        |
-| tableName  | Text    | ->                          | Table name                                     |
+| tableName  | Text    | ->                          | 表組みの名称                                         |
 | column     | Integer | ->                          | 表の列のインデックス                                     |
 | sheet      | Integer | ->                          | シートのインデックス (省略した場合はカレントシート) |
 | 戻り値        | Object  | <- | *column* の属性                                   |
@@ -42,13 +42,13 @@ title: VP Get column attributes
 
 このコマンドは、*column* のカレント属性を格納するオブジェクトを返します:
 
-| プロパティ               | 型       | 説明                                                 |
-| ------------------- | ------- | -------------------------------------------------- |
-| dataField           | text    | データコンテキストにおける、表の列のプロパティ名。 表組みが自動で表示されている場合は返されません。 |
-| name                | text    | 表の列の名前。                                            |
-| footerText          | text    | 列のフッター値                                            |
-| footerFormula       | text    | 列のフッターのフォーミュラ。                                     |
-| filterButtonVisible | boolean | 列のフィルターボタンが表示されている場合には true、そうでない場合は false。        |
+| プロパティ               | 型       | 説明                                                |
+| ------------------- | ------- | ------------------------------------------------- |
+| dataField           | text    | データコンテキストにおける、表の列のプロパティ名。表組みが自動で表示されている場合は返されません。 |
+| name                | text    | 表の列の名前。                                           |
+| footerText          | text    | 列のフッター値                                           |
+| footerFormula       | text    | 列のフッターのフォーミュラ。                                    |
+| filterButtonVisible | boolean | 列のフィルターボタンが表示されている場合には true、そうでない場合は false。       |
 
 *tableName* に指定した名称の表組みが見つからない場合、または *column* に指定したインデックスが列数を超える場合には、コマンドは **null** を返します。
 

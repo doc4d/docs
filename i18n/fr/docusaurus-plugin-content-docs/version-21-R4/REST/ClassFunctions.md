@@ -73,7 +73,11 @@ Voir la section [Fonctions exposées vs non exposées](../ORDA/ordaClasses.md#ex
 
 ### `onHTTPGet`
 
-Les fonctions autorisées à être appelées à partir de requêtes HTTP `GET` doivent également être spécifiquement déclarées avec le [mot-clé `onHTTPGet`](../ORDA/ordaClasses.md#onhttpget-keyword). Par exemple :
+Les fonctions autorisées à être appelées à partir de requêtes HTTP `GET` doivent également être spécifiquement déclarées avec le [mot-clé `onHTTPGet`](../ORDA/ordaClasses.md#onhttpget-keyword). Les fonctions déclarées uniquement avec `exposed` ne peuvent être appelées qu'avec la méthode `POST`.
+
+Ne déclarez avec `onHTTPGet` que les fonctions qui lisent et renvoient du contenu : en fonction de la [valeur `SameSite`](../WebServer/webServerConfig.md#session-cookie-samesite) du cookie de session, un lien présent sur un autre site web peut envoyer une requête qui s'exécute dans la session d'un utilisateur connecté (voir la mise en garde dans la [section consacrée au mot-clé `onHTTPGet`](../ORDA/ordaClasses.md#onhttpget-keyword)).
+
+Par exemple :
 
 ```4d
 //autoriser les requêtes GET

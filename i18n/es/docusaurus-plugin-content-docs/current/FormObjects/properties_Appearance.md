@@ -15,7 +15,7 @@ Además, en macOS, la propiedad del botón por defecto modifica la apariencia de
 
 > El botón debe tener una altura estándar para obtener la apariencia de botón por defecto.
 
-En Windows, el concepto de "opción recomendada" no está soportado: sólo el botón enfocado tiene una apariencia diferente en tiempo de ejecución y la tecla **Intro** está vinculada al botón enfocado. Sin embargo, en el editor de formularios de 4D, el botón por defecto se representa con un contorno azul:
+En Windows, el concepto de "opción recomendada" no está soportado: sólo el botón enfocado tiene una apariencia diferente en tiempo de ejecución y la tecla **Intro** está vinculada al botón enfocado. Sin embargo, en el editor de formularios 4D, el botón predeterminado se representa con un contorno azul cuando se utiliza el estilo [clásico](button_overview.md#regular) o [plano](button_overview.md#flat) (no se dibuja ningún contorno específico cuando se utiliza el estilo [personalizado](button_overview.md#custom)):
 
 ![](../assets/en/FormObjects/property_defaultButtonWindows.en.png)
 
@@ -27,9 +27,25 @@ En Windows, el concepto de "opción recomendada" no está soportado: sólo el bo
 
 #### Objetos soportados
 
-[Botón regular ](button_overview.md#regular) - [Botón plano](button_overview.md#regular)
+[Botón personalizado](button_overview.md#custom) - [Botón normal](button_overview.md#regular) - [Botón plano](button_overview.md#regular)
 
----
+## Mostrar la fórmula fuente como símbolo
+
+Displays source text of formulas as symbols when expressions are shown as references.
+
+#### Gramática JSON
+
+| Nombre                 | Tipos de datos | Valores posibles                             |
+| ---------------------- | -------------- | -------------------------------------------- |
+| displayFormulaAsSymbol | boolean        | true (por defecto), false |
+
+#### Objetos soportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ## Ocultar rectángulo de enfoque
 
@@ -137,7 +153,7 @@ Define la resolución de la pantalla para el contenido del área 4D Write Pro. P
 
 ---
 
-## Mostrar el fondo
+## Mostrar fondo y elementos anclados
 
 Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
@@ -155,7 +171,23 @@ Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
----
+## Mostrar imágenes vacías o no soportadas
+
+Displays/hides a black rectangle for images that cannot be loaded or computed (empty images or images in an unsupported format).
+
+#### Gramática JSON
+
+| Nombre          | Tipos de datos | Valores posibles                             |
+| --------------- | -------------- | -------------------------------------------- |
+| showEmptyImages | boolean        | true (por defecto), false |
+
+#### Objetos soportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ## Mostrar los pies de página
 
@@ -323,7 +355,31 @@ Con la propiedad Mostrar referencias activada, se muestra la referencia:
 
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
----
+## Mostrar bordes de la tabla
+
+Displays internal and external table borders as dotted lines when these borders are partially or totally invisible. Esto facilita el diseño de la página (mayor accesibilidad y un ajuste de tamaño más intuitivo) y la introducción de datos (lo cual resulta muy práctico, por ejemplo, en el caso de las celdas fusionadas).
+
+![](../assets/en/FormObjects/visible.png)
+
+:::tip Entrada de blog relacionada
+
+[4D Write Pro: Make Hidden Table Borders Visible (Temporarily)](https://blog.4d.com/4d-write-pro-make-hidden-table-borders-visible-temporarily/)
+
+:::
+
+#### Gramática JSON
+
+| Nombre           | Tipos de datos | Valores posibles                             |
+| ---------------- | -------------- | -------------------------------------------- |
+| showTableBorders | boolean        | true, false (por defecto) |
+
+#### Objetos soportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ## Mostrar regla vertical
 
@@ -355,7 +411,7 @@ Cuando los controles de pestañas con una dirección personalizada se muestran e
 
 | Nombre          | Tipos de datos | Valores posibles |
 | --------------- | -------------- | ---------------- |
-| labelsPlacement | boolean        | "top", "bottom"  |
+| labelsPlacement | text           | "top", "bottom"  |
 
 #### Objetos soportados
 

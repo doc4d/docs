@@ -53,7 +53,7 @@ Les objets IMAP Transporter sont instanciés avec la commande [IMAP New transpor
 
 | Paramètres | Type                               |                             | Description                                        |
 | ---------- | ---------------------------------- | :-------------------------: | -------------------------------------------------- |
-| parameter  | Object                             |              ->             | Configuration du serveur de messagerie             |
+| paramètres | Object                             |              ->             | Configuration du serveur de messagerie             |
 | Résultat   | 4D.IMAPTransporter | <- | [Objet transporteur IMAP](#objet-imap-transporter) |
 
 </div>
@@ -683,7 +683,7 @@ End if
 
 #### Description
 
-La fonction `.expunge()` <!-- REF #IMAPTransporterClass.expunge().Summary -->supprime tous les messages marqués "deleted" du serveur de messagerie IMAP.<!-- END REF --> Le marqueur "deleted" peut être fixé avec les fonctions [`.delete()`](#delete) ou [`.addFlags()`](#addflags).
+La fonction `.expunge()` <!-- REF #IMAPTransporterClass.expunge().Summary -->supprime tous les messages avec le flag "deleted" du serveur de messagerie IMAP.<!-- END REF --> Le flag "deleted" peut être défini avec les méthodes [`.delete()`](#delete) ou [`.addFlags()`](#addflags).
 
 **Objet retourné**
 
@@ -835,7 +835,7 @@ Chaque objet de la collection retournée contient les propriétés suivantes :
 | \[].name        | Text    | Nom de la boîte de réception. Retourné si withBoxProperties=true ou withBoxInfo=true                                                                                                                                                                                                                                                                                                                                        |
 | \[].selectable  | Boolean | Indique si les droits d'accès permettent ou non de sélectionner la boîte aux lettres : <ul><li>true - la boîte aux lettres peut être sélectionnée</li><li>false - la boîte aux lettres ne peut pas être sélectionnée</li></ul> Retourné si withBoxProperties=true                                                                                                                                                           |
 | \[].inferior    | Boolean | Indique si les droits d'accès permettent ou non de créer une hiérarchie inférieure dans la boîte aux lettres : <ul><li>true - un niveau inférieur peut être créé</li><li>false - un niveau inférieur ne peut pas être créé</li></ul> Retourné si withBoxProperties=true                                                                                                                                                     |
-| \[].interesting | Boolean | Indique si la boîte aux lettres a été marquée comme "intéressante" par le serveur : <ul><li>true - La boîte aux lettres a été marquée comme "intéressante" par le serveur. Par exemple, elle peut contenir de nouveaux messages.</li><li>false - La boîte aux lettres n'a pas été marquée comme "intéressante" par le serveur</li>.</ul> Retourné si withBoxProperties=true |
+| \[].interesting | Boolean | Indique si la boîte aux lettres a été marquée comme "intéressante" par le serveur : <ul><li>true - La boîte aux lettres a été marquée comme "intéressante" par le serveur. Par exemple, elle peut contenir de nouveaux messages.</li><li>faux - la boite de réception n'a pas été marquée comme "intéressante" par le serveur.</li></ul>	Retourné si withBoxProperties=true |
 | [].mailCount     | Number  | Nombre de messages dans la boîte inbox. Retourné si withBoxInfo=true                                                                                                                                                                                                                                                                                                                                                        |
 | [].mailRecent    | Number  | Nombre de messages portant le marqueur "recent" (indiquant les nouveaux messages). Retourné si withBoxInfo=true                                                                                                                                                                                                                                                                                          |
 | [].mailUnseen    | Number  | Nombre de messages marqués "unseen". Retourné si withBoxInfo=true                                                                                                                                                                                                                                                                                                                                                           |
@@ -1639,7 +1639,7 @@ searchCriteria = HEADER CONTENT-TYPE "E" NOT SUBJECT "o" NOT HEADER CONTENT-TYPE
 A noter que dans les deux derniers exemples, le résultat de la recherche est différent lorsque vous enlevez les parenthèses de la première liste de mots-clés.
 
 - Le paramètre *searchCriteria* peut inclure optionnellement l'instruction \[CHARSET]. Cette instruction est composée du mot "CHARSET" suivi d'un jeu de caractères défini \[CHARSET] (US ASCII, ISO-8859). Elle indique le codage de caractères utilisé dans la chaine *searchCriteria*. Par conséquent, vous devez convertir la chaîne *searchCriteria* dans le jeu de caractères spécifié si vous utilisez l'instruction \[CHARSET] (voir les commandes `CONVERT FROM TEXT` ou `Convert to text`).
-  Par défaut, 4D encode la chaîne de critères searchCriteria en "Quotable Printable" si elle contient des caractères étendus.
+Par défaut, 4D encode la chaîne de critères searchCriteria en "Quotable Printable" si elle contient des caractères étendus.
 
 ```
 searchCriteria = CHARSET "ISO-8859" BODY "Help"
@@ -1652,23 +1652,23 @@ searchCriteria = CHARSET "ISO-8859" BODY "Help"
 Les mots-clés de recherche peuvent traiter des valeurs des types suivants :
 
 - **Valeurs de type date** : Les valeurs de type date sont placées dans des chaînes formatées de la manière suivante : *date-day+"-"+date-month+"-"+date-year* où date-day indique la date du jour dans le mois (2 caractères maxi), date-month indique le mois (Jan/Feb/Mar/Apr/May/Jun/Jul/Aug/Sep/Oct/Dec) et date-year indique l’année sur 4 chiffres.
-  Exemple : `searchCriteria = SENTBEFORE 1-Feb-2020` (il n’est généralement pas nécessaire de mettre une date entre guillemets puisqu’elle ne contient pas de caractères spéciaux)
+Exemple : `searchCriteria = SENTBEFORE 1-Feb-2020` (il n’est généralement pas nécessaire de mettre une date entre guillemets puisqu’elle ne contient pas de caractères spéciaux)
 
 - **Valeurs de type chaîne** : Les valeurs de type chaîne peuvent contenir tout type de caractère et doivent être placées entre des guillemets. Toutefois, si la chaîne ne contient pas de caractères spéciaux (des espaces par exemple), les guillemets ne sont pas obligatoires. Dans tous les cas, les guillemets vous permettent de vous assurer que la chaîne sera correctement interprétée.
-  Exemple : `searchCriteria = FROM "SMITH"`
-  Pour toutes les clés de recherche qui utilisent des chaînes, un message correspond à la clé si la chaîne est une sous-chaîne du champ. La recherche ne tient pas compte de la casse des caractères.
+Exemple : `searchCriteria = FROM "SMITH"`
+Pour toutes les clés de recherche qui utilisent des chaînes, un message correspond à la clé si la chaîne est une sous-chaîne du champ. La recherche ne tient pas compte de la casse des caractères.
 
 - **Noms de champs** : Les valeurs de type nom de champ contiennent le nom d’un champ d’en-tête.
-  Exemple : `searchCriteria = HEADER CONTENT-TYPE "MIXED"`
+Exemple : `searchCriteria = HEADER CONTENT-TYPE "MIXED"`
 
 - **Marqueurs** : Les valeurs de type marqueur (flags) acceptent un ou plusieurs mots-clés (y compris des marqueurs standard) séparés par des espaces.
-  Exemple : `searchCriteria = KEYWORD \Flagged \Draft`
+Exemple : `searchCriteria = KEYWORD \Flagged \Draft`
 
 - **Ensemble de messages** : Les valeurs de ce type désignent un ensemble de messages. Elles contiennent une liste de numéros de messages dans un ordre croissant, de 1 au nombre total de messages dans la boîte aux lettres. Les numéros sont séparés par des virgules ; un deux-points (:) indique un intervalle (inclusif) de numéros.
-  Exemples :
-  `2,4:7,9,12:*` est `2,4,5,6,7,9,12,13,14,15` pour une boîte aux lettres contenant 15 messages.
-  `searchCriteria = 1:5 ANSWERED` recherche, parmi les messages 1 à 5, ceux qui comportent le marqueur \Answered.
-  `searchCriteria= 2,4 ANSWERED` recherche, parmi les messages 2 et 4, ceux qui comportent le marqueur \Answered.
+Exemples :
+`2,4:7,9,12:*` est `2,4,5,6,7,9,12,13,14,15` pour une boîte aux lettres contenant 15 messages.
+`searchCriteria = 1:5 ANSWERED` recherche, parmi les messages 1 à 5, ceux qui comportent le marqueur \Answered.
+`searchCriteria= 2,4 ANSWERED` recherche, parmi les messages 2 et 4, ceux qui comportent le marqueur \Answered.
 
 #### Mots-clés de recherche autorisés
 

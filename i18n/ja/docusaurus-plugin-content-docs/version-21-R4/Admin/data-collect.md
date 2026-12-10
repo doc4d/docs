@@ -3,7 +3,7 @@ id: data-collect
 title: データ収集
 ---
 
-4D製品を改善し続けるために、実行中の 4D Server アプリケーションの使用状況データを自動的に収集します。 収集されたデータは、ユーザーエクスペリエンスに影響を与えない形で送信されます。 個人データは収集されません。 個人データ保護に関する4D ポリシーの詳細については、[こちらのページ](https://us.4d.com/privacy-policy)を参照してください。
+4D製品を改善し続けるために、実行中の 4D Server アプリケーションの使用状況データを自動的に収集します。収集されたデータは、ユーザーエクスペリエンスに影響を与えない形で送信されます。個人データは収集されません。個人データ保護に関する4D ポリシーの詳細については、[こちらのページ](https://us.4d.com/privacy-policy)を参照してください。
 
 以下の章では次のようなことを説明しています:
 
@@ -26,9 +26,9 @@ title: データ収集
 
 | データ                                                                                                               | 型                                 | 注記                                                                                                          |
 | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| appServer                                                                                                         | Object                            | アプリケーションサーバー情報に関する情報を格納したオブジェクト                                                                             |
+| appServer                                                                                                         | Object                            | アプリケーションサーバーの情報を格納したオブジェクト                                                                                  |
 | appServer.hits                                                                                    | Number                            | 内部プロセスからのリクエスト数                                                                                             |
-| appServer.bytesIn                                                                                 | Number                            | 内部プロセスから受信したバイト数                                                                                            |
+| appServer.bytesIn                                                                                 | Number                            | 内部プロセスが受信したバイト数                                                                                             |
 | appServer.bytesOut                                                                                | Number                            | 内部プロセスから送信されたバイト数                                                                                           |
 | appServer.executionTime                                                                           | Number                            | 内部プロセスのCPU実行時間                                                                                              |
 | cacheMissBytes                                                                                                    | Object                            | キャッシュミスバイト数                                                                                                 |
@@ -71,7 +71,7 @@ title: データ収集
 | dataSize                                                                                                          | Number                            | データファイルのサイズ (バイト単位)                                                                      |
 | dbServer                                                                                                          | Object                            | DB4D サーバーの情報を格納したオブジェクト                                                                                     |
 | dbServer.hits                                                                                     | Number                            | 内部プロセスからのリクエスト数                                                                                             |
-| dbServer.bytesIn                                                                                  | Number                            | 内部プロセスから受信したバイト数                                                                                            |
+| dbServer.bytesIn                                                                                  | Number                            | 内部プロセスが受信したバイト数                                                                                             |
 | dbServer.bytesOut                                                                                 | Number                            | 内部プロセスから送信されたバイト数                                                                                           |
 | dbServer.executionTime                                                                            | Number                            | 内部プロセスのCPU実行時間                                                                                              |
 | encryptedConnections                                                                                              | Boolean                           | クライアント/サーバー接続が暗号化されている場合は True                                                                              |
@@ -140,12 +140,12 @@ title: データ収集
 
 ## 保存先と送信先
 
-収集されたデータは、4D Server の起動やシャットダウンなどの特定のイベントが発生した際に、データベースごとにテキストファイル(JSON 形式)に書き込まれます。 このファイルは[active 4D folder](../commands/get-4d-folder) 内、つまり以下の場所に保存されます:
+収集されたデータは、4D Server の起動やシャットダウンなどの特定のイベントが発生した際に、データベースごとにテキストファイル(JSON 形式)に書き込まれます。このファイルは[active 4D folder](../commands/get-4d-folder) 内、つまり以下の場所に保存されます:
 
 - Windows: `Users\[userName]\AppData\Roaming\4D Server`
 - macOS: `/Users/[userName]/Library/ApplicationSupport/4D Server`
 
-週に一度、ファイルはネットワーク経由で自動的に 4D に送信されます。 その後、ファイルは Active 4D Folder から削除されます。
+週に一度、ファイルはネットワーク経由で自動的に 4D に送信されます。その後、ファイルは Active 4D Folder から削除されます。
 
 ![](../assets/en/Admin/data-collect.png)
 

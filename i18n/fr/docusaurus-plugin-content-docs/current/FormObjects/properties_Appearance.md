@@ -15,7 +15,7 @@ En outre, sur macOS, la propriété de bouton par défaut modifie l'apparence du
 
 > Le bouton doit avoir une hauteur standard pour obtenir l'apparence du bouton par défaut.
 
-Sous Windows, le concept de "choix recommandé" n'est pas pris en charge : seul le bouton ayant le focus a une apparence différente au moment de l'exécution et la touche **Entrée** est liée au bouton ayant le focus. Cependant, dans l'éditeur de formulaires 4D, le bouton par défaut est représenté par un contour bleu :
+Sous Windows, le concept de "choix recommandé" n'est pas pris en charge : seul le bouton ayant le focus a une apparence différente au moment de l'exécution et la touche **Entrée** est liée au bouton ayant le focus. Cependant, dans l'éditeur de formulaires de 4D, le bouton par défaut est représenté avec un contour bleu lorsque l'on utilise le style [classique](button_overview.md#regular) ou [à plat](button_overview.md#flat) (aucun contour spécifique n'est tracé lorsque l'on utilise le style [personnalisé](button_overview.md#custom)) :
 
 ![](../assets/en/FormObjects/property_defaultButtonWindows.en.png)
 
@@ -27,9 +27,25 @@ Sous Windows, le concept de "choix recommandé" n'est pas pris en charge : seul 
 
 #### Objets pris en charge
 
-[Bouton](button_overview.md#regular) - [Bouton plat](button_overview.md#regular)
+[Custom Button](button_overview.md#custom) - [Regular Button](button_overview.md#regular) - [Flat Button](button_overview.md#regular)
 
----
+## Afficher la formule source avec un symbole
+
+Affiche le texte source des formules sous forme de symboles lorsque les expressions sont affichées comme références.
+
+#### Grammaire JSON
+
+| Nom                    | Type de données | Valeurs possibles                           |
+| ---------------------- | --------------- | ------------------------------------------- |
+| displayFormulaAsSymbol | boolean         | true (par défaut), false |
+
+#### Objets pris en charge
+
+[4D Write Pro area](writeProArea_overview.md)
+
+#### Commandes
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ## Cacher rectangle de focus
 
@@ -137,7 +153,7 @@ Définit la résolution d'écran pour le contenu de la zone 4D Write Pro. Par d�
 
 ---
 
-## Afficher l'arrière-plan
+## Montrer le fond les éléments ancrés
 
 Affiche/masque les images d'arrière-plan et la couleur d'arrière-plan.
 
@@ -155,7 +171,23 @@ Affiche/masque les images d'arrière-plan et la couleur d'arrière-plan.
 
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
----
+## Montrer les images vides ou non prises en charge
+
+Affiche/masque un rectangle noir pour les images qui ne peuvent pas être chargées ou générées (images vides ou images dans un format non pris en charge).
+
+#### Grammaire JSON
+
+| Nom             | Type de données | Valeurs possibles                           |
+| --------------- | --------------- | ------------------------------------------- |
+| showEmptyImages | boolean         | true (par défaut), false |
+
+#### Objets pris en charge
+
+[4D Write Pro area](writeProArea_overview.md)
+
+#### Commandes
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ## Afficher les pieds de page
 
@@ -323,7 +355,31 @@ Lorsque la propriété Afficher les références est activée, la référence s'
 
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
----
+## Afficher les bordures des tableaux
+
+Affiche les bordures internes et externes des tableaux sous forme de lignes pointillées lorsque ces bordures sont partiellement ou totalement invisibles. Cela facilite la mise en page (redimensionnement plus accessible, plus intuitif) et la saisie de données (pratique notamment dans le cas de cellules fusionnées, par exemple).
+
+![](../assets/en/FormObjects/visible.png)
+
+:::tip Article(s) de blog sur le sujet
+
+[4D Write Pro : Rendre visibles les bordures de tableau cachées (temporairement)](https://blog.4d.com/4d-write-pro-make-hidden-table-borders-visible-temporarily/)
+
+:::
+
+#### Grammaire JSON
+
+| Nom              | Type de données | Valeurs possibles                           |
+| ---------------- | --------------- | ------------------------------------------- |
+| showTableBorders | boolean         | true, false (par défaut) |
+
+#### Objets pris en charge
+
+[4D Write Pro area](writeProArea_overview.md)
+
+#### Commandes
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ## Afficher règle verticale
 
@@ -355,7 +411,7 @@ Lorsque des onglets sont affichés avec une direction personnalisée sous Window
 
 | Nom             | Type de données | Valeurs possibles |
 | --------------- | --------------- | ----------------- |
-| labelsPlacement | boolean         | "top", "bottom"   |
+| labelsPlacement | text            | "top", "bottom"   |
 
 #### Objets pris en charge
 

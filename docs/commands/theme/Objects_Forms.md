@@ -25,6 +25,7 @@ slug: /commands/theme/Objects-Forms
 |[<!-- INCLUDE #_command_.OBJECT Get enterable.Syntax -->](../../commands/object-get-enterable)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT GET EVENTS.Syntax -->](../../commands/object-get-events)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get filter.Syntax -->](../../commands/object-get-filter)<br/>|
+|[<!-- INCLUDE #_command_.OBJECT Get flyout mode.Syntax -->](../../commands/object-get-flyout-mode)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get focus rectangle invisible.Syntax -->](../../commands/object-get-focus-rectangle-invisible)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get font.Syntax -->](../../commands/object-get-font)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get font size.Syntax -->](../../commands/object-get-font-size)<br/>|
@@ -40,6 +41,7 @@ slug: /commands/theme/Objects-Forms
 |[<!-- INCLUDE #_command_.OBJECT GET MINIMUM VALUE.Syntax -->](../../commands/object-get-minimum-value)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get multiline.Syntax -->](../../commands/object-get-multiline)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get name.Syntax -->](../../commands/object-get-name)<br/>|
+|[<!-- INCLUDE #_command_.OBJECT Get padding.Syntax -->](../../commands/object-get-padding)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get placeholder.Syntax -->](../../commands/object-get-placeholder)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT Get pointer.Syntax -->](../../commands/object-get-pointer)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT GET PRINT VARIABLE FRAME.Syntax -->](../../commands/object-get-print-variable-frame)<br/>|
@@ -74,6 +76,7 @@ slug: /commands/theme/Objects-Forms
 |[<!-- INCLUDE #_command_.OBJECT SET ENTERABLE.Syntax -->](../../commands/object-set-enterable)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET EVENTS.Syntax -->](../../commands/object-set-events)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET FILTER.Syntax -->](../../commands/object-set-filter)<br/>|
+|[<!-- INCLUDE #_command_.OBJECT SET FLYOUT MODE.Syntax -->](../../commands/object-set-flyout-mode)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET FOCUS RECTANGLE INVISIBLE.Syntax -->](../../commands/object-set-focus-rectangle-invisible)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET FONT.Syntax -->](../../commands/object-set-font)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET FONT SIZE.Syntax -->](../../commands/object-set-font-size)<br/>|
@@ -88,6 +91,7 @@ slug: /commands/theme/Objects-Forms
 |[<!-- INCLUDE #_command_.OBJECT SET MAXIMUM VALUE.Syntax -->](../../commands/object-set-maximum-value)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET MINIMUM VALUE.Syntax -->](../../commands/object-set-minimum-value)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET MULTILINE.Syntax -->](../../commands/object-set-multiline)<br/>|
+|[<!-- INCLUDE #_command_.OBJECT SET PADDING.Syntax -->](../../commands/object-set-padding)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET PLACEHOLDER.Syntax -->](../../commands/object-set-placeholder)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET PRINT VARIABLE FRAME.Syntax -->](../../commands/object-set-print-variable-frame)<br/>|
 |[<!-- INCLUDE #_command_.OBJECT SET RESIZING OPTIONS.Syntax -->](../../commands/object-set-resizing-options)<br/>|

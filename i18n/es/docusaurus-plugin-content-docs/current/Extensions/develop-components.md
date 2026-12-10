@@ -7,7 +7,7 @@ title: Componentes de desarrollo
 
 Un componente 4D es un conjunto de funciones, métodos y formularios 4D que representan una o varias funcionalidades que pueden ser [instaladas y utilizadas en aplicaciones 4D](Concepts/components.md). Por ejemplo, puede desarrollar un componente 4D de correo electrónico que gestione todos los aspectos del envío, la recepción y el almacenamiento de correos electrónicos en aplicaciones 4D.
 
-Puede desarrollar componentes 4D para sus propias necesidades y mantenerlos en privado. You can also [propose them to 4D Corner](https://corner.4d.com/) and [share them with the 4D community](https://github.com/topics/4d-component).
+Puede desarrollar componentes 4D para sus propias necesidades y mantenerlos en privado. También puede [proponerlas a 4D Corner](https://corner.4d.com/) y [compartirlas con la comunidad 4D](https://github.com/topics/4d-component).
 
 ## Definiciones
 
@@ -33,13 +33,13 @@ La creación e instalación de los componentes 4D se realiza directamente desde 
 
 :::note
 
-Interpreted component code can be [edited](#editing-components) and [compiled](../Project/compiler.md#compile-components) directly from the host project if the context is supported.
+El código de los componentes interpretados se puede [editar](#editing-components) y [compilar](../Project/compiler.md#compile-components) directamente desde el proyecto anfitrión, siempre que el contexto lo permita.
 
 :::
 
 ## Creación y edición de componentes desde el host
 
-In interpreted mode, the 4D IDE allows you to create, edit, and compile components directly from the host project. Facilita el desarrollo y el ajuste de componentes en el contexto real de un proyecto local sin tener que abandonarlo o reiniciarlo.
+En modo interpretado, el IDE 4D le permite crear, editar y compilar componentes directamente desde el proyecto principal. Facilita el desarrollo y el ajuste de componentes en el contexto real de un proyecto local sin tener que abandonarlo o reiniciarlo.
 
 ### Creación de componentes
 
@@ -57,7 +57,7 @@ Esta acción abre un cuadro de diálogo de selección de carpeta en el que se el
 :::note Notas
 
 - No se puede almacenar un componente **en el paquete del proyecto** pero **fuera de la carpeta Components**.
-- When a component is created from the host, it is assigned a [default namespace](#default-namespace).
+- Cuando se crea un componente desde el host, se le asigna un [espacio de nombres predeterminado](#default-namespace).
 
 :::
 
@@ -80,7 +80,7 @@ En este contexto, puede abrir, editar y guardar el código de su componente en e
 
 Las [clases expuestas del componente](#sharing-of-classes) y los [métodos compartidos](#sharing-of-project-methods) de su componente pueden editarse desde la pestaña **Métodos del componente** del Explorador.
 
-A specific icon indicates that the component contains shared code:<br/>
+Un icono específico indica que el componente contiene código compartido:<br/>
 ![](../assets/en/Develop/editable-component.png)
 
 Seleccione **Editar...** para abrir el código de su componente en el editor de código. Puede editarlo y guardarlo.
@@ -200,7 +200,7 @@ Por defecto, las clases de los componentes no pueden ser llamadas desde el edito
 
 ### Declaración del namespace
 
-Para permitir que las clases de su componente se expongan en los proyectos locales y sus componentes cargados, introduzca un valor en la opción [**namespace del componente en la class store** en la página General](../settings/general.md#component-namespace-in-the-class-store) de las Propiedades del proyecto matriz. By default, the area is empty (except when the component is [created from the host](#default-namespace)): component classes are not available outside of the component context.
+Para permitir que las clases de su componente se expongan en los proyectos locales y sus componentes cargados, introduzca un valor en la opción [**namespace del componente en la class store** en la página General](../settings/general.md#component-namespace-in-the-class-store) de las Propiedades del proyecto matriz. De forma predeterminada, el espacio de nombres está vacío (excepto cuando el componente se [crea desde el anfitrión](#default-namespace): las clases del componente no están disponibles fuera del contexto del componente.
 
 ![](../assets/en/settings/namespace.png)
 
@@ -210,7 +210,7 @@ Un *namespace* garantiza que no surja ningún conflicto cuando un proyecto local
 
 :::
 
-Al introducir un valor, se declara que las clases de los componentes estarán disponibles en el [almacén de clases de usuario (**cs**)](../Concepts/classes.md#cs) del proyecto principal, así como sus componentes cargados, a través del espacio de nombres `cs.<value>`. Por ejemplo, si introduce "eGeometry" como namespace del componente, asumiendo que ha creado una clase `Rectangle` que contiene una función `getArea()`, una vez que su proyecto se instala como componente, el desarrollador del proyecto local puede escribir:
+Al introducir un valor, se declara que las clases de los componentes estarán disponibles en el [almacén de clases de usuario (**cs**)](../Concepts/classes.md#cs) del proyecto principal, así como sus componentes cargados, a través del `cs.<value>`. Por ejemplo, si introduce "eGeometry" como namespace del componente, asumiendo que ha creado una clase `Rectangle` que contiene una función `getArea()`, una vez que su proyecto se instala como componente, el desarrollador del proyecto local puede escribir:
 
 ```4d
 //en el proyecto principal o en uno de sus componentes
@@ -233,9 +233,9 @@ Las clases ORDA de un componente no están disponibles en el proyecto local. Por
 
 #### Espacio de nombres por defecto
 
-When a new component is [created from the host](#creating-components), a default namespace is automatically assigned to the component.
+Cuando se [crea un nuevo componente desde el host](#creating-components), se le asigna automáticamente un espacio de nombres por defecto.
 
-The default namespace is the component's name, without characters that do not comply with [property naming rules](../Concepts/identifiers.md#object-properties), if any. For example, for a component named "My Component-2", the default namespace will be "MyComponent2".
+El espacio de nombres predeterminado es el nombre del componente, sin caracteres que no cumplan con las [reglas de nomenclatura de propiedades](../Concepts/identifiers.md#object-properties), si los hay. Por ejemplo, para un componente llamado "My Component-2", el espacio de nombres por defecto será "MyComponent2".
 
 ### Clases ocultas
 
@@ -259,6 +259,20 @@ Un archivo de sintaxis (formato JSON) se crea automáticamente durante la fase d
 ![](../assets/en/settings/syntax-code-completion-1.png)
 
 Si no ingresa un [namespace](#declaring-the-component-namespace), los recursos de las clases y de los métodos exposed no se generan incluso si la opción de archivo de sintaxis está marcada.
+
+When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#syntax-description), the syntax file also contains their description and parameter comments. Host projects then display them as plain text in the code completion and help of the compiled component. For example, with the following function in a component class:
+
+```4d
+// Class: Tools
+
+// Scales a value by a factor
+// $value: value to scale
+// $factor: multiplier to apply
+Function scale($value : Real; $factor : Real) : Real
+	return $value*$factor
+```
+
+a host project that types `cs.MyComponent.Tools.new().scale(` sees "Scales a value by a factor" and the `$value:` and `$factor:` lines below the signature.
 
 ## Paso de variables
 
@@ -303,7 +317,7 @@ Cuando se utilizan punteros para que los componentes y el proyecto local se comu
 - El comando `Get pointer` no devolverá un puntero a una variable del proyecto local si se llama desde un componente y viceversa.
 
 - La arquitectura de componentes permite la coexistencia, dentro del mismo proyecto interpretado, de componentes interpretados y compilados (a la inversa, en un proyecto compilado sólo pueden utilizarse componentes compilados). Para utilizar punteros en este caso, debe respetar el siguiente principio: el intérprete puede desanclar un puntero construido en modo compilado; sin embargo, en modo compilado, no puede desanclar un puntero construido en modo interpretado.
-  Ilustremos este principio con el siguiente ejemplo: dados dos componentes, C (compilado) e I (interpretado), instalados en el mismo proyecto local.
+Ilustremos este principio con el siguiente ejemplo: dados dos componentes, C (compilado) e I (interpretado), instalados en el mismo proyecto local.
 
 - Si el componente C define la variable `myCvar`, el componente I puede acceder al valor de esta variable utilizando el puntero `->myCvar`.
 
@@ -497,7 +511,7 @@ Las llaves soportadas en los archivos `Info.plist` de los componentes son en su 
 
 Se pueden definir las siguientes teclas:
 
-| tecla                                                      | descripción                                                                                                                                                                                      |
+| key                                                        | description                                                                                                                                                                                      |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | CFBundleName                                               | Nombre del componente (interno)                                                                                                                                               |
 | CFBundleDisplayName                                        | Nombre del componente a mostrar                                                                                                                                                                  |
@@ -549,5 +563,5 @@ Para proteger eficazmente el código de un componente, basta con [compilar y gen
 
 Lo animamos a que apoye a la comunidad de desarrolladores 4D compartiendo sus componentes, preferiblemente en la plataforma [GitHub](https://github.com/topics/4d-component). Recomendamos que utilice el tema **`4d-component`** para ser referenciado correctamente.
 
-Use the [4D Corner platform](https://corner.4d.com/) to browse among existing components, and to register your own 4D components.
+Utilice la [plataforma 4D Corner](https://corner.4d.com/) para navegar entre los componentes existentes y registrar sus propios componentes 4D.
 

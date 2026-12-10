@@ -31,6 +31,24 @@ En Windows, el concepto de "opción recomendada" no está soportado: sólo el bo
 
 ---
 
+## Mostrar la fórmula fuente como símbolo
+
+Muestra el texto original de las fórmulas como símbolos cuando las expresiones se muestran como referencias.
+
+#### Gramática JSON
+
+| Nombre                 | Tipos de datos | Valores posibles                             |
+| ---------------------- | -------------- | -------------------------------------------- |
+| displayFormulaAsSymbol | boolean        | true (por defecto), false |
+
+#### Objetos soportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
+
 ## Ocultar rectángulo de enfoque
 
 Durante la ejecución, un campo o toda área introducible es delimitada por un rectángulo de selección cuando tiene el foco (a través de la tecla Tab o un simple clic). Puede ocultar este rectángulo activando esta propiedad. Ocultar el rectángulo de enfoque puede ser útil en el caso de interfaces específicas.
@@ -131,7 +149,7 @@ Define la resolución de la pantalla para el contenido del área 4D Write Pro. P
 
 ---
 
-## Mostrar el fondo
+## Mostrar fondo y elementos anclados
 
 Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
@@ -150,6 +168,24 @@ Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ---
+
+## Mostrar imágenes vacías o no soportadas
+
+Displays/hides a black rectangle for images that cannot be loaded or computed (empty images or images in an unsupported format).
+
+#### Gramática JSON
+
+| Nombre          | Tipos de datos | Valores posibles                             |
+| --------------- | -------------- | -------------------------------------------- |
+| showEmptyImages | boolean        | true (por defecto), false |
+
+#### Objetos soportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 ## Mostrar los pies de página
 
@@ -319,6 +355,26 @@ Con la propiedad Mostrar referencias activada, se muestra la referencia:
 
 ---
 
+## Mostrar bordes de la tabla
+
+Muestra los bordes internos y externos de las tablas como líneas punteadas cuando dichos bordes son parcial o totalmente invisibles. Esto facilita el diseño de la página (mayor accesibilidad y un ajuste de tamaño más intuitivo) y la introducción de datos (lo cual resulta muy práctico, por ejemplo, en el caso de las celdas fusionadas).
+
+![](../assets/en/FormObjects/visible.png)
+
+#### Gramática JSON
+
+| Nombre           | Tipos de datos | Valores posibles                             |
+| ---------------- | -------------- | -------------------------------------------- |
+| showTableBorders | boolean        | true, false (por defecto) |
+
+#### Objetos soportados
+
+[Área 4D Write Pro](writeProArea_overview.md)
+
+#### Comandos
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
+
 ## Mostrar regla vertical
 
 Muestra/oculta la regla vertical cuando la vista del documento está en modo [Página](#view-mode).
@@ -349,7 +405,7 @@ Cuando los controles de pestañas con una dirección personalizada se muestran e
 
 | Nombre          | Tipos de datos | Valores posibles |
 | --------------- | -------------- | ---------------- |
-| labelsPlacement | boolean        | "top", "bottom"  |
+| labelsPlacement | text           | "top", "bottom"  |
 
 #### Objetos soportados
 

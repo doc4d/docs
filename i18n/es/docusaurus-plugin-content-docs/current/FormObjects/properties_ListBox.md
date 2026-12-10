@@ -164,15 +164,9 @@ Número de columnas que no se pueden mover durante la ejecución.
 
 ## Número de columnas
 
-Define el número de columnas del list box.
+Sets the length of the [column collection](#columns) of the list box.
 
 > Puede añadir o eliminar columnas dinámicamente por programación, utilizando comandos como [`LISTBOX INSERT COLUMN`](../commands/listbox-insert-column) o [`LISTBOX DELETE COLUMN`](../commands/listbox-delete-column).
-
-#### Gramática JSON
-
-| Nombre      | Tipos de datos | Valores posibles          |
-| ----------- | -------------- | ------------------------- |
-| columnCount | integer        | mínimo: 1 |
 
 #### Objetos soportados
 
@@ -247,7 +241,7 @@ Designa la opción para permitir a los usuarios seleccionar líneas:
 
 - **Ninguna**: las líneas no se pueden seleccionar si se elige este modo. Hacer clic en la lista no tendrá ningún efecto a menos que la opción [Edición con un solo clic](properties_Entry.md#single-click-edit) esté activada. Las teclas de navegación sólo hacen que la lista se desplace; no se genera el evento de formulario `On Selection Change`.
 - **Simple**: en este modo se puede seleccionar una línea a la vez. Si hace clic en una línea, la seleccionará. Un **Ctrl+clic** (Windows) o **Comando+clic** (macOS) en una fila cambia su estado (entre seleccionado o no).  
-  Las teclas de flecha arriba y abajo seleccionan el registro anterior/siguiente en la lista. Las otras teclas de navegación se desplazan por la lista. El evento de formulario `On Selection Change` se genera cada vez que se cambia la línea actual.
+Las teclas de flecha arriba y abajo seleccionan el registro anterior/siguiente en la lista. Las otras teclas de navegación se desplazan por la lista. El evento de formulario `On Selection Change` se genera cada vez que se cambia la línea actual.
 - **Múltiple**: en este modo se pueden seleccionar varias líneas simultáneamente.
 
 #### Gramática JSON

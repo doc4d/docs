@@ -15,9 +15,10 @@ In addition, on macOS, the default button property modifies the button's appeara
 
 > Button must have a standard height to get the default button appearance.
 
-On Windows, the concept of "recommended choice" is not supported: only the focused button has a different appearance at runtime and the **Enter** key is bound to the focused button. However, in the 4D form editor, the default button is represented with a blue outline:
+On Windows, the concept of "recommended choice" is not supported: only the focused button has a different appearance at runtime and the **Enter** key is bound to the focused button. However, in the 4D form editor, the default button is represented with a blue outline when using [regular](button_overview.md#regular) or [flat](button_overview.md#flat) style (no specific outline is drawn when using [custom](button_overview.md#custom) style):
 
 ![](../assets/en/FormObjects/property_defaultButtonWindows.en.png)
+
 
 #### JSON Grammar
 
@@ -27,9 +28,30 @@ defaultButton|boolean|true, false |
 
 #### Objects Supported
 
-[Regular Button](button_overview.md#regular) - [Flat Button](button_overview.md#regular)
+[Custom Button](button_overview.md#custom) - [Regular Button](button_overview.md#regular) - [Flat Button](button_overview.md#regular)
 
----
+
+
+## Display formula source as symbol
+ 
+Displays source text of formulas as symbols when expressions are shown as references.
+
+#### JSON Grammar
+
+|Name|Data Type|Possible Values|
+|---|---|---|
+displayFormulaAsSymbol|boolean|true (default), false|
+
+#### Objects Supported
+
+[4D Write Pro area](writeProArea_overview.md)
+
+#### Commands
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
+
+
+
 
 ## Hide focus rectangle  
 
@@ -145,8 +167,8 @@ dpi|number|0=automatic, 72, 96 |
 
 ---
 
-## Show background
-
+## Show background and anchored elements
+ 
 Displays/hides both background images and background color.
 
 #### JSON Grammar
@@ -164,7 +186,26 @@ showBackground|boolean|true (default), false|
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 
----
+
+
+## Show empty or unsupported images
+
+Displays/hides a black rectangle for images that cannot be loaded or computed (empty images or images in an unsupported format).
+
+#### JSON Grammar
+
+|Name|Data Type|Possible Values|
+|---|---|---|
+showEmptyImages|boolean|true (default), false|
+
+#### Objects Supported
+
+[4D Write Pro area](writeProArea_overview.md)
+
+#### Commands
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
+
 
 ## Show footers
 
@@ -339,7 +380,35 @@ showReferences|boolean|true, false (default)|
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
 
----
+## Show table borders
+
+Displays internal and external table borders as dotted lines when these borders are partially or totally invisible. This facilitates page layout (more accessible, more visual resizing) and data entry (convenient in the case of merged cells, for example).
+
+![](../assets/en/FormObjects/visible.png)
+
+
+:::tip Related blog post
+
+[4D Write Pro: Make Hidden Table Borders Visible (Temporarily)](https://blog.4d.com/4d-write-pro-make-hidden-table-borders-visible-temporarily/)
+
+:::
+
+#### JSON Grammar
+
+|Name|Data Type|Possible Values|
+|---|---|---|
+showTableBorders|boolean|true, false (default)|
+
+#### Objects Supported
+
+[4D Write Pro area](writeProArea_overview.md)
+
+#### Commands
+
+[WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
+
+
+
 
 ## Show vertical ruler
 
@@ -372,7 +441,7 @@ When tab controls with a custom direction are displayed under Windows, they auto
 
 |Name|Data Type|Possible Values|
 |---|---|---|
-labelsPlacement|boolean|"top", "bottom" |
+labelsPlacement|text|"top", "bottom" |
 
 #### Objects Supported
 

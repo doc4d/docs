@@ -18,7 +18,7 @@ Les objets session sont retournés par la commande [`Session`](../commands/sessi
 
 Les types de sessions suivants sont pris en charge par cette classe :
 
-- [**Sessions utilisateur Web**](WebServer/sessions.md) : Les sessions utilisateur Web sont disponibles lorsque [les sessions évolutives (scalable sessions) sont activées dans votre projet](WebServer/sessions.md#enabling-web-sessions). Elles sont utilisées pour les connexions Web (y compris les accès REST) et sont contrôlées par les [privilèges](../ORDA/privileges.md) qui leur sont attribués.
+- [**Sessions utilisateur Web**](../WebServer/sessions.md) : Les sessions utilisateur Web sont disponibles lorsque [les sessions évolutives (scalable sessions) sont activées dans votre projet](../WebServer/sessions.md#enabling-web-sessions). Elles sont utilisées pour les connexions Web (y compris les accès REST) et sont contrôlées par les [privilèges](../ORDA/privileges.md) qui leur sont attribués.
 - [**Sessions utilisateur distant**](../Desktop/sessions.md#remote-user-sessions) : Dans les applications client/serveur, les utilisateurs distants ont leurs propres sessions, gérées depuis le client et le serveur.
 - [**Sessions procédures stockées**](../Desktop/sessions.md#stored-procedure-sessions) : Session utilisateur virtuelle pour toutes les procédures stockées exécutées sur le serveur.
 - [**Sessions autonomes**](../Desktop/sessions.md#standalone-sessions): Session locale retournée dans une application mono-utilisateur (utile dans les phases de développement et de test des applications client/serveur).
@@ -518,19 +518,19 @@ La propriété `.info` <!-- REF #SessionClass.info.Summary -->décrit la session
 
 L'objet `.info` contient les propriétés suivantes:
 
-| Propriété        | Type          | Description                                                                                                                                                                                                                                                 |
-| ---------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type             | Text          | Type de session : "remote", "storedProcedure", "standalone", "rest", "web"                                                                                                                                                                  |
-| userName         | Text          | Nom d'utilisateur 4D (même valeur que [`.userName`](#username))                                                                                                                                                                          |
-| machineName      | Text          | <ul><li>Sessions distantes (serveur) : nom de la machine distante.</li><li>Sessions distantes (client) : nom de la machine locale.</li><li>Session procédures stockées : nom de la machine serveur.</li><li> Session autonome : nom de la machine</li></ul> |
-| systemUserName   | Text          | <ul><li>Sessions distantes (serveur) : nom de la session système ouverte sur la machine distante.</li><li>Sessions distantes (client) : nom de la session système locale</li><ul>                                                                           |
-| IPAddress        | Text          | <ul><li>Sessions distantes (serveur) : Adresse IP de la machine distante.</li><li>Sessions distantes (client) : Adresse IP de la machine locale.</li><li>Session autonome : "localhost"</li></ul>                                                           |
-| hostType         | Text          | Type d'hôte : "windows", "mac" ou "browser"                                                                                                                                                                                                 |
-| creationDateTime | Date ISO 8601 | Date et heure de la création de la session (session autonome : date et heure du démarrage de l'application)                                                                                                              |
-| state            | Text          | État de la session : "active", "postponed", "sleeping"                                                                                                                                                                                      |
-| ID               | Text          | UUID de session (même valeur que [`.id`](#id))                                                                                                                                                                                           |
-| persistentID     | Text          | Sessions distantes server/clients : ID persistant de la session                                                                                                                                                                             |
-| unreachableSince | Integer       | Sessions distantes : Nombre de secondes depuis que le pair est injoignable. Sur 4D Server, cet attribut est accessible dans la propriété [`Process activity.sessions`](../commands/process-activity).       |
+| Propriété        | Type          | Description                                                                                                                                                                                                                                           |
+| ---------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type             | Text          | Type de session : "remote", "storedProcedure", "standalone", "rest", "web"                                                                                                                                                            |
+| userName         | Text          | Nom d'utilisateur 4D (même valeur que [`.userName`](#username))                                                                                                                                                                    |
+| machineName      | Text          | <ul><li>Sessions distantes : nom de la machine distante.</li><li>Sessions client : nom de la machine locale.</li><li>Session de procédures stockées : nom de la machine serveur.</li><li> Session autonome : nom de la machine</li></ul>              |
+| systemUserName   | Text          | <ul><li>Sessions distantes : nom de la session système ouverte sur la machine distante.</li><li>Sessions client : nom de la session système locale</li><ul>                                                                                           |
+| IPAddress        | Text          | <ul><li>Sessions distantes : Adresse IP de la machine distante.</li><li>Sessions distantes (client) : Adresse IP de la machine locale.</li><li>Session autonome : "localhost"</li></ul>                                                               |
+| hostType         | Text          | Type d'hôte : "windows", "mac" ou "browser"                                                                                                                                                                                           |
+| creationDateTime | Date ISO 8601 | Date et heure de la création de la session (session autonome : date et heure du démarrage de l'application)                                                                                                        |
+| state            | Text          | État de la session : "active", "postponed", "sleeping"                                                                                                                                                                                |
+| ID               | Text          | UUID de session (même valeur que [`.id`](#id))                                                                                                                                                                                     |
+| persistentID     | Text          | Sessions distantes server/clients : ID persistant de la session                                                                                                                                                                       |
+| unreachableSince | Integer       | Sessions distantes : Nombre de secondes depuis que le pair est injoignable. Sur 4D Server, cet attribut est accessible dans la propriété [`Process activity.sessions`](../commands/process-activity). |
 
 :::note
 
@@ -705,7 +705,7 @@ Les propriétés suivantes de l'objet `4D.QuotaManager` sont disponibles pour la
 | [nbEntitySets](./QuotaManagerClass.md#nbentitysets)                       |              | Integer | oui        | Nombre maximal d'entity sets autorisé dans la mémoire du serveur. *Undefined* = aucun quota appliqué |
 | [defaultEntitySetTimeout](./QuotaManagerClass.md#defaultentitysettimeout) |              | Integer | oui        | Délai d'inactivité par défaut pour les entity sets en mémoire (en secondes)                       |
 | [maxEntitySetTimeout](./QuotaManagerClass.md#maxentitysettimeout)         |              | Integer | oui        | Délai d'inactivité maximal pour les entity sets en mémoire (en secondes)                          |
-| currentValues                                                             |              | Object  | non        |                                                                                                                      |
+| [currentValues](./QuotaManagerClass.md#currentvalues)                     |              | Object  | non        | Valeurs d'utilisation courantes de la session.                                                       |
 |                                                                           | nbEntitySets | Integer | non        | Nombre d'entity sets actuellement en mémoire. *Undefined* = aucun entity set en mémoire              |
 
 Lorsque vous modifiez une valeur, celle-ci est immédiatement prise en compte par le serveur (aucun redémarrage n'est nécessaire) et sera appliquée aux prochaines requêtes REST.
@@ -728,7 +728,8 @@ Session.quotas.nbEntitySets := 50
 
 #### Voir également
 
-[Classe QuotaManager](./QuotaManagerClass.md)
+[Classe QuotaManager](./QuotaManagerClass.md)<br/>
+[Quotas du serveur Web](../WebServer/quotas.md)
 
 <!-- REF SessionClass.restore().Desc -->
 

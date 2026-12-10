@@ -13,6 +13,12 @@ Si vous avez l'habitude de coder avec **VS Code**, vous pouvez également utilis
 
 :::
 
+:::note
+
+Le débogueur ne peut être utilisé que lorsque votre code **s'exécute en mode interprété**. Si vous souhaitez déboguer le code d'une application compilée, vous devez au préalable redémarrer votre projet en mode interprété.
+
+:::
+
 ## Appeler le débogueur
 
 Il existe plusieurs façons d'afficher le débogueur :
@@ -369,8 +375,8 @@ Le menu de la fenêtre d'évaluation est accessible via un clic contextuel ou en
 
 - **Affichage** : Sélectionne le [mode d'affichage](#display-mode) à utiliser pour toutes les fenêtres du débogueur.
 - **Nouvelle expression** : insère une nouvelle expression et affiche l'Éditeur de formules 4D.
-  ![custom-Watch-pane-context-menu](../assets/en/Debugging/custom-watch-pane-formula-editor.png)
-  Pour plus d'informations sur l'éditeur de formules, voir le [manuel Mode développement](https://doc.4d.com/4Dv20/4D/20.2/Description-of-formula-editor.300-6750169.en.html).
+![custom-Watch-pane-context-menu](../assets/en/Debugging/custom-watch-pane-formula-editor.png)
+Pour plus d'informations sur l'éditeur de formules, voir le [manuel Mode développement](https://doc.4d.com/4Dv20/4D/20.2/Description-of-formula-editor.300-6750169.en.html).
 
 * **Insérer une commande...** : Affiche un menu permettant d'insérer une commande 4D en tant que nouvelle expression.
 * **Supprimer tout** : Supprime toutes les expressions de la fenêtre d"évaluation.
@@ -498,7 +504,7 @@ Cette section répertorie tous les raccourcis disponibles dans la fenêtre du d�
 #### Toutes les fenêtres
 
 - **Ctrl** + **+/-** (Windows) ou **Commande** + **+/-** (macOS) augmente ou réduit la taille de la police pour une meilleure lisibilité. La taille de la police modifiée s'applique également à l'Editeur de code et est stockée dans les Préférences.
-- **Ctrl+***(Windows) ou **Commande+*** (macOS) force la réactualisation de la Fenêtre d'expression.
+- **Ctrl + \*** (Windows) ou **Commande + \*** (macOS) force la réactualisation de la Fenêtre d'expression.
 - Lorsqu'aucun objet n’est sélectionné dans les fenêtres, en appuyant sur **Entrée**, vous avancez d’une ligne.
 - Lorsque la valeur d’un élément est sélectionnée, utilisez les touches directionnelles pour naviguer dans la liste.
 - Lorsque vous êtes en train d’éditer un élément, utilisez les touches directionnelles pour déplacer le curseur. Utilisez Ctrl+A/X/C/V (Windows) ou Commande+A/X/C/V (macOS) en raccourci des commandes du menu Edition : Tout Sélectionner/Couper/Copier/Coller.

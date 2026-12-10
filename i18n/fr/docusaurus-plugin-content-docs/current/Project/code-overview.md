@@ -36,7 +36,7 @@ Pour créer une nouvelle classe, vous pouvez :
 
 - sélectionner la catégorie **Classes** et cliquez sur le bouton ![](../assets/en/Users/PlussNew.png) .
 - sélectionner **Nouvelle classe...** dans le menu d'actions en bas de la fenêtre de l'Explorateur ou dans le menu contextuel du groupe Classes.
-  ![](../assets/en/Concepts/newClass.png)
+![](../assets/en/Concepts/newClass.png)
 - sélectionnez **Nouveau> Classe...** dans le menu contextuel de la page d'accueil de l'Explorateur.
 
 Lorsque vous nommez des classes, gardez à l'esprit les règles suivantes :
@@ -91,7 +91,7 @@ Dans les différentes fenêtres 4D (éditeur de code, compilateur, débogueur, e
 
 ![](../assets/en/ORDA/AutoCompletionEntity.png)
 
-- Dans l'explorateur d'exécution et le débogueur, les fonctions de classe sont affichées avec le constructeur `<ClassName>` ou le format `<ClassName>.<FunctionName>`.
+- Dans l'explorateur d'exécution et le débogueur, les fonctions de classe sont affichées avec le `<ClassName>` constructeur ou `<ClassName>.<FunctionName>` le format.
 
 ## Supprimer des méthodes ou des classes
 

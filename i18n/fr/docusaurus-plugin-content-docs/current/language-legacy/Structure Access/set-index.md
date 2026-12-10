@@ -12,7 +12,7 @@ displayed_sidebar: docs
 | Paramètre | Type |  | Description |
 | --- | --- | --- | --- |
 | leField | Field | &#8594;  | Champ duquel créer ou supprimer l’index |
-| index | Boolean, Integer | &#8594;  | • Vrai=Créer l’index, Faux=Supprimer l’index, ou• Créer un index de type : -1=mots-clés, 0=par défaut, 1=B-Tree standard, 3=B-Tree cluster |
+| index | Boolean, Integer | &#8594;  | Vrai = créer l’index, Faux = supprimer l’index, ou<br/>Créer un index de type : -1 = Mots-clés, 0 = par défaut, 1 = B-Tree standard, 3 = B-Tree cluster, 4 = Cosinus, 5 = Produit scalaire, 6 = Euclidien, 7 = Standard objet |
 | * | Operator |  &#8594;  | Indexation asynchrone si * est passé |
 </div>
 <!-- END REF-->
@@ -22,6 +22,8 @@ displayed_sidebar: docs
 
 |Version|Changements|
 |---|---|
+|21 R6|Nouvelle valeur d'index standard pour les objets|
+|21 R5|Prise en charge des index vectoriels Cosine, Dot et Euclidean|
 |11 SQL|Modifié|
 |<6|Créé|
 
@@ -30,21 +32,20 @@ displayed_sidebar: docs
 
 ## Note de compatibilité 
 
-<!--REF #_command_.SET INDEX.Summary-->Bien que **SET INDEX** soit une ancienne commande, elle reste entièrement prise en charge et peut être conservée dans votre application -- il n'est pas nécessaire de réécrire le code existant.<!-- END REF--> Toutefois, il est désormais préférable d'utiliser les commandes [CREATE INDEX](../commands/create-index) et [DELETE INDEX](../commands/delete-index) pour gérer les index car elles ont des fonctionnalités plus étendues. 
+Bien que **SET INDEX** soit une ancienne commande, elle reste entièrement prise en charge et peut être conservée dans votre application -- il n'est pas nécessaire de réécrire le code existant. Toutefois, il est désormais préférable d'utiliser les commandes [CREATE INDEX](../commands/create-index) et [DELETE INDEX](../commands/delete-index) pour gérer les index car elles ont des fonctionnalités plus étendues. 
 
 ## Description 
 
-La commande **SET INDEX** admet deux syntaxes :
-
+<!--REF #_command_.SET INDEX.Summary-->La commande **SET INDEX** admet deux syntaxes :  
 * Si vous passez un booléen dans le paramètre *index*, la commande crée ou supprime l'index du champ que vous avez passé dans *leChamp*.
-* Si vous passez un entier dans le paramètre *index*, la commande crée un index du type spécifié.
+* Si vous passez un entier dans le paramètre *index*, la commande crée un index du type spécifié.<!-- END REF-->
 
 **index = booléen**  
 Pour indexer le champ, passez Vrai dans *index*. La commande crée un index du type par défaut. Si l'index existe déjà, la commande ne fait rien.   
 Si vous passez Faux dans *index*, la commande supprimera tous les index standard (c'est-à-dire, non composites et non mots-clés) associés au champ. S'il n'existe pas d'index, la commande ne fait rien.
 
 **index = entier**  
-Dans ce cas, la commande crée un index du type spécifié pour *leChamp*. Vous pouvez passer une des constantes suivantes, placées dans le thème “*Type index*” :
+Dans ce cas, la commande crée un [index du type spécifié](../../Develop/structure-indexes.md#types-dindex) pour *leChamp*. Vous pouvez passer une des constantes suivantes :
 
 | Constante            | Type        | Valeur | Comment                                                                                                                                                                                          |
 | -------------------- | ----------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -52,10 +53,18 @@ Dans ce cas, la commande crée un index du type spécifié pour *leChamp*. Vous 
 | Default Index Type   | Entier long | 0      | 4D définit le type d’index (hors index de mots-clés) le plus optimisé en fonction du contenu du champ.                                                                                           |
 | Keywords Index       | Entier long | \-1    | Permet l’indexation mot à mot du contenu du champ. Ce type d’index n’est utilisable qu’avec les champs de type Texte ou Alpha. Attention, les index de mots-clés ne peuvent pas être composites. |
 | Standard BTree Index | Entier long | 1      | Index de type B-Tree classique. Ce type d’index polyvalent est utilisé dans les versions précédentes de 4D                                                                                       |
+| Vector cosine index | Entier long | 4 | Index optimisé pour les requêtes d'IA utilisant la [similarité cosinus](../../API/VectorClass.md#cosinesimilarity) |
+| Vector dot index | Entier long | 5 | Index optimisé pour les requêtes d'IA utilisant la [similarité du produit scalaire](../../API/VectorClass.md#dotsimilarity) |
+| Vector euclidean index | Entier long | 6 | Index optimisé pour les requêtes d'IA utilisant la [distance euclidienne](../../API/VectorClass.md#euclideandistance) |
+| Object standard index | Entier long | 7 | Index standard pour les champs objet |
 
-**Note :** Un index B-Tree associé à un champ de type texte stocke au maximum les 1024 premiers caractères du champ. Par conséquent dans ce contexte, les recherches sur des chaînes contenant plus de 1024 caractères ne pourront aboutir.
+:::note
 
-**SET INDEX** n'indexera pas les enregistrements verrouillés ; la commande attendra que les enregistrements soient libérés.
+Un index B-Tree associé à un champ de type texte stocke au maximum les 1024 premiers caractères du champ. Par conséquent dans ce contexte, les recherches sur des chaînes contenant plus de 1024 caractères ne pourront aboutir.
+
+:::
+
+La commande **SET INDEX** n'indexera pas les enregistrements verrouillés ; elle attendra que les enregistrements soient libérés.
 
 Le paramètre optionnel *\** indique une indexation asynchrone (simultanée). Une indexation asynchrone permet à la méthode appelante de poursuivre son exécution immédiatement après l'appel, que l'indexation soit terminée ou non. Cependant, l'exécution sera stoppée si une commande requiert l'index.
 
@@ -108,5 +117,3 @@ Création d'un index de mots-clés :
 | --- | --- |
 | Numéro de commande | 344 |
 | Thread safe | yes |
-
-

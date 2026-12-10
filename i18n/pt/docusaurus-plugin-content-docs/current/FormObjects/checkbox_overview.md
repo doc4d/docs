@@ -38,41 +38,6 @@ A variável associada à caixa de seleção devolve o valor 2 quando a caixa est
 
 Você pode atribuir uma [ação padrão](properties_Action.md#standard-action) a uma caixa de seleção para manipular atributos de áreas de texto. Por exemplo, se atribuir a ação padrão `fontBold`, em execução a caixa de seleção gerenciará o atributo "negrito" do texto selecionado na área atual.
 
-Só as ações que podem representar um estado verdadeiro/falso (ações "marcáveis") são compatíveis com esse objeto:
-
-| Ações suportadas                    | Condições de uso (se houver) |
-| ----------------------------------- | ----------------------------------------------- |
-| avoidPageBreakInsideEnabled         | Apenas áreas 4D Write Pro                       |
-| fontItalic                          |                                                 |
-| fontBold                            |                                                 |
-| fontLinethrough                     |                                                 |
-| fontSubscript                       | Apenas áreas 4D Write Pro                       |
-| fontSuperscript                     | Apenas áreas 4D Write Pro                       |
-| fontUnderline                       |                                                 |
-| font/showDialog                     | Só em Mac                                       |
-| htmlWYSIWIGEnabled                  | Apenas áreas 4D Write Pro                       |
-| section/differentFirstPage          | Apenas áreas 4D Write Pro                       |
-| section/differentLeftRightPages     | Apenas áreas 4D Write Pro                       |
-| spell/autoCorrectionEnabled         |                                                 |
-| spell/autoDashSubstitutionsEnabled  | Só em Mac                                       |
-| spell/autoLanguageEnabled           | Só em Mac                                       |
-| spell/autoQuoteSubstitutionsEnabled | Só em Mac                                       |
-| spell/autoSubstitutionsEnabled      |                                                 |
-| spell/enabled                       |                                                 |
-| spell/grammarEnabled                | Só em Mac                                       |
-| spell/showDialog                    | Só em Mac                                       |
-| spell/visibleSubstitutions          |                                                 |
-| visibleBackground                   | Apenas áreas 4D Write Pro                       |
-| visibleFooters                      | Apenas áreas 4D Write Pro                       |
-| visibleHeaders                      | Apenas áreas 4D Write Pro                       |
-| visibleHiddenChars                  | Apenas áreas 4D Write Pro                       |
-| visibleHorizontalRuler              | Apenas áreas 4D Write Pro                       |
-| visiblePageFrames                   | Apenas áreas 4D Write Pro                       |
-| visibleReferences                   |                                                 |
-| widowAndOrphanControlEnabled        | Apenas áreas 4D Write Pro                       |
-
-Para obter informações detalhadas sobre essas ações, consulte a seção [Ações padrão](properties_Action.md#standard-action).
-
 ## Estilos de botão caixas de seleção
 
 As caixas de seleção usam [estilos de botão](properties_TextAndPicture.md#button-style) para controlar a aparência geral de uma caixa de seleção, bem como suas propriedades disponíveis. É possível aplicar diferentes estilos pré-definidos para caixas de seleção. Um grande número de variações podem ser obtidas combinando essas propriedades/comportamentos.
@@ -103,6 +68,8 @@ O estilo Clássico de caixa de seleção corresponde a um sistema de caixa de se
 		}
 ```
 
+The Regular style offers an [additional property](#additional-properties-for-flat-and-regular-check-boxes): the [Three-States](properties_Display.md#three-states) property.
+
 ### Plano
 
 O estilo de caixa de seleção Plano tem uma aparência minimalista. A natureza gráfica do estilo Flat é especialmente útil para os formulários que vão ser impressos.
@@ -123,6 +90,8 @@ O estilo de caixa de seleção Plano tem uma aparência minimalista. A natureza 
 			"height": 20			
 			}
 ```
+
+The Flat style offers an [additional property](#additional-properties-for-flat-and-regular-check-boxes): the [Three-States](properties_Display.md#three-states) property.
 
 ### Botão barra de ferramentas
 
@@ -355,11 +324,7 @@ O estilo Disclosure é denominado "roundedDisclosure" na [gramática JSON do est
 
 ### Personalizado
 
-O estilo de botão Personalizado aceita uma imagem de fundo personalizada e permite gerir propriedades específicas:
-
-- [Nome do caminho do plano de fundo](properties_TextAndPicture.md#background-pathname)
-- [Deslocamento do ícone](properties_TextAndPicture.md#icon-offset)
-- [Margem horizontal](properties_TextAndPicture.md#horizontal-margin) e [Margem vertical](properties_TextAndPicture.md#vertical-margin)
+The Custom check box style accepts a personalized background picture and allows managing [additional properties](#additional-properties-for-custom-check-boxes) such as [icon offset](properties_TextAndPicture.md#icon-offset) and [margins](properties_TextAndPicture.md#horizontal-margin).
 
 Geralmente el é associado a uma [imagem de 4 estados](properties_TextAndPicture.md#number-of-states), que pode ser usada em conjunto com uma [imagem de fundo de 4 estados](properties_TextAndPicture.md#background-pathname).
 
@@ -383,6 +348,45 @@ Geralmente el é associado a uma [imagem de 4 estados](properties_TextAndPicture
 		}
 ```
 
+## Ações padrão compatíveis
+
+Só as ações que podem representar um estado verdadeiro/falso (ações "marcáveis") são compatíveis com esse objeto:
+
+| Ações suportadas                    | Condições de uso (se houver) |
+| ----------------------------------- | ----------------------------------------------- |
+| [avoidPageBreakInside](../WritePro/user-legacy/standard-actions.md#action-avoidpagebreakinside)         | Apenas áreas 4D Write Pro                       |
+| [fontItalic](../Desktop-legacy/standard-actions.md#fontitalic)                          |                                                 |
+| [fontBold](../Desktop-legacy/standard-actions.md#fontbold)                            |                                                 |
+| [fontLinethrough](../Desktop-legacy/standard-actions.md#fontlinethrough)                     |                                                 |
+| [fontSubscript](../WritePro/user-legacy/standard-actions.md#action-fontsubscript)                       | Apenas áreas 4D Write Pro                       |
+| [fontSuperscript](../WritePro/user-legacy/standard-actions.md#action-fontsuperscript)                     | Apenas áreas 4D Write Pro                       |
+| [fontUnderline](../Desktop-legacy/standard-actions.md#fontunderline)                       |                                                 |
+| [font/showDialog](../Desktop-legacy/standard-actions.md#fontshowdialog)                     | Só em Mac                                       |
+| [htmlWYSIWIGEnabled](../WritePro/user-legacy/standard-actions.md#action-htmlwysiwigenabled)                  | Apenas áreas 4D Write Pro                       |
+| [section/differentFirstPage](../WritePro/user-legacy/standard-actions.md#action-section-differentfirstpage)          | Apenas áreas 4D Write Pro                       |
+| [section/differentLeftRightPages](../WritePro/user-legacy/standard-actions.md#action-section-differentleftrightpages)     | Apenas áreas 4D Write Pro                       |
+| [spell/autoCorrectionEnabled](../Desktop-legacy/standard-actions.md#spellautocorrectionenabled)         |                                                 |
+| [spell/autoDashSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautodashsubstitutionsenabled)  | Só em Mac                                       |
+| [spell/autoLanguageEnabled](../Desktop-legacy/standard-actions.md#spellautolanguageenabled)           | Só em Mac                                       |
+| [spell/autoQuoteSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautoquotesubstitutionsenabled) | Só em Mac                                       |
+| [spell/autoSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautosubstitutionsenabled)      |                                                 |
+| [spell/enabled](../Desktop-legacy/standard-actions.md#spellenabled)                       |                                                 |
+| [spell/grammarEnabled](../Desktop-legacy/standard-actions.md#spellgrammarenabled)                | Só em Mac                                       |
+| [spell/showDialog](../Desktop-legacy/standard-actions.md#spellshowdialog)                    | Só em Mac                                       |
+| [spell/visibleSubstitutions](../Desktop-legacy/standard-actions.md#spellvisiblesubstitutions)          |                                                 |
+| [visibleBackground](../WritePro/user-legacy/standard-actions.md#action-visiblebackground)                   | Apenas áreas 4D Write Pro                       |
+| [visibleFooters](../WritePro/user-legacy/standard-actions.md#action-visiblefooters)                      | Apenas áreas 4D Write Pro                       |
+| [visibleHeaders](../WritePro/user-legacy/standard-actions.md#action-visibleheaders)                      | Apenas áreas 4D Write Pro                       |
+| [visibleHiddenChars](../WritePro/user-legacy/standard-actions.md#action-visiblehiddenchars)                  | Apenas áreas 4D Write Pro                       |
+| [visibleHorizontalRuler](../WritePro/user-legacy/standard-actions.md#action-visiblehorizontalruler)              | Apenas áreas 4D Write Pro                       |
+| [visiblePageFrames](../WritePro/user-legacy/standard-actions.md#action-visiblepageframes)                   | Apenas áreas 4D Write Pro                       |
+| [visibleReferences](../Desktop-legacy/standard-actions.md#visiblereferences)                   |                                                 |
+| [widowAndOrphanControlEnabled](../WritePro/user-legacy/standard-actions.md#action-widowandorphancontrolenabled)        | Apenas áreas 4D Write Pro                       |
+
+Para obter informações detalhadas sobre essas ações, consulte a seção [Ações padrão](properties_Action.md#standard-action).
+
+Veja também a [tabela de compatibilidade de ações padrão](../Desktop-legacy/standard-actions.md#supported-form-objects).
+
 ## Propriedades compatíveis
 
 Todas as caixas de seleção partilhar o mesmo conjunto de propriedades básicas:
@@ -392,11 +396,19 @@ Todas as caixas de seleção partilhar o mesmo conjunto de propriedades básicas
 > (1) Não compatível com os estilos [Regular](#regular) e [Flat](#flat).<br/>
 > (2) Não é compatível com os estilos [Regular](#regular), [Flat](#flat), [Disclosure](#disclosure) e [Collapse/Expand](#collapseexpand).
 
-Outras propriedades específicas estão disponíveis, dependendo do [estilo do botão](#check-box-button-styles):
+### Additional properties for custom check boxes
 
-- Personalizado: [Caminho segundo plano](properties_TextAndPicture.md#background-pathname) - [Margem horizontal](properties_TextAndPicture.md#horizontal-margin) - [Offset](properties_TextAndPicture.md#icon-offset) - [Margem Vertical](properties_TextAndPicture.md#vertical-margin)
-- Flat, Regular: [Três estados](properties_Display.md#three-states)
+Additional specific properties are available for [custom](#custom) style check boxes:
+
+[Background pathname](properties_TextAndPicture.md#background-pathname) - [Border color](./properties_BackgroundAndBorder.md#border-color) - [Border width](./properties_BackgroundAndBorder.md#border-width) - [Corner radius](./properties_BackgroundAndBorder.md#corner-radius) - [Fill color](./properties_BackgroundAndBorder.md#background-color--fill-color) - [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) - [Icon Offset](properties_TextAndPicture.md#icon-offset) - [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
+
+### Additional properties for flat and regular check boxes
+
+An additional specific property is available for [flat](#flat) and [regular](#regular) style check boxes:
+
+[Three-States](properties_Display.md#three-states)
 
 ## Supported Events
 
 [On Begin Drag Over](../Events/onBeginDragOver.md) - [On Clicked](../Events/onClicked.md) - [On Double Clicked](../Events/onDoubleClicked.md) - [On Drag Over](../Events/onDragOver.md) - [On Drop](../Events/onDrop.md) - [On Losing focus](../Events/onLosingFocus.md) - [On Mouse Enter](../Events/onMouseEnter.md) - [On Mouse Leave](../Events/onMouseLeave.md) - [On Mouse Move](../Events/onMouseMove.md) - [On Printing Break](../Events/onPrintingBreak.md) - [On Printing Detail](../Events/onPrintingDetail.md) - [On Printing Footer](../Events/onPrintingFooter.md) - [On Unload](../Events/onUnload.md) - [On Validate](../Events/onValidate.md)
+

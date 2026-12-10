@@ -54,6 +54,14 @@ Lorsque la source de données est une collection, toute modification apportée a
 myCol:=myCol.push("new value") //afficher new value dans la list box
 ```
 
+## Actions standard prises en charge
+
+- [gotoPage](../Desktop-legacy/standard-actions.md#gotopage) : Disponible pour les listbox de type tableau ; voir les [propriétés prises en charge par type de listbox](#supported-properties).
+
+Les actions [addSubrecord](../Desktop-legacy/standard-actions.md#addsubrecord), [deleteSubrecord](../Desktop-legacy/standard-actions.md#deletesubrecord), [displaySubrecord](../Desktop-legacy/standard-actions.md#displaysubrecord) et [editSubrecord](../Desktop-legacy/standard-actions.md#editsubrecord) peuvent avoir une incidence sur les listbox de type sélection, mais elles sont associées à des boutons ou à des commandes de menu, et non à la listbox de type sélection elle-même.
+
+Voir le [tableau de compatibilité des actions standard](../Desktop-legacy/standard-actions.md#supported-form-objects).
+
 ## Propriétés prises en charge
 
 Les propriétés prises en charge dépendent du type de list box.
@@ -64,6 +72,7 @@ Les propriétés prises en charge dépendent du type de list box.
 | [Couleur de fond](properties_BackgroundAndBorder.md#background-color--fill-color)           | X                | X                   | X                                       |
 | [Gras](properties_Text.md#bold)                                                             | X                | X                   | X                                       |
 | [Expression couleur de fond](properties_BackgroundAndBorder.md#background-color-expression) |                  | X                   | X                                       |
+| [Border color](./properties_BackgroundAndBorder.md#border-color)                            | X                | X                   | X                                       |
 | [Style de la bordure](properties_BackgroundAndBorder.md#border-line-style)                  | X                | X                   | X                                       |
 | [Bas](properties_CoordinatesAndSizing.md#bottom)                                            | X                | X                   | X                                       |
 | [CSS Class](properties_Object.md#css-class)                                                 | X                | X                   | X                                       |

@@ -1,11 +1,11 @@
 ---
-id: field-properties
-title: Propriétés des champs
+id: structure-fields
+title: Champs
 ---
 
-Pour les autres propriétés des champs, veuillez vous référer à [doc.4d.com](https://doc.4d.com/4Dv21/4D/21/Field-properties.300-7676763.en.html).
+<!-- INCLUDE my.section.id.Desc -->
 
-## Class
+### Classe
 
 ![](../assets/en/Develop/inspector-class.png)
 
@@ -29,8 +29,23 @@ Dans votre code, lors de l'affectation d'une valeur à un champ de type classe d
 
 Pour récupérer le nom de la classe associée lors de l'exécution, utilisez la propriété [`classID`](../API/DataClassClass.md#attributename), par exemple `ds.MyTable.MyField.classID`.
 
-### Voir également
+:::tip Article(s) de blog sur le sujet
 
-- [Article de blog : Un typage plus strict des objets basé sur les classes](https://blog.4d.com/stricter-class-based-typing-for-objects/)
+[Typage plus strict des objets basés sur les classes](https://blog.4d.com/stricter-class-based-typing-for-objects/)
 
+:::
+
+### Classe `4D.Vector`
+
+Si vous assignez la classe `4D.Vector` à un champ de type Objet, vous définissez un **champ vectoriel**. Ces champs stockent des vecteurs (ou *embeddings*) et peuvent être utilisés pour interroger les données à l'aide des fonctionnalités d'IA. Reportez-vous à la documentation de la [classe `4D.Vector`](../API/VectorClass.md) pour savoir comment effectuer des requêtes à l'aide de vecteurs.
+
+Notez que le [composant **4D Embedding Studio**](https://corner.4d.com/component/4d-embedding-studio) peut vous aider à configurer et à mettre à jour vos champs 4D.Vector.
+
+Lorsque vous assignez la classe `4D.Vector` à un champ de type Objet, une icône spécifique s'affiche pour indiquer le type du champ dans l'éditeur de structure : ![](../assets/en/Develop/ai-icon.png)
+
+:::tip Article(s) de blog sur le sujet
+
+[Indexation vectorielle en 4D : recherche par similarité plus rapide pour les champs vectoriels 4D](https://blog.4d.com/vector-indexing-in-4d-faster-similarity-search-for-4d-vector-fields)
+
+:::
 

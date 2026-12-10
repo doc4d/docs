@@ -3,24 +3,23 @@ id: authUsers
 title: Sessions et utilisateurs
 ---
 
-Les requêtes REST peuvent bénéficier des [sessions utilisateurs web](WebServer/sessions.md), offrant des fonctionnalités supplémentaires telles que la gestion de requêtes multiples, le partage de données entre les process du client web, et les privilèges utilisateur.
+Les requêtes REST peuvent bénéficier de [sessions web utilisateurs](WebServer/sessions.md), fournissant des fonctionnalités supplémentaires telles que la gestion de requêtes multiples, le partage de données entre les process du client web et les privilèges utilisateurs.
 
 La première étape à suivre pour ouvrir une session REST sur le serveur 4D, consiste à authentifier l'utilisateur qui envoie la requête.
 
-
 ## Authentification des utilisateurs
 
-Vous connectez un utilisateur à votre application en appelant [`$directory/login`]($directory.md#directorylogin) dans une requête POST incluant le nom et le mot de passe de l'utilisateur dans l'en-tête. Cette requête appelle la méthode base `On REST Authentication` (si elle existe), où vous pouvez vérifier les informations d'identification de l'utilisateur (voir l'exemple ci-dessous).
+Vous connectez un utilisateur à votre application en appelant [`$directory/login`]($directory.md#directorylogin) dans une requête POST incluant le nom de l'utilisateur et le mot de passe dans l'en-tête. Cette requête appelle la `méthode base On REST Authentication` (si elle existe), où vous pouvez vérifier les informations d'identification de l'utilisateur (voir l'exemple ci-dessous).
 
 ## Ouverture des sessions
 
-Lorsque les [sessions évolutives sont activées](WebServer/sessions.md#enabling-sessions) (recommandé), si la méthode base `On REST Authentication` retourne `true`, une session utilisateur est alors automatiquement ouverte et vous pouvez la gérer via l'objet `Session` et [l'API Session](API/SessionClass.md). Les requêtes REST ultérieures réutilisent le même cookie de session.
+Lorsque [les sessions évolutives sont activées](WebServer/sessions.md#enabling-sessions) (recommandé), si la méthode `On REST Authentication` de la base de données retourne `true`, une session utilisateur est alors automatiquement ouverte et vous pouvez la gérer via l'objet `Session` et l'[API de session](API/SessionClass.md). Les requêtes REST ultérieures réutilisent le même cookie de session.
 
 Si la méthode base `On REST Authentication` n'a pas été définie, une session `guest` est ouverte.
 
 ## Mode préemptif
 
-Sur 4D Server, les requêtes REST sont automatiquement traitées par des process préemptifs, **même en mode interprété**. Vous devez vous assurer que votre code est [conforme à l'exécution préemptive](../WebServer/preemptiveWeb.md#writing-thread-safe-web-server-code).
+Sur 4D Server, les requêtes REST sont automatiquement traitées par des process préemptifs, **même en mode interprété**. Vous devez vous assurer que votre code est [compatible avec une exécution préemptive](../WebServer/preemptiveWeb.md#writing-thread-safe-web-server-code).
 
 > Pour déboguer le code web interprété sur la machine serveur, assurez-vous que le débogueur est [attaché au serveur](../Debugging/debugging-remote.md) ou [à une machine distante](../Debugging/debugging-remote.md). Les process Web passent alors en mode coopératif et le code du serveur Web peut être débogué.
 
@@ -34,12 +33,11 @@ La page de connexion HTML :
 
 ![alt-text](../assets/en/REST/login.png)
 
-
 ```html
 <html><body bgcolor="#ffffff">
 
 <div id="demo">
-    <FORM name="myForm">
+	<FORM name="myForm">
 Email: <INPUT TYPE=TEXT NAME=userId VALUE=""><br/>
 Password: <INPUT TYPE=TEXT NAME=password VALUE=""><br/>
 <button type="button" onclick="onClick()">
@@ -52,7 +50,7 @@ Login
 <script>
 function sendData(data) {
   var XHR = new XMLHttpRequest();
-
+  
   XHR.onreadystatechange = function() {
     if (this.status == 200) {      
       window.location = "authenticationOK.shtml"; 
@@ -61,13 +59,13 @@ function sendData(data) {
       document.getElementById("authenticationFailed").style.visibility = "visible";
       }
   };
-
+  
   XHR.open('POST', 'http://127.0.0.1:8044/rest/$directory/login'); //rest server address
-
+  
   XHR.setRequestHeader('username-4D', data.userId);
   XHR.setRequestHeader('password-4D', data.password);
   XHR.setRequestHeader('session-4D-length', data.timeout);
-
+  
   XHR.send();
 };
 function onClick()
@@ -81,7 +79,7 @@ sendData({userId:document.forms['myForm'].elements['userId'].value , password:do
 Lorsque la page de connexion est envoyée au serveur, la méthode base `On REST Authentication` est appelée :
 
 ```4d
-    //On REST Authentication
+//On REST Authentication
 
 #DECLARE($userId : Text; $password : Text) -> $Accepted : Boolean
 var $sales : cs.SalesPersonsEntity
@@ -97,7 +95,7 @@ If ($userId#"")
             $Accepted:=True
         End if 
     End if 
-End if 
+End if
 ```
 
 > Dès qu'elle a été appelée et qu'elle a renvoyé `True`, la méthode base `On REST Authentication` n'est plus appelée dans la session.

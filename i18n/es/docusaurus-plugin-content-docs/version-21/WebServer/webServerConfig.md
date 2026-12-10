@@ -577,13 +577,31 @@ Valor del atributo `SameSite` de la cookie de sesión. Este atributo le permite 
 
 Hay tres valores disponibles:
 
-- "Estricto" (valor predeterminado del atributo `SameSite` para las cookies de sesión de 4D): las cookies sólo se enviarán en el contexto de primera parte, es decir, el contexto correspondiente al dominio del sitio y nunca a sitios web de terceros.
-- "Lax": las cookies no se envían en las subpeticiones de sitios cruzados (por ejemplo, para cargar imágenes o marcos en un sitio de terceros), sino que se envían cuando un usuario está navegando hacia el sitio de origen (es decir, sigue un enlace).
+- "Strict" (valor por defecto del atributo `SameSite` para las cookies de sesión 4D): la cookie de sesión sólo se envía con las peticiones provenientes de páginas del mismo sitio, y nunca con peticiones provenientes de otros sitios web. Un "site" corresponde a un dominio con todos sus subdominios, con el mismo esquema: `https://app.example.com` y `https://blog.example.com` son el mismo sitio, `http://app.example.com` es otro.
+- "Lax": Cookies are not sent on cross-site subrequests (for example to load images or frames into a third-party site), but are sent when a user is navigating to the origin site with a GET request (i.e. they follow a link).
 - "Ninguna": las cookies se envían en todos los contextos, es decir, en las respuestas a las solicitudes de primera parte y de origen cruzado. Cuando se utiliza el valor "None", el atributo cookie `Secure` también debe ser definido (o la cookie será bloqueada).
 
-El valor del atributo `Secure` de la cookie de sesión se define automáticamente en "True" si la conexión es HTTPS (sea cual sea el valor del atributo `SameSite`).
+#### Incidencia en las funciones expuestas
 
-> No se recomienda definir `SameSite=None` en un servidor HTTP ya que faltará el atributo `Secure` (utilizado sólo en HTTPS) y se bloquearán las cookies.
+Toda página web abierta en el navegador de un usuario puede hacer que dicho navegador envíe solicitudes a su aplicación. Si el usuario ha abierto una sesión web de 4D en el mismo navegador, el valor `SameSite` determina si estas solicitudes incluyen la cookie de sesión 4D:
+
+- con la cookie, la solicitud se ejecuta en la sesión del usuario. Esto puede ser intencionado (desde un portal de intranet, por ejemplo), pero un sitio web malicioso puede aprovecharlo para actuar en nombre del usuario (falsificación de solicitudes entre sitios, CSRF);
+- sin la cookie, la solicitud se ejecuta como invitado.
+
+En ambos casos, la función solo se ejecuta si los privilegios de esa sesión lo permiten.
+
+| Solicitud procedente de otra página web para                                                                   | "Strict"                 | "Lax"                                                                                                                    | "None"                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| una función [expuesta](../ORDA/ordaClasses.md#exposed-vs-non-exposed-functions) (solo POST) | Se ejecuta como invitado | Se ejecuta como invitado                                                                                                 | Se ejecuta en la sesión del usuario (formulario, script)                              |
+| una función expuesta [onHTTPGet](../ORDA/ordaClasses.md#onhttpget-keyword) (GET y POST)     | Se ejecuta como invitado | Se ejecuta en la sesión del usuario a través de un enlace o una redirección; en caso contrario, se ejecuta como invitado | Se ejecuta en la sesión del usuario (enlace, redirección, imagen, formulario, script) |
+
+:::note Notas
+
+- Tenga en cuenta que un sitio incluye sus subdominios. Sea cual sea el valor de `SameSite`, las solicitudes enviadas por páginas de otra aplicación de su sitio web (por ejemplo, https://blog.example.com para https://app.example.com) se ejecutan en la sesión del usuario.
+- Utilice "None" solo si su aplicación debe ser usada dentro de otro sitio web (por ejemplo en un marco), y comprobar que cada función expuesta pueda ejecutarse de forma segura en la sesión del usuario cuando otro sitio web lo solicite.
+- El valor del atributo `Secure` de la cookie de sesión se define automáticamente en "True" si la conexión es HTTPS (sea cual sea el valor del atributo `SameSite`). No se recomienda definir `SameSite=None` en un servidor HTTP ya que faltará el atributo `Secure` (utilizado sólo en HTTPS) y se bloquearán las cookies.
+
+:::
 
 ## Utilizar procesos apropiativos
 
@@ -624,8 +642,8 @@ En algunos casos, se pueden invocar otras funciones internas optimizadas. Las co
 Dos opciones le permiten definir cómo funcionan las conexiones persistentes:
 
 - **Número de peticiones por conexión**: permite definir el número máximo de peticiones y de respuestas capaces de viajar por una conexión persistente. Limitar el número de peticiones por conexión permite evitar la saturación del servidor, debido a un gran número de peticiones entrantes (una técnica utilizada por los hackers).<p>
-  El valor por defecto (100) puede ser aumentado o disminuido en función de los recursos de la máquina que aloja el servidor 4D web.</p>
+El valor por defecto (100) puede ser aumentado o disminuido en función de los recursos de la máquina que aloja el servidor 4D web.</p>
 
 - **Tiempo de espera antes de desconexión**: este valor define el periodo máximo de espera (en segundos) durante el cual el servidor web mantiene una conexión TCP abierta sin recibir ninguna petición del navegador web. **Tiempo de espera antes de desconexión**: este valor define el periodo máximo de espera (en segundos) durante el cual el servidor web mantiene una conexión TCP abierta sin recibir ninguna petición del navegador web.
-  Si el navegador web envía una solicitud después de cerrar la conexión, se crea automáticamente una nueva conexión TCP. Esta operación no es visible para el usuario.</p>
+Si el navegador web envía una solicitud después de cerrar la conexión, se crea automáticamente una nueva conexión TCP. Esta operación no es visible para el usuario.</p>
 

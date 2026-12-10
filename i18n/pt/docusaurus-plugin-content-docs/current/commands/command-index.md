@@ -1,6 +1,6 @@
 ---
 id: command-index
-title: Commands by name
+title: Comandos por nome
 ---
 
 [4D](#4D) - [A](#A) - [B](#B) - [C](#C) - [D](#D) - [E](#E) - [F](#F) - [G](#G) - [H](#H) - [I](#I) - [J](#J) - [K](#K) - [L](#L) - [M](#M) - [N](#N) - [O](#O) - [P](#P) - [Q](#Q) - [R](#R) - [S](#S) - [T](#T) - [U](#U) - [V](#V) - [W](#W) - [X](#X) - [Y](#Y) - [Z](#Z)
@@ -155,7 +155,7 @@ title: Commands by name
 [`CREATE EMPTY SET`](../commands/create-empty-set)<br/>
 [`Create entity selection`](../commands/create-entity-selection)<br/>
 [`CREATE FOLDER`](../commands/create-folder)<br/>
-[`CREATE INDEX`](../commands/create-index)<br/>
+[`CREATE INDEX`](../commands/create-index) **modified 4D 21 R5**<br/>
 [`Create menu`](../commands/create-menu)<br/>
 [`CREATE RECORD`](../commands/create-record)<br/>
 [`CREATE RELATED ONE`](../commands/create-related-one)<br/>
@@ -629,7 +629,7 @@ title: Commands by name
 [`LONGINT TO BLOB`](../commands/longint-to-blob)<br/>
 [`Lowercase`](../commands/lowercase)<br/>
 
-<a id="M"><b>L</b></a>
+<a id="M"><b>M</b></a>
 
 [`Macintosh command down`](../commands/macintosh-command-down)<br/>
 [`Macintosh control down`](../commands/macintosh-control-down)<br/>
@@ -734,6 +734,7 @@ title: Commands by name
 [`OBJECT Get enterable`](../commands/object-get-enterable)<br/>
 [`OBJECT GET EVENTS`](../commands/object-get-events)<br/>
 [`OBJECT Get filter`](../commands/object-get-filter)<br/>
+[`OBJECT Get flyout mode`](../commands/object-get-flyout-mode) **new 4D 21 R6**<br/>
 [`OBJECT Get focus rectangle invisible`](../commands/object-get-focus-rectangle-invisible)<br/>
 [`OBJECT Get font`](../commands/object-get-font)<br/>
 [`OBJECT Get font size`](../commands/object-get-font-size)<br/>
@@ -749,6 +750,7 @@ title: Commands by name
 [`OBJECT GET MINIMUM VALUE`](../commands/object-get-minimum-value)<br/>
 [`OBJECT Get multiline`](../commands/object-get-multiline)<br/>
 [`OBJECT Get name`](../commands/object-get-name)<br/>
+[`OBJECT Get padding`](../commands/object-get-padding) **new 4D 21 R5**<br/>
 [`OBJECT Get placeholder`](../commands/object-get-placeholder)<br/>
 [`OBJECT Get pointer`](../commands/object-get-pointer)<br/>
 [`OBJECT GET PRINT VARIABLE FRAME`](../commands/object-get-print-variable-frame)<br/>
@@ -766,7 +768,7 @@ title: Commands by name
 [`OBJECT Get title`](../commands/object-get-title)<br/>
 [`OBJECT Get type`](../commands/object-get-type)<br/>
 [`OBJECT Get value`](../commands/object-get-value)<br/>
-[`OBJECT Get vertical alignment`](../commands/object-get-vertical-alignment)<br/>
+[`OBJECT Get vertical alignment`](../commands/object-get-vertical-alignment) **modified 4D 21 R5**<br/>
 [`OBJECT Get visible`](../commands/object-get-visible)<br/>
 [`OBJECT Is styled text`](../commands/object-is-styled-text)<br/>
 [`OBJECT MOVE`](../commands/object-move)<br/>
@@ -783,6 +785,7 @@ title: Commands by name
 [`OBJECT SET ENTERABLE`](../commands/object-set-enterable)<br/>
 [`OBJECT SET EVENTS`](../commands/object-set-events)<br/>
 [`OBJECT SET FILTER`](../commands/object-set-filter)<br/>
+[`OBJECT SET FLYOUT MODE`](../commands/object-set-flyout-mode) **new 4D 21 R6**<br/>
 [`OBJECT SET FOCUS RECTANGLE INVISIBLE`](../commands/object-set-focus-rectangle-invisible)<br/>
 [`OBJECT SET FONT`](../commands/object-set-font)<br/>
 [`OBJECT SET FONT SIZE`](../commands/object-set-font-size)<br/>
@@ -797,6 +800,7 @@ title: Commands by name
 [`OBJECT SET MAXIMUM VALUE`](../commands/object-set-maximum-value)<br/>
 [`OBJECT SET MINIMUM VALUE`](../commands/object-set-minimum-value)<br/>
 [`OBJECT SET MULTILINE`](../commands/object-set-multiline)<br/>
+[`OBJECT SET PADDING`](../commands/object-set-padding) **new 4D 21 R5**<br/>
 [`OBJECT SET PLACEHOLDER`](../commands/object-set-placeholder)<br/>
 [`OBJECT SET PRINT VARIABLE FRAME`](../commands/object-set-print-variable-frame)<br/>
 [`OBJECT SET RESIZING OPTIONS`](../commands/object-set-resizing-options)<br/>
@@ -811,7 +815,7 @@ title: Commands by name
 [`OBJECT SET THREE STATES CHECKBOX`](../commands/object-set-three-states-checkbox)<br/>
 [`OBJECT SET TITLE`](../commands/object-set-title)<br/>
 [`OBJECT SET VALUE`](../commands/object-set-value)<br/>
-[`OBJECT SET VERTICAL ALIGNMENT`](../commands/object-set-vertical-alignment)<br/>
+[`OBJECT SET VERTICAL ALIGNMENT`](../commands/object-set-vertical-alignment) **modified 4D 21 R5**<br/>
 [`OBJECT SET VISIBLE`](../commands/object-set-visible)<br/>
 [`Object to path`](../commands/object-to-path)<br/>
 [`Old`](../commands/old)<br/>
@@ -880,6 +884,7 @@ title: Commands by name
 [`Process info`](../commands/process-info) - **new 4D 20 R7**<br/>
 [`Process number`](../commands/process-number) - **modified 4D 20 R7**<br/>
 [`Process state`](../commands/process-state)<br/>
+[`Project dependencies`](../commands/project-dependencies) **new 4D 21 R6**<br/>
 [`PUSH RECORD`](../commands/push-record)<br/>
 
 <a id="Q"><b>Q</b></a>
@@ -1070,7 +1075,7 @@ title: Commands by name
 [`SET GROUP ACCESS`](../commands/set-group-access)<br/>
 [`Set group properties`](../commands/set-group-properties)<br/>
 [`SET HELP MENU`](../commands/set-help-menu)<br/>
-[`SET INDEX`](../commands/set-index)<br/>
+[`SET INDEX`](../commands/set-index) **modified 4D 21 R5**<br/>
 [`SET INDEX CACHE PRIORITY`](../commands/set-index-cache-priority)<br/>
 [`SET LIST ITEM`](../commands/set-list-item)<br/>
 [`SET LIST ITEM FONT`](../commands/set-list-item-font)<br/>

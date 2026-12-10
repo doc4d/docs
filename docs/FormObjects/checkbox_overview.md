@@ -41,41 +41,6 @@ The variable associated with the check box returns the value 2 when the check bo
 
 You can assign a [standard action](properties_Action.md#standard-action) to a check box to handle attributes of text areas. For example, if you assign the `fontBold` standard action, at runtime the check box will manage the "bold" attribute of the selected text in the current area. 
 
-Only actions that can represent a true/false status ("checkable" actions) are supported by this object: 
-
-|Supported actions|	Usage condition (if any)|
-|---|---|
-|avoidPageBreakInsideEnabled|	4D Write Pro areas only|
-|fontItalic	||
-|fontBold	||
-|fontLinethrough	||
-|fontSubscript	|4D Write Pro areas only|
-|fontSuperscript	|4D Write Pro areas only|
-|fontUnderline	||
-|font/showDialog	|Mac only|
-|htmlWYSIWIGEnabled	|4D Write Pro areas only|
-|section/differentFirstPage	|4D Write Pro areas only|
-|section/differentLeftRightPages	|4D Write Pro areas only|
-|spell/autoCorrectionEnabled	||
-|spell/autoDashSubstitutionsEnabled	|Mac only|
-|spell/autoLanguageEnabled	|Mac only|
-|spell/autoQuoteSubstitutionsEnabled	|Mac only|
-|spell/autoSubstitutionsEnabled	||
-|spell/enabled	||
-|spell/grammarEnabled	|Mac only|
-|spell/showDialog	|Mac only|
-|spell/visibleSubstitutions	||
-|visibleBackground	|4D Write Pro areas only|
-|visibleFooters	|4D Write Pro areas only|
-|visibleHeaders	|4D Write Pro areas only|
-|visibleHiddenChars	|4D Write Pro areas only|
-|visibleHorizontalRuler	|4D Write Pro areas only|
-|visiblePageFrames	|4D Write Pro areas only|
-|visibleReferences	||
-|widowAndOrphanControlEnabled	|4D Write Pro areas only|
-
-For detailed information on these actions, please refer to the [Standard actions](properties_Action.md#standard-action) section.
-
 ## Check box button styles
 
 Check boxes use [button styles](properties_TextAndPicture.md#button-style) to control a check box's general appearance as well as its available properties. It is possible to apply different predefined styles to check boxes. A great number of variations can be obtained by combining these properties / behaviors. 
@@ -106,6 +71,7 @@ The Regular check box button style is a standard system check box (*i.e.*, a rec
 		}
 ``` 
 
+The Regular style offers an [additional property](#additional-properties-for-flat-and-regular-check-boxes): the [Three-States](properties_Display.md#three-states) property.
 
 
 ### Flat
@@ -129,6 +95,7 @@ The Flat check box button style is a minimalist appearance. The Flat style's gra
 			}
 ``` 
 
+The Flat style offers an [additional property](#additional-properties-for-flat-and-regular-check-boxes): the [Three-States](properties_Display.md#three-states) property.
 
 
 ### Toolbar Button
@@ -385,11 +352,7 @@ The Disclosure style is named "roundedDisclosure" in the [button style JSON Gram
 
 ### Custom
 
-The Custom button style accepts a personalized background picture and allows managing specific properties:
-
-- [Background pathname](properties_TextAndPicture.md#background-pathname)
-- [Icon Offset](properties_TextAndPicture.md#icon-offset)
-- [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) and [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
+The Custom check box style accepts a personalized background picture and allows managing [additional properties](#additional-properties-for-custom-check-boxes) such as [icon offset](properties_TextAndPicture.md#icon-offset) and [margins](properties_TextAndPicture.md#horizontal-margin). 
 
 It is usually associated with a [4-state picture](properties_TextAndPicture.md#number-of-states), that can be used in conjunction with a [4-state](properties_TextAndPicture.md#number-of-states) [background picture](properties_TextAndPicture.md#background-pathname). 
  
@@ -416,6 +379,45 @@ It is usually associated with a [4-state picture](properties_TextAndPicture.md#n
 
 
 
+## Supported standard actions
+
+Only actions that can represent a true/false status ("checkable" actions) are supported by this object:
+
+|Supported actions|	Usage condition (if any)|
+|---|---|
+|[avoidPageBreakInside](../WritePro/user-legacy/standard-actions.md#action-avoidpagebreakinside)|4D Write Pro areas only|
+|[fontItalic](../Desktop-legacy/standard-actions.md#fontitalic)||
+|[fontBold](../Desktop-legacy/standard-actions.md#fontbold)||
+|[fontLinethrough](../Desktop-legacy/standard-actions.md#fontlinethrough)||
+|[fontSubscript](../WritePro/user-legacy/standard-actions.md#action-fontsubscript)|4D Write Pro areas only|
+|[fontSuperscript](../WritePro/user-legacy/standard-actions.md#action-fontsuperscript)|4D Write Pro areas only|
+|[fontUnderline](../Desktop-legacy/standard-actions.md#fontunderline)||
+|[font/showDialog](../Desktop-legacy/standard-actions.md#fontshowdialog)|Mac only|
+|[htmlWYSIWIGEnabled](../WritePro/user-legacy/standard-actions.md#action-htmlwysiwigenabled)|4D Write Pro areas only|
+|[section/differentFirstPage](../WritePro/user-legacy/standard-actions.md#action-section-differentfirstpage)|4D Write Pro areas only|
+|[section/differentLeftRightPages](../WritePro/user-legacy/standard-actions.md#action-section-differentleftrightpages)|4D Write Pro areas only|
+|[spell/autoCorrectionEnabled](../Desktop-legacy/standard-actions.md#spellautocorrectionenabled)||
+|[spell/autoDashSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautodashsubstitutionsenabled)|Mac only|
+|[spell/autoLanguageEnabled](../Desktop-legacy/standard-actions.md#spellautolanguageenabled)|Mac only|
+|[spell/autoQuoteSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautoquotesubstitutionsenabled)|Mac only|
+|[spell/autoSubstitutionsEnabled](../Desktop-legacy/standard-actions.md#spellautosubstitutionsenabled)||
+|[spell/enabled](../Desktop-legacy/standard-actions.md#spellenabled)||
+|[spell/grammarEnabled](../Desktop-legacy/standard-actions.md#spellgrammarenabled)|Mac only|
+|[spell/showDialog](../Desktop-legacy/standard-actions.md#spellshowdialog)|Mac only|
+|[spell/visibleSubstitutions](../Desktop-legacy/standard-actions.md#spellvisiblesubstitutions)||
+|[visibleBackground](../WritePro/user-legacy/standard-actions.md#action-visiblebackground)|4D Write Pro areas only|
+|[visibleFooters](../WritePro/user-legacy/standard-actions.md#action-visiblefooters)|4D Write Pro areas only|
+|[visibleHeaders](../WritePro/user-legacy/standard-actions.md#action-visibleheaders)|4D Write Pro areas only|
+|[visibleHiddenChars](../WritePro/user-legacy/standard-actions.md#action-visiblehiddenchars)|4D Write Pro areas only|
+|[visibleHorizontalRuler](../WritePro/user-legacy/standard-actions.md#action-visiblehorizontalruler)|4D Write Pro areas only|
+|[visiblePageFrames](../WritePro/user-legacy/standard-actions.md#action-visiblepageframes)|4D Write Pro areas only|
+|[visibleReferences](../Desktop-legacy/standard-actions.md#visiblereferences)||
+|[widowAndOrphanControlEnabled](../WritePro/user-legacy/standard-actions.md#action-widowandorphancontrolenabled)|4D Write Pro areas only|
+
+For detailed information on these actions, please refer to the [Standard actions](properties_Action.md#standard-action) section.
+
+See also the [standard action compatibility table](../Desktop-legacy/standard-actions.md#supported-form-objects).
+
 ## Supported Properties
 
 All check boxes share the same set of basic properties:  
@@ -426,12 +428,21 @@ All check boxes share the same set of basic properties:
 > (1) Not supported by the [Regular](#regular) and [Flat](#flat) styles.<br/>
 > (2) Not supported by the [Regular](#regular), [Flat](#flat), [Disclosure](#disclosure) and [Collapse/Expand](#collapseexpand) styles.
 
-Additional specific properties are available, depending on the [button style](#check-box-button-styles):
+### Additional properties for custom check boxes
 
-- Custom: [Background pathname](properties_TextAndPicture.md#background-pathname) - [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) - [Icon Offset](properties_TextAndPicture.md#icon-offset) - [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
-- Flat, Regular: [Three-States](properties_Display.md#three-states)
+Additional specific properties are available for [custom](#custom) style check boxes:
+
+[Background pathname](properties_TextAndPicture.md#background-pathname) - [Border color](./properties_BackgroundAndBorder.md#border-color) - [Border width](./properties_BackgroundAndBorder.md#border-width) - [Corner radius](./properties_BackgroundAndBorder.md#corner-radius) - [Fill color](./properties_BackgroundAndBorder.md#background-color--fill-color) - [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) - [Icon Offset](properties_TextAndPicture.md#icon-offset) - [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
+
+
+### Additional properties for flat and regular check boxes
+
+An additional specific property is available for [flat](#flat) and [regular](#regular) style check boxes:
+
+[Three-States](properties_Display.md#three-states)
 
 
 ## Supported Events
 
 [On Begin Drag Over](../Events/onBeginDragOver.md) - [On Clicked](../Events/onClicked.md) - [On Double Clicked](../Events/onDoubleClicked.md) - [On Drag Over](../Events/onDragOver.md) - [On Drop](../Events/onDrop.md) - [On Losing focus](../Events/onLosingFocus.md) - [On Mouse Enter](../Events/onMouseEnter.md) - [On Mouse Leave](../Events/onMouseLeave.md) - [On Mouse Move](../Events/onMouseMove.md) - [On Printing Break](../Events/onPrintingBreak.md) - [On Printing Detail](../Events/onPrintingDetail.md) - [On Printing Footer](../Events/onPrintingFooter.md) - [On Unload](../Events/onUnload.md) - [On Validate](../Events/onValidate.md)
+

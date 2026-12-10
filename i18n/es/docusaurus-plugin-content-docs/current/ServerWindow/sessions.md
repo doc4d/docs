@@ -27,7 +27,7 @@ La lista ofrece la siguiente información:
 - **Fecha de inicio de sesión**: fecha y hora en las que se inició la sesión.
 - **Tiempo de CPU**: tiempo de CPU consumido por la sesión desde su creación.
 - **Actividad**: porcentaje de la actividad del servidor dedicada actualmente a la sesión (valor dinámico).
-- **Estado**: estado de la sesión. Las sesiones con los clientes pueden ser **en línea**, **[en reposo](../Desktop/clientServer.md#management-of-sleeping-client-sessions)** o **[inalcanzables](../Desktop/clientServer.md#management-of-unreachable-peer)**. Las sesiones Web, REST y SOAP siempre tienen el estado **En línea**.
+- **Estado**: estado de la sesión. Las sesiones con los clientes pueden ser **en línea**, **[en reposo](#management-of-sleeping-client-sessions)** o **[inalcanzables](#management-of-unreachable-peer)**. Las sesiones Web, REST y SOAP siempre tienen el estado **En línea**.
 
 Cuando se selecciona una sesión, se muestra información adicional en el panel de detalles.
 
@@ -106,7 +106,7 @@ El mensaje se muestra como una alerta en los equipos remotos correspondientes.
 
 Puede realizar la misma acción por programación utilizando el comando [`SEND MESSAGE TO REMOTE USER`](../commands/send-message-to-remote-user).
 
-### Ver procesos
+### Visualizar procesos
 
 Este botón se puede utilizar para mostrar directamente los procesos asociados con la sesión seleccionada en la [página **Procesos**](processes.md).
 
@@ -185,5 +185,5 @@ El tiempo de espera de la sesión QUIC se utiliza automáticamente para supervis
 - Si la conexión no se restablece antes de que se agote el tiempo de espera de la sesión QUIC, la sesión se cierra.
   - En caso de que el servidor cierre una sesión remota, se registra una entrada de advertencia en el [registro de diagnóstico](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt).
   - En caso de que se cierre una sesión del servidor desde un equipo remoto, aparece un cuadro de diálogo de advertencia para que el usuario pueda reiniciar la aplicación remota o salir:
-    ![](../assets/en/Desktop/remote-not-responding.png)
+  ![](../assets/en/Desktop/remote-not-responding.png)
 
