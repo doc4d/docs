@@ -985,6 +985,15 @@ module.exports =
               items: [
                 "aikit/Classes/openai",
                 "aikit/Classes/openaiapiresource",
+                "aikit/Classes/openaiaudioapi",
+                "aikit/Classes/openaiaudiospeechapi",
+                "aikit/Classes/openaiaudiospeechparameters",
+                "aikit/Classes/openaiaudiospeechresult",
+                "aikit/Classes/openaiaudiotranscription",
+                "aikit/Classes/openaiaudiotranscriptionparameters",
+                "aikit/Classes/openaiaudiotranscriptionresult",
+                "aikit/Classes/openaiaudiotranscriptionsapi",
+                "aikit/Classes/openaiaudiotranscriptionstreamresult",
                 "aikit/Classes/openaichatapi",
                 "aikit/Classes/openaichatcompletionsapi",
                 "aikit/Classes/openaichatcompletionslistparameters",
@@ -1024,6 +1033,7 @@ module.exports =
                 "aikit/Classes/openaiparameters",
                 "aikit/Classes/openaiproviders",
                 "aikit/Classes/openairesult",
+                "aikit/Classes/openaistreamresult",
                 "aikit/Classes/openaitool",
                 "aikit/Classes/openaivision",
                 "aikit/Classes/openaivisionhelper"
