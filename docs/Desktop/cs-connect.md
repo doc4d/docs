@@ -6,19 +6,14 @@ slug: /Desktop/client-server-connection
 ---
 
 
-## Standard Connection Dialog
+This page describes how to connect a remote 4D to a project published by [4D Server](../server/overview.md), how to use the development mode to edit the project, and how project files are synchronized between the server and the remote machines.
+
+
+## Connecting to 4D Server
+
+### Standard Connection Dialog
 
 The first time you connect to a 4D Server project via a remote 4D, you will usually use the standard connection dialog. Thereafter, you will be able to connect directly using the **Open Recent Projects** menu or a 4DLink shortcut file.
-
-
-:::note
-
-Connecting a [**merged client/server application**](building.md#what-is-a-clientserver-application) is customized and its starting is simplified:
-
-- To launch the server portion, the user simply double-clicks on the [server application](./building.md#build-server-application). The project file does not need to be selected.
-- To launch the client portion, the user simply double-clicks the [client application](./building.md#build-client-application), which connects directly to the server application. You can configure [how to manage cases where the server is not available](./merged-client-connections.md). 
-
-:::
 
 
 To connect remotely to a 4D Server project:
@@ -44,15 +39,25 @@ If the published project is not displayed in the **Available** list, select **Cu
 - **Network address**: The IP address of the machine where the 4D Server was launched.
   - If two servers are executed simultaneously on the same machine, the IP address must be followed by a colon and port number, for example: `192.168.92.104:19814`.
   - By default, the publishing port of a 4D Server is 19813. This number can be modified in the Project settings.
-
-> The [**Activate development mode**](#development-mode) option opens the remote connection in a special read/write mode and requires to access the project folder from the remote 4D.
+- The [**Activate development mode**](#development-mode) option opens the remote connection in a special read/write mode and requires to access the project folder from the remote 4D.
+- The [**Force the update of the local resources**](#force-the-update-of-the-local-resources) option systematically updates the local resources on the client machine when it connects.
 
 Once this page assigns a server, clicking the **OK** button will allow you to connect to the server.
 
 Once a connection to the server has been established, the remote project will be listed on the **Recent** tab.
 
 
+### Merged client/server applications
+
+Connecting a [**merged client/server application**](building.md#what-is-a-clientserver-application) is customized and its starting is simplified:
+
+- To launch the server portion, the user simply double-clicks on the [server application](./building.md#build-server-application). The project file does not need to be selected.
+- To launch the client portion, the user simply double-clicks the [client application](./building.md#build-client-application), which connects directly to the server application. You can configure [**how to manage cases where the server is not available**](./merged-client-connections.md). 
+
+
 ## Development mode
+
+### Overview and principles
 
 The **Development mode** in 4D Server is a special project opening mode that allows read/write access for connected remote 4D applications. The project must be available in [**interpreted** mode](../Concepts/interpreted.md).
 
@@ -61,20 +66,6 @@ This mode allows one or more developers to work simultaneously on the same proje
 - Project files are available in read/write so that you can edit methods, forms, etc. 
 - Several remote 4D can concurrently open the same interpreted project files and edit them. An automatic locking system prevents from concurrent access to the same resource. 
 - Modifications are made available to all remote developers. Note however that there is no automatic push to remote developers, they need to refresh to get latest versions of files (a refresh is done each time the developer switches from design mode to application mode for example, or selects **Save all** from the **File** menu).
-
-To use this mode, select the **Activate development mode** option in the [connection dialog box](#opening-a-remote-project) from your remote 4D. You are prompted to **Select 4D project file**: you need to select the [.project file](../Project/architecture.md#applicationname4dproject-file) that 4D Server has opened. If you select a different file, an alert dialog box warns you that the development mode is not available. It means that the remote 4D must have access to the project folder over the network (the whole project folder must be shared, i.e. the root folder of the project). 
-
-:::caution
-
-For performance reasons with this configuration, it is strongly recommended that the project folder be stored on a dedicated file server (e.g. a NAS) on a local network. 
-
-:::
-
-:::note
-
-When both the server and the remote 4D are on the same machine, [additional rules applies](#using-4d-and-4d-server-on-the-same-machine).
-
-:::
 
 Here is an overview of the development mode architecture:
 
@@ -95,28 +86,23 @@ This feature is designed for small-size development teams who are used to work o
 :::
 
 
-## Force the update of the local resources  
+### Activating development mode
 
-This option causes systematic updating of the local resources on the client machine when it connects. The local resources are the structural information related to the project that are stored on each client machine.
+To use this mode, select the **Activate development mode** option in the [connection dialog box](#standard-connection-dialog) from your remote 4D. You are prompted to **Select 4D project file**: you need to select the [.project file](../Project/architecture.md#applicationname4dproject-file) that 4D Server has opened. If you select a different file, an alert dialog box warns you that the development mode is not available. It means that the remote 4D must have access to the project folder over the network (the whole project folder must be shared, i.e. the root folder of the project). 
 
-As a rule, updating of the local resources is automatic on the remote machine each time it connects, when the structure of the database has been modified between two connections. Most of the time, this option is unnecessary. Nevertheless, in certain specific cases, it may be necessary to force the update.
+:::caution
 
+For performance reasons with this configuration, it is strongly recommended that the project folder be stored on a dedicated file server (e.g. a NAS) on a local network. 
 
-## Updating project files on the server
+:::
 
-4D Server automatically creates and sends the remote machines a [.4dz version](building.md#build-compiled-structure) of the *.4DProject* project file (not compressed) in interpreted mode.
+:::note
 
-- An updated .4dz version of the project is automatically produced when necessary, *i.e.* when the project has been modified and reloaded by 4D Server. The project is reloaded:
-  - automatically, when the 4D Server application window comes to the front of the OS or when the 4D application on the same machine saves a modification (see below).
-  - when the [`RELOAD PROJECT`](../commands/reload-project) command is executed. Calling this command is necessary for example when you have pulled a new version of the project from the source control platform.
+When both the server and the remote 4D are on the same machine, [additional rules applies](#using-4d-and-4d-server-on-the-same-machine).
 
-## Updating project files on remote machines
+:::
 
-When an updated .4dz version of the project has been produced on 4D Server, connected remote 4D machines must log out and reconnect to 4D Server in order to benefit from the updated version.
-
-
-
-## Using 4D and 4D Server on the same machine
+### Using 4D and 4D Server on the same machine
 
 When 4D connects to a 4D Server on the same machine, the application behaves as 4D in single user mode and the design environment allows you to edit project files. This feature allows you to develop a client/server application in the same context as the deployment context.
 
@@ -124,7 +110,7 @@ When 4D connects to a 4D Server on the same machine, the application behaves as 
 
 Each time 4D performs a **Save all** action from the design environment (explicitly from **File** menu or implicitly by switching to application mode for example), 4D Server synchronously reloads project files. 4D waits for 4D Server to finish reloading the project files before it continues.
 
-However, you need to pay attention to the following behavior differences compared to [standard project architecture](Project/architecture.md):
+However, you need to pay attention to the following behavior differences compared to [standard project architecture](../Project/architecture.md):
 
 - the userPreferences.\{username\} folder used by 4D is not the same folder used by 4D Server in the project folder. Instead, it is a dedicated folder, named "userPreferences", stored in the project system folder (i.e., the same location as when opening a .4dz project).
 - the folder used by 4D for derived data is not the folder named "DerivedData" in the project folder. Instead it is a dedicated folder named "DerivedDataRemote" located in the project system folder.
@@ -133,5 +119,26 @@ However, you need to pay attention to the following behavior differences compare
 - 4D uses its own internal components and plug-ins instead of those in 4D Server.
 
 > It is not recommended to install plug-ins or components at the 4D or 4D Server application level.
+
+
+## Synchronizing project files
+
+### Updating project files on the server
+
+4D Server automatically creates and sends the remote machines a [.4dz version](building.md#build-compiled-structure) of the *.4DProject* project file (not compressed) in interpreted mode.
+
+- An updated .4dz version of the project is automatically produced when necessary, *i.e.* when the project has been modified and reloaded by 4D Server. The project is reloaded:
+  - automatically, when the 4D Server application window comes to the front of the OS or when the 4D application on the same machine saves a modification (see below).
+  - when the [`RELOAD PROJECT`](../commands/reload-project) command is executed. Calling this command is necessary for example when you have pulled a new version of the project from the source control platform.
+
+### Updating project files on remote machines
+
+When an updated .4dz version of the project has been produced on 4D Server, connected remote 4D machines must log out and reconnect to 4D Server in order to benefit from the updated version.
+
+### Force the update of the local resources  
+
+This option causes systematic updating of the local resources on the client machine when it connects. The local resources are the structural information related to the project that are stored on each client machine.
+
+As a rule, updating of the local resources is automatic on the remote machine each time it connects, when the structure of the database has been modified between two connections. Most of the time, this option is unnecessary. Nevertheless, in certain specific cases, it may be necessary to force the update.
 
 

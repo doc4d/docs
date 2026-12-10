@@ -7,23 +7,23 @@ slug: /Desktop/clent-server-getting-started
 
 This tutorial quickly shows how to build and use a client/server desktop application with 4D Server, using:
 
-- the **project** architecture (`.4DProject`);
-- **ORDA** (`ds`, dataclasses, entities, entity selections, data model classes) to access data;
-- **forms whose list boxes are bound to an entity selection**.
+- the [**project** architecture](../Project/architecture.md) (`.4DProject`);
+- [**ORDA** technology](../ORDA/overview.md) (`ds`, dataclasses, entities, entity selections, data model classes) to access data;
+- forms with [**list box**](../FormObjects/listbox_overview.md) bound to an entity selection.
 
 You will create a server project directly from 4D Server, connect to it, define a table, enter and query data with ORDA, create a menu and a form, then work with several users and see how 4D Server handles concurrent access.
 
 
-## 1. Checking your installation
+## Checking your installation
 
 You need at least:
 
 - one machine with **4D Server**, **4D** and a web browser installed;
-- a second machine with **4D** installed and TCP/IP configured (optional for most of the tutorial, required for section 7). 
+- a second machine with **4D** installed and TCP/IP configured (optional for most of the tutorial, required for section "Working concurrently with several 4D clients"). 
 - a 4D developer license to be able to open a 4D structure.  
 
 
-## 2. Creating a blank project on the server
+## Creating a blank project on the server
 
 > Your 4D Server license must be activated. Using 4D in remote mode does not require a license on the client machine: licenses are managed on the 4D Server machine.
 
@@ -47,7 +47,7 @@ The [4D Server administration window](../ServerWindow/monitor.md) then appears o
 The project is now available for remote 4D connections. HTTP/REST connections are not enabled by default.
 
 
-## 3. Connecting to the server project with a 4D client
+## Connecting to the server project with a 4D client
 
 A project opened by 4D Server can be accessed by a 4D client in three ways:
 
@@ -75,7 +75,7 @@ In the 4D Server administration window, the number of connected users is now one
 Each time you perform **Save all** in the Design environment (from the **File** menu, or implicitly when switching to Application mode), 4D Server synchronously **reloads** the project files. Other connected remote 4D machines must disconnect and reconnect to get the updated version.
 
 
-## 4. Defining the structure
+## Defining the structure
 
 1. In the 4D client, choose **Design > Database Structure**. The Structure window is empty.
 2. Create a table: click the **+** button of the Structure window and choose **Table**, or right-click and choose **Add table**.
@@ -152,7 +152,7 @@ Function get fullName() : Text
 Once saved, `cs.EmployeeSelection` and `cs.EmployeeEntity` are available objects. The computed attribute `fullName` can be used like any other attribute: `$emp.fullName`.
 
 
-## 5. Data manipulation with ORDA
+## Data manipulation with ORDA
 
 With ORDA, you handle data through objects. You can create as many entities and entity selections as you need, at the same time. An entity is modified in memory and explicitly saved with `save()`.
 
@@ -191,7 +191,7 @@ Opening the Data Explorer from 4D Server is only used here to keep this tutorial
 :::
 
 
-## 6. Adding a custom menu bar and a form
+## Adding a custom menu bar and a form
 
 In this section you will create two forms, a form class, two methods and a custom menu bar. In short, you will build a complete 4D application.
 
@@ -307,7 +307,7 @@ CLOSE WINDOW($window)
 
 ### The menu bar
 
-1. Choose **Design > Toolbox > Menus**. The Menu bar editor contains a default menu bar.
+1. Choose **Design > Toolbox > Menus**. The [Menu bar editor](../Menus/overview.md#menu-editor) contains a default menu bar.
 2. Select "Menu Bar #1" and click the add button.
 3. Name the menu **Tutorial**.
 4. Right-click "Tutorial" and add two lines: **Add employee...** and **Employee list...**.
@@ -317,7 +317,7 @@ CLOSE WINDOW($window)
 The **Tutorial** menu is operational. Forms, methods, the form class and menus are project files: they are shared by all clients, on Windows as well as on macOS.
 
 
-## 7. Working concurrently with several 4D clients
+## Working concurrently with several 4D clients
 
 For this section, connect a **second 4D** (preferably on another machine, running another operating system) in **remote mode**, using **File > Open > Remote Project...**. The second user appears in the **Session** page of 4D Server (the first column shows the operating system of the remote machine).
 

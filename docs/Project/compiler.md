@@ -452,7 +452,7 @@ The Silicon compiler is incremental, which means that:
 
 ## Compilation from remote machines
 
-You can compile a 4D application from a [remote 4D client](../Desktop/clientServer.md#opening-a-remote-project) when it is connected in [Development mode](../Desktop/clientServer.md#development-mode). On the client side, the compilation interface and principles are the same as those of single-user versions. Compilation can be triggered either from the **Design** menu or the tool bar, or from the compiler window itself. 
+You can compile a 4D application from a [remote 4D client](../Desktop/cs-connect.md#standard-connection-dialog) when it is connected in [Development mode](../Desktop/cs-connect.md#development-mode). On the client side, the compilation interface and principles are the same as those of single-user versions. Compilation can be triggered either from the **Design** menu or the tool bar, or from the compiler window itself. 
 
 Only one client machine can compile a project at a given time. Compilation by a client locks the feature for other remote machines. If another client machine attempts to compile the project at the same time, a warning message appears.
 
