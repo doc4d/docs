@@ -97,7 +97,7 @@ In Desktop applications, a project method can also be executed with parameters i
 
 This functionality addresses the following needs regarding 4D interprocess communication:
 
-- Since they are supported by both cooperative and preemptive processes, they are the perfect solution for interprocess communication in [preemptive processes](preemptive.md) ([interprocess variables are deprecated](https://doc.4d.com/4Dv20/4D/20/Deprecated-or-Removed-Features.100-6259787.en.html#5868705) and not allowed in preemptive processes).
+- Since they are supported by both cooperative and preemptive processes, they are the perfect solution for interprocess communication in [preemptive processes](preemptive.md) ([interprocess variables are deprecated](https://doc.4d.com/4Dv21/4D/21/Deprecated-or-Removed-Features.100-7649141.en.html#7385395) and not allowed in preemptive processes).
 - They provide a simple alternative to semaphores, which can be cumbersome to set and complex to use 
 
 :::note

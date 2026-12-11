@@ -144,7 +144,7 @@ Session.setPrivileges("viewProducts")
 
 ## Stored procedure sessions {#stored-procedure-sessions}
 
-On the server, all [stored procedures](https://doc.4d.com/4Dv20/4D/20/Stored-Procedures.300-6330553.en.html) share the same virtual user session.
+On the server, all [stored procedures](./clientServer.md#stored-procedures) share the same virtual user session.
 
 ### Utilização
 
