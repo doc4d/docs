@@ -30,7 +30,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Get Application color scheme.Summary-->La commande **Get Application color scheme** retourne le nom du schéma de couleur utilisé dans l'application.<!-- END REF--> 
 
-**Note :** Sous Windows, cette command retourne toujours "light".
+**Note :** Cette commande retourne toujours "light" sous Windows avec le [thème Classic](../../settings/interface.md#use-fluent-ui-on-windows).
 
 Le schéma de couleur est défini :
 

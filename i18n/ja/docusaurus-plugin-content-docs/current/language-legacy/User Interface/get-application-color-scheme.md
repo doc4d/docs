@@ -30,7 +30,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Get Application color scheme.Summary-->**Get Application color scheme** コマンドは、アプリケーションレベルで使用されている実際のカラースキームの名前を返します。<!-- END REF-->
 
-**注:** Windows では、このコマンドは常に"light" を返します。
+**注:** このコマンドは、Windows の [Classic テーマ](../../settings/interface.md#use-fluent-ui-on-windows)では常に"light" を返します。
 
 実際のカラースキームは以下の方法で定義することができます:
 

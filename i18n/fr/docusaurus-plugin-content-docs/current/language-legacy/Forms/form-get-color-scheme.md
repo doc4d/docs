@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.FORM Get color scheme.Summary-->La commande **FORM Get color scheme** retourne le nom du schéma de couleurs du formulaire actuellement affiché .<!-- END REF--> S'il n'existe pas de formulaire courant, la commande retourne une chaîne vide.
 
-**Note** : sous Windows, cette commande retourne toujours «light».
+**Note** : sous Windows avec le [thème Classic](../../settings/interface.md#use-fluent-ui-on-windows), cette commande retourne toujours «light».
 
 Le schéma de couleurs d'un formulaire est défini :
 
