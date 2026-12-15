@@ -14,3 +14,4 @@ slug: /commands/theme/Licenses
 |[<!-- INCLUDE #_command_.License info.Syntax -->](../../commands/license-info)<br/>|
 |[<!-- INCLUDE #_command_.License usage.Syntax -->](../../commands/license-usage)<br/>|
 |[<!-- INCLUDE #_command_.Refresh license.Syntax -->](../../commands/refresh-license)<br/>|
+|[<!-- INCLUDE #_command_.Usage history.Syntax -->](../../commands/usage-history)<br/>|

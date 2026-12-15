@@ -843,6 +843,7 @@ module.exports =
                 },
                 items: [
                   "ServerWindow/monitor",
+                  "ServerWindow/desktop-web-usage",
                   "ServerWindow/sessions",
                   "ServerWindow/processes",
                   "ServerWindow/maintenance",
