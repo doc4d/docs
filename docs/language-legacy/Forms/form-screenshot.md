@@ -42,11 +42,12 @@ This syntax gets a screenshot of a form "template" (**Form editor capture**). Th
 If you want a screenshot for a table form, pass the form table in the *aTable* parameter and then pass its name as a string in *formName*. For a project form, pass the form name directly in *formName*.  
 By default, the command returns a screenshot of page 1 of the form. If you only want a picture of page 0, or any other page of the form, pass the desired page number in the *pageNum* parameter.
 
+
 ### Rendering Notes
 
-- On Windows, the picture reflects the rendering that 4D uses to display the form. With both syntaxes, if the form is rendered with [Fluent UI](../FormEditor/forms.md#fluent-ui-rendering), the picture is returned with the Fluent UI look. With the runtime capture, the picture contains the objects as they are displayed, in their current state. The focus is drawn, but the hover state, animations (progress indicators, spinners) and open drop-down lists are not drawn.
-- On macOS and Windows with [Fluent UI](../FormEditor/forms.md#fluent-ui-rendering), the picture uses the color scheme that 4D uses for the form: the application color scheme (set in the [Interface page of the Settings](../settings/interface.md#color-scheme) or with the [`SET APPLICATION COLOR SCHEME`](../commands/set-application-color-scheme) command) or the [Color Scheme](../FormEditor/propertiesForm.md#color-scheme) property of the form when it is set. For a displayed form, it is the value returned by [`FORM Get color scheme`](../commands/form-get-color-scheme).
-- With the runtime capture, [Web areas](../FormObjects/webArea_overview.md) and [4D View Pro](../../ViewPro/getting-started) areas (which are based on a Web area) are not rendered in the returned screenshot: their rectangle has a transparent background. 
+- On Windows (both syntaxes), the picture reflects the [rendering](../../FormEditor/forms.md#fluent-ui-rendering) that 4D actually uses to display the form (**FluentUI** or **Classic**). With the runtime capture when the FluentUI rendering is used, the picture contains the objects as they are displayed, in their current state; the focus is drawn, but the hover state, animations (progress indicators, spinners) and open drop-down lists are not drawn.
+- On macOS and Windows with Fluent UI, the picture uses the **color scheme** that 4D uses for the form: the application color scheme (set in the [Interface page of the Settings](../../settings/interface.md#color-scheme) or with the [`SET APPLICATION COLOR SCHEME`](../commands/set-application-color-scheme) command) or the [Color Scheme](../../FormEditor/propertiesForm.md#color-scheme) property of the form when it is set. 
+- On macOS and Windows with the runtime capture, **Web-based areas**: [Web areas](../../FormObjects/webArea_overview.md) and [4D View Pro](../../ViewPro/getting-started) areas (which are based on a Web area) are not rendered in the returned screenshot: their rectangle has a transparent background.
 
 
 
