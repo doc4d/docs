@@ -27,7 +27,7 @@ Syntax:
 <applicationPath> [--version] [--help] [--project] [<projectPath | packagePath | 4dlinkPath> [--data <dataPath>]]
 [--opening-mode interpreted | compiled] [--create-data] [--user-param <user string>] [--headless] [--dataless]  
 [--webadmin-settings-file] [--webadmin-access-key] [--webadmin-auto-start] [--webadmin-store-settings]  
-[--utility] [--skip-onstartup] [--startup-method <methodName string>]
+[--utility] [--skip-onstartup] [--startup-method <methodName string>] [--rewrite-code withTokens | withoutTokens]
 ```
 
 |Argument|Value|Description|
@@ -49,6 +49,7 @@ Syntax:
 |`--utility`||Only available with 4D Server. Launches [4D Server in utility mode](#4d-server-in-utility-mode).|
 |`--skip-onstartup`||Launches the project without executing any "automatic" methods, including the `On Startup` and `On Exit` database methods|
 |`--startup-method`|Project method name (string)|Project method to execute immediately after the `On Startup` database method (if not skipped with `--skip-onstartup`).|
+|`--rewrite-code`|withTokens &#124; withoutTokens|Only available with 4D Server and [tool4d](#tool4d) (ignored by single-user 4D). Sets the [writing format](../settings/general.md#format) of the project's source files and rewrites all of them in this format, then quits. Requires the `--project` argument. See [Rewriting project source files](#rewriting-project-source-files).|
 
 (*) Some dialogs are displayed before the database is opened, so that it's impossible to write into the [Diagnostic log file](Debugging/debugLogFiles.md#4ddiagnosticlogtxt) (license alert, conversion dialog, database selection, data file selection). In such case, an error message is thrown both in the stderr stream and the system event log, and then the application quits.
 
@@ -253,6 +254,44 @@ You can launch a 4D Server instance in a utility mode (headless) by using the `-
 Unlike tool4d, 4D Server in utility mode has all its features enabled. However, the application server and all other servers are not started.
 
 :::
+
+
+## Rewriting project source files
+
+You can use the `--rewrite-code` argument with **4D Server** or **[tool4d](#tool4d)** to rewrite all the source files of an interpreted project with or without [tokens](../Concepts/methods.md#language-tokens), without opening the Structure Settings. This is the command line equivalent of the [**Rewrite all source files**](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation) option, and is particularly useful in scripted workflows (CI/CD, version upgrade...).
+
+Syntax:
+
+```
+<applicationPath> --project <projectPath> --rewrite-code withTokens | withoutTokens
+```
+
+- `withTokens`: source files are written with tokens (the `tokenizedText` key of the `.4DProject` file is set to `true`),
+- `withoutTokens`: source files are written without tokens (the `tokenizedText` key is set to `false`).
+
+When this argument is passed:
+
+- the `--project` argument is mandatory. All other arguments are ignored.
+- the application runs in headless mode: no window is displayed, and no 4D Client can connect. With 4D Server, the [utility mode](#4d-server-in-utility-mode) is implicitly enabled.
+- the project is opened in interpreted mode, without data file. No code is executed (`--skip-onstartup` is implied): neither `On Startup` nor `On Exit` database methods are called.
+- all the source files are rewritten in the requested format (see the [**Code writing**](../settings/general.md#code-writing) area of the Structure Settings for details). If a file cannot be processed, the file is left unchanged, an error (file path and reason) is written to the **stderr** stream, and the operation continues with the next file.
+- the application quits automatically with the following exit code:
+
+|Exit code|Description|
+|---|---|
+|0|All source files were processed without error|
+|1|At least one source file could not be processed|
+|2|Invalid arguments (missing `--project`, value other than `withTokens` or `withoutTokens`, project not found, binary database or compiled project)|
+
+If `--rewrite-code` is passed to single-user 4D, it is ignored.
+
+Examples:
+
+```bash
+"C:\Program Files\4D Server\4D Server.exe" --project "C:\Projects\MyProject\Project\MyProject.4DProject" --rewrite-code withoutTokens
+
+tool4d --project ~/Documents/MyProject/Project/MyProject.4DProject --rewrite-code withTokens
+```
 
 
 :::tip See also
