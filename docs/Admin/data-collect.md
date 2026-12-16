@@ -62,7 +62,7 @@ Some data is also collected at regular intervals.
 |databases[].mcpServer.bytesIn | Number | Bytes received by the MCP server |
 |databases[].mcpServer.bytesOut | Number | Bytes sent by the MCP server |
 |databases[].mcpServer.executionTime | Number | Execution time of the requests to the MCP server, in milliseconds (elapsed time, including the execution of the tools they call) |
-|databases[].mcpServerStarted|Boolean|True if the MCP server was running at any time during the collection interval|
+|databases[].mcpServerStarted|Boolean|True if the MCP server was running at any time during the collection interval, i.e. the web server was started with `mcp.enabled` True and scalable sessions on. Stays True until the file is sent, even if 4D Server restarts without the MCP server. Requests received on the MCP server URLs while it is not running do not set it|
 |databases[].numberOfDistinctClients|Number|Distinct count of client persistent UUID seen over collection interval|
 |databases[].numberOfFields|Number|Number of fields|
 |databases[].numberOfKeepRecordSyncInfo|Number|Number of tables with the "Enable Replication" option checked|
@@ -152,7 +152,7 @@ Some data is also collected at regular intervals.
 
 :::note MCP server items
 
-The MCP server items let 4D tell apart applications where the MCP server is off (`mcpServerStarted` is False), on but unused (`mcpServerStarted` is True, no `mcpServer` object), and used (`maxConcurrentMcpSessions` is 1 or more). Requests received by the MCP server, including the ones it refuses, are counted only in the `mcpServer` counters, not in the counters of the other servers. No information about the MCP tools, their calls, or the MCP clients is collected.
+The MCP server items let 4D tell apart applications where the MCP server is off (`mcpServerStarted` is False), on but unused (`mcpServerStarted` is True, `maxConcurrentMcpSessions` is 0: no client was authenticated), and used (`maxConcurrentMcpSessions` is 1 or more). The `mcpServer` hits alone do not show use: requests refused by the MCP server (for example without a valid token) and requests received while it is not running are also counted. Requests on the MCP server URLs are counted only in the `mcpServer` counters, not in the counters of the other servers. MCP sessions are counted in `maximum4DClientConnections` and `webMaxScalableSessions`, but not in `maxConcurrentRestSessions` or `maxConcurrentWebSessions`. No information about the MCP tools, their calls, or the MCP clients is collected.
 
 :::
 
