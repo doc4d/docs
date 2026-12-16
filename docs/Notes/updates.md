@@ -15,6 +15,7 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
     - item attributes are now [customizable through properties](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries) like `selectable` or `color` and rendered on Windows (*Fluent UI*) and macOS; new *selectable* parameter supported by [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) and [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties). 
 - The automatic object index has been renamed ["Object standard"](../Develop/structure-indexes.md#object-standard-index) to clearly differentiate it from vector indexes available for object fields. The new `Object standard index` constant is available with [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index). 
 - New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
+- 4D Server measures its 4D client license usage and its web traffic (web dynamic, web static, REST, SOAP and MCP) hour by hour over the last 24 hours: new [**Desktop and web usage** page](../ServerWindow/desktop-web-usage.md) in the administration window and new [`Usage history`](../commands/usage-history) command. 4D Servers that share licenses on the same machine share their figures.
 - [**Fixed bug list**](https://developer.4d.com/FixedBugsList/versions/21_R6): list of all bugs that have been fixed in 4D 21 R6.  
 
 
@@ -22,6 +23,7 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
 
 - In a [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) or [hierarchical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) used as a [drop-down list](../FormObjects/dropdownList_Overview.md), item attributes (style, color...) are now rendered on Windows (*Fluent UI*) and macOS. It was only supported with [menus](../Menus/overview.md) in previous releases. 
 - [Permission inheritance](../ORDA/privileges.md#inherited-permissions): a function permission now inherits each action it does not list from its singleton or dataclass, then from the datastore, and a **promote** permission never grants **execute**. Previously, a singleton function permission that only defined **promote** fell back to the datastore **execute** permission, which could open a restricted function to every session allowed to execute on the datastore (for example through REST). To keep a privilege able to call a promoted function, list it in the function's **execute** permission.
+- [Data collection](../Admin/data-collect.md): the `bytesOut` values of the web, static web, REST and SOAP servers now include the bodies of chunked responses.
 
 
 ## 4D 21 R5

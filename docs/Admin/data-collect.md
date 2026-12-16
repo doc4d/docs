@@ -25,6 +25,12 @@ Data is collected during the following events:
 
 Some data is also collected at regular intervals.
 
+:::note
+
+In 4D 21 R6 and higher, the `bytesOut` values of the web servers (`webServer`, `webStaticServer`, `restServer`, `soapServer`) include the bodies of chunked responses (for example sent by [`WEB SEND RAW DATA`](../commands/web-send-raw-data) with the `*` parameter). These bytes are the same as the ones counted by the [`Usage history`](../commands/usage-history) command.
+
+:::
+
 
 |Data|Type|Notes|
 |---|----|---|

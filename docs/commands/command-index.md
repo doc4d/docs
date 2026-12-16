@@ -1240,6 +1240,7 @@ title: Commands by name
 [`UNLOAD RECORD`](../commands/unload-record)<br/>
 [`UNREGISTER CLIENT`](../commands/unregister-client)<br/>
 [`Uppercase`](../commands/uppercase)<br/>
+[`Usage history`](../commands/usage-history)<br/>
 [`USE CHARACTER SET`](../commands/use-character-set)<br/>
 [`USE ENTITY SELECTION`](../commands/use-entity-selection)<br/>
 [`USE NAMED SELECTION`](../commands/use-named-selection)<br/>

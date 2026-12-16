@@ -23,6 +23,8 @@ The graphic area lets you see the evolution in real time of several parameters: 
 
 Note that when this option is selected, the graph area scrolling is slowed down since an efficient analysis of the cache is generally carried out over a fairly long observation period.
 
+> To see the 4D client licenses used and the web traffic sent hour by hour over the last 24 hours, use the [Desktop and web usage](desktop-web-usage.md) page.
+
 
 ## Overview Area
 
