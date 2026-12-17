@@ -8,6 +8,16 @@ You can use the macOS Terminal or the Windows console to drive your 4D applicati
 - launch a database remotely, which can be especially useful for administering Web servers.
 - run automatic tests for your applications.
 
+
+
+:::tip Related blog post
+
+[A Tool for 4D Code Execution in CLI](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/)  
+
+:::
+
+
+
 ## Basic information
 
 You can execute command lines for 4D applications using the macOS Terminal or the Windows Console.
@@ -260,21 +270,10 @@ Unlike tool4d, 4D Server in utility mode has all its features enabled. However, 
 
 You can use the `--rewrite-code` argument with **4D Server** or **[tool4d](#tool4d)** to rewrite all the source files of an interpreted project with or without [tokens](../Concepts/methods.md#language-tokens), without opening the Structure Settings. This is the command line equivalent of the [**Rewrite all source files**](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation) option, and is particularly useful in scripted workflows (CI/CD, version upgrade...).
 
-Syntax:
-
-```
-<applicationPath> --project <projectPath> --rewrite-code withTokens | withoutTokens
-```
-
-- `withTokens`: source files are written with tokens (the `tokenizedText` key of the `.4DProject` file is set to `true`),
-- `withoutTokens`: source files are written without tokens (the `tokenizedText` key is set to `false`).
-
 When this argument is passed:
 
-- the `--project` argument is mandatory. All other arguments are ignored.
 - the application runs in headless mode: no window is displayed, and no 4D Client can connect. With 4D Server, the [utility mode](#4d-server-in-utility-mode) is implicitly enabled.
 - the project is opened in interpreted mode, without data file. No code is executed (`--skip-onstartup` is implied): neither `On Startup` nor `On Exit` database methods are called.
-- all the source files are rewritten in the requested format (see the [**Code writing**](../settings/general.md#code-writing) area of the Structure Settings for details). If a file cannot be processed, the file is left unchanged, an error (file path and reason) is written to the **stderr** stream, and the operation continues with the next file.
 - the application quits automatically with the following exit code:
 
 |Exit code|Description|
@@ -282,8 +281,6 @@ When this argument is passed:
 |0|All source files were processed without error|
 |1|At least one source file could not be processed|
 |2|Invalid arguments (missing `--project`, value other than `withTokens` or `withoutTokens`, project not found, binary database or compiled project)|
-
-If `--rewrite-code` is passed to single-user 4D, it is ignored.
 
 Examples:
 
@@ -294,10 +291,9 @@ tool4d --project ~/Documents/MyProject/Project/MyProject.4DProject --rewrite-cod
 ```
 
 
-:::tip Related blog posts
+:::tip Related blog post
 
-- [A Tool for 4D Code Execution in CLI](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/)  
-- [Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
+[Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
 
 :::
 
