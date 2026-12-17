@@ -30,7 +30,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Get Application color scheme.Summary-->O comando **Get Application color scheme** retorna o nome do esquema de cor atual para uso ao nível da aplicação.<!-- END REF--> 
 
-**Nota:** Em Windows, esse comando sempre retorna "light"/claro.
+**Nota:** Este comando sempre retorna "light"/claro em Windows com o [tema Classic](../../settings/interface.md#use-fluent-ui-on-windows).
 
 O esquema de cores é definido por:
 

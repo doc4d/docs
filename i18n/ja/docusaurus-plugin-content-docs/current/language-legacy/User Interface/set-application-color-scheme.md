@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.SET APPLICATION COLOR SCHEME.Summary-->**SET APPLICATION COLOR SCHEME** コマンドは、カレントセッションにおいて、アプリケーションレベルで使用されるカラースキームを定義します。<!-- END REF-->このスキームは特定のスキームをまだ宣言していないフォームに対して適用されます(フォームレベルで定義されるカラースキームはアプリケーションレベルでの設定を上書きします)。
 
-**注:** このコマンドはmacOS でのみ動作します。Windows 上では、利用できるカラースキームは"light"のみです。
+**注:** このコマンドは、Windows の [Classic テーマ](../../settings/interface.md#use-fluent-ui-on-windows)では何も行いません (利用できるカラースキームは"light" のみです)。
 
 *colorScheme* 引数には、適用したカラースキームを渡します:
 

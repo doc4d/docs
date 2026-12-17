@@ -30,7 +30,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Get Application color scheme.Summary-->El comando **Get Application color scheme** devuelve el nombre del esquema de color real en uso en el nivel de la aplicación.<!-- END REF--> 
 
-**Nota:** en Windows, este comando siempre devuelve "claro".
+**Nota:** este comando siempre devuelve "claro" en Windows con el [tema Classic](../../settings/interface.md#use-fluent-ui-on-windows).
 
 El esquema de color real está definido por:
 

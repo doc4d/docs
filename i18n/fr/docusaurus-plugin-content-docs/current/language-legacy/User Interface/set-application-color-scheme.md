@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.SET APPLICATION COLOR SCHEME.Summary-->La commande **SET APPLICATION COLOR SCHEME** définit le schéma de couleurs à utiliser au niveau de l'application pour la session courante.<!-- END REF--> Ce schéma sera appliqué aux formulaires qui ne déclarent pas déjà un schéma spécifique (un schéma de couleurs défini au niveau du formulaire est prioritaire sur le niveau de l'application).
 
-**Note :** Cette commande fonctionne uniquement sur macOS. Sous Windows, le seul schéma disponible est «light».
+**Note :** Cette commande n'a aucun effet sous Windows avec le [thème Classic](../../settings/interface.md#use-fluent-ui-on-windows) (le seul schéma disponible est «light»).
 
 *Dans le paramètre schemaCouleur*, passez un schéma de couleurs à appliquer :
 
