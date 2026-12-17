@@ -39,7 +39,7 @@ Le fait d'avoir une formule en tant qu'objet permet de la passer en tant que par
 La formule retournée peut être appelée avec :
 
 - les méthodes [`call()`](../API/FunctionClass.md#call) ou [`apply()`](../API/FunctionClass.md#apply), ou
-- la syntaxe de la notation objet (voir [objet formula](../../API/FunctionClass.md)).
+- object notation syntax (see [Executing code in Function objects](../../API/FunctionClass.md#executing-code-in-function-objects)).
 
 ```4d
  var $f : 4D.Function
