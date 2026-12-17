@@ -28,13 +28,13 @@ displayed_sidebar: docs
 
 ## Description 
 
-<!--REF #_command_.RELOAD PROJECT.Summary-->The **RELOAD PROJECT** command reloads the source file definitions (methods, forms, etc.) from the disk for the running project and all its loaded editable components (if any) in the current 4D environment.<!-- END REF--> This command can only be used with 4D projects executed in **interpreted mode**. 
+<!--REF #_command_.RELOAD PROJECT.Summary-->The **RELOAD PROJECT** command reloads the source file definitions (methods, forms, etc.) from the disk for the running project and all its loaded editable components (if any) in the current 4D environment<!-- END REF-->. 
 
-Reloaded [editable components](../../Extensions/develop-components.md#editing-components) are components loaded in interpreted mode whose source code is available and stored locally. Other components (compiled, .4dz, or downloaded by the dependency manager) are not reloaded.
 
-By default, the command execution is asynchronous. If you pass **True** in the *sync* parameter, the command waits until the project and all its components are reloaded before returning. In particular, this execution mode allows you to make sure that code run afterwards uses updated versions of components.  
+This command can only be used with 4D projects executed in **interpreted mode**. Reloaded [editable components](../../Extensions/develop-components.md#editing-components) are components loaded in interpreted mode whose source code is available and stored locally. Other components (compiled, .4dz, or downloaded by the dependency manager) are not reloaded.
 
-Calling **RELOAD PROJECT** command is necessary when the [automatic project reload mechanisms](../../GettingStarted/creating.md#saving-changes) could not apply, i.e. in the following contexts:
+
+Usually, a project is [automatically reloaded](../../GettingStarted/creating.md#saving-changes) when the 4D IDE detects modifications in source files. Calling **RELOAD PROJECT** command is necessary when the automatic project reload mechanisms could not apply, i.e. in the following contexts:
 
 * the project is run by 4D Server or 4D and source files are modified by an external means, for example by a *pull* action from a source control repository; and you cannot (or you don't want to) manually move the application window, for example because you want to to have an automatic execution.
 * the project is run by 4D Server in [headless mode](../../Admin/cli.md) and source files have been modified.
@@ -46,6 +46,9 @@ Calling **RELOAD PROJECT** command is necessary when the [automatic project relo
 
 :::
 
+By default, the command execution is asynchronous. If you pass **True** in the *sync* parameter, the command waits until the project and all its components are reloaded before returning. In particular, this execution mode allows you to make sure that code run afterwards uses updated versions of components.  
+
+
 If the Design environment is not available (for example if the project was started in Application mode), the command only clears the cache of all loaded methods; they are then reloaded the next time they are called. New or deleted files and forms are not taken into account. In this context, the command is always synchronous (the *sync* parameter is ignored). 
 
 When the command is called from:
@@ -56,7 +59,8 @@ When the command is called from:
 
 ## See also 
 
-[Creating or opening a project](../../GettingStarted/creating.md)
+[RELOAD PROJECT now reloads your editable components](https://blog.4d.com/reload-project-now-reloads-your-editable-components) (blog post)   
+[Creating or opening a project](../../GettingStarted/creating.md)  
 [Development overview](../../Project/overview.md#development)  
 
 ## Properties
