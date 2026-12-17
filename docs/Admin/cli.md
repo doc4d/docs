@@ -49,7 +49,7 @@ Syntax:
 |`--utility`||Only available with 4D Server. Launches [4D Server in utility mode](#4d-server-in-utility-mode).|
 |`--skip-onstartup`||Launches the project without executing any "automatic" methods, including the `On Startup` and `On Exit` database methods|
 |`--startup-method`|Project method name (string)|Project method to execute immediately after the `On Startup` database method (if not skipped with `--skip-onstartup`).|
-|`--rewrite-code`|withTokens &#124; withoutTokens|Only available with 4D Server and [tool4d](#tool4d) (ignored by single-user 4D). Sets the [writing format](../settings/general.md#format) of the project's source files and rewrites all of them in this format, then quits. Requires the `--project` argument. See [Rewriting project source files](#rewriting-project-source-files).|
+|`--rewrite-code`|withTokens &#124; withoutTokens|Only available with 4D Server and [tool4d](#tool4d) (refused by single-user 4D). Sets the [writing format](../settings/general.md#format) of the project's source files and rewrites all of them in this format, then quits. Requires the `--project` argument. See [Rewriting project source files](#rewriting-project-source-files).|
 
 (*) Some dialogs are displayed before the database is opened, so that it's impossible to write into the [Diagnostic log file](Debugging/debugLogFiles.md#4ddiagnosticlogtxt) (license alert, conversion dialog, database selection, data file selection). In such case, an error message is thrown both in the stderr stream and the system event log, and then the application quits.
 
@@ -294,9 +294,10 @@ tool4d --project ~/Documents/MyProject/Project/MyProject.4DProject --rewrite-cod
 ```
 
 
-:::tip See also
+:::tip Related blog posts
 
-See [this blog post](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/) for examples of how to use tool4d and 4D Server in utility mode.  
+- [A Tool for 4D Code Execution in CLI](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/)  
+- [Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
 
 :::
 

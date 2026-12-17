@@ -79,3 +79,9 @@ If a file cannot be processed (missing, locked, read-only, code that cannot be c
 - In [form files](../FormEditor/form.md) (`.4DForm`), only the formulas are rewritten, the rest of the file is not modified.
 
 :::
+
+:::tip Related blog post
+
+[Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
+
+:::
