@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Usage history.Summary-->The **Usage history** command returns the hourly figures of the 4D client licenses used and of the web traffic sent by 4D Server over the current hour and the 24 clock hours before it.<!-- END REF-->
 
-These are the figures shown on the [Desktop and web usage page](../../ServerWindow/desktop-web-usage.md) of the 4D Server administration window. With this command, you can get them on any 4D Server, including a server running headless, for example to store them or to send them to your own monitoring tools.
+These are the figures shown on the [Usage page](../../ServerWindow/usage.md) of the 4D Server administration window. With this command, you can get them on any 4D Server, including a server running headless, for example to store them or to send them to your own monitoring tools.
 
 :::note
 
@@ -66,8 +66,8 @@ Each object of the collection has the following properties:
 | clients.viewPro | Number | 4D View Pro licenses used by remote 4D users |
 | webBytesSent | Object | Number of bytes sent by the web server during the hour, by kind of request (see below) |
 | webBytesSent.webDynamic | Number | Bytes sent for dynamic web requests: `/4DACTION/` and `/4DSCRIPT/` URLs, `.shtm` and `.shtml` pages, and the requests answered by the `On Web Connection` database method |
-| webBytesSent.webStatic | Number | Bytes sent for static web requests: files of the web folder |
-| webBytesSent.rest | Number | Bytes sent for [REST requests](../../REST/gettingStarted.md), including remote datastore requests and [HTTP request handlers](../../WebServer/http-request-handler.md) |
+| webBytesSent.webStatic | Number | Bytes sent for static web requests: files of the web folder, and the files loaded by Qodly pages (`/$lib/` and `/$shared/` URLs) |
+| webBytesSent.rest | Number | Bytes sent for [REST requests](../../REST/gettingStarted.md), including remote datastore requests, the REST calls of Qodly pages, and [HTTP request handlers](../../WebServer/http-request-handler.md) |
 | webBytesSent.soap | Number | Bytes sent for SOAP requests (web services published by 4D) |
 | webBytesSent.mcp | Number | Bytes sent for the requests to the MCP server of 4D |
 | webBytesSent.total | Number | Sum of the five kinds above |
@@ -80,6 +80,7 @@ The `clients` values are peaks, not cumulative counts: for each hour, a value is
 
 - A 4D Write Pro (or 4D View Pro) license is used when a remote 4D user opens a form with a 4D Write Pro (or 4D View Pro) area.
 - An SQL session that uses an SQL server product of the license instead of a 4D Client license is not counted.
+- The "4D Client (total)" figure of the [Usage page](../../ServerWindow/usage.md) is not returned: it is `desktop` + `restAndSQL` of the hour (see [example 5](#example-5)).
 
 #### webBytesSent
 
@@ -87,9 +88,11 @@ The `webBytesSent` values are the bytes sent *during* the hour only. To get the 
 
 - The bytes counted for a response are all the bytes 4D writes for it: status line, headers and body (a chunked body included). For a compressed response, the compressed size is counted; over HTTPS, the bytes are counted before encryption.
 - Bytes received are not counted.
-- A rejected request (for example with the status 401, 403, 404, 429 or 503) is counted in the kind of its URL, like an accepted request. A request for a file that the static web server cannot answer is counted in `webDynamic` when the `On Web Authentication` or `On Web Connection` database method exists, and in `webStatic` otherwise.
+- A rejected request (for example with the status 401, 403, 404, 429 or 503, or a request rejected by an [HTTP rule](../../WebServer/http-rules.md)) is counted in the kind of its URL, like an accepted request. A request for a file that the static web server cannot answer is counted in `webDynamic` when the `On Web Authentication` or `On Web Connection` database method exists, and in `webStatic` otherwise.
+- A request with an HTTP method that 4D does not know (for example `FOO`), which 4D rejects with the status 501, is counted in the kind given by its URL alone: for example `rest` for `/rest/$catalog`, `webDynamic` for `/4DACTION/...`, `mcp` for an MCP URL, and `webStatic` for any other URL, even when the `On Web Connection` database method exists.
+- The files that Qodly pages load from the server (the renderer and the other `/$lib/` files, and the `/$shared/` files) are counted in `webStatic`, and their REST calls in `rest`.
 - The web servers of components are counted with the web server of the host project.
-- The bytes sent by client/server connections of remote 4D applications, by SQL connections, by the Web Administration Server, by the remote debugger, and by WebSocket connections are not counted. The traffic of other 4D services handled by the web server, such as Qodly pages, is not counted either.
+- The bytes sent by client/server connections of remote 4D applications, by SQL connections, by the Web Administration Server, by the remote debugger, and by WebSocket connections (including the request that opens them) are not counted.
 
 ### Servers on the same machine
 
@@ -157,9 +160,35 @@ If ($history.length>1)
 End if
 ```
 
+## Example 5
+
+You want the "4D Client (total)" value of each hour, as shown on the Usage page:
+
+```4d
+var $history:=Usage history
+var $hour : Object
+For each ($hour; $history)
+	$hour.clientsTotal:=$hour.clients.desktop+$hour.clients.restAndSQL  // for example 14 + 6 = 20
+End for each
+```
+
+## Example 6
+
+You want the cumulative REST traffic of each hour, as drawn in the **Web traffic** category of the Usage page:
+
+```4d
+var $history:=Usage history
+var $cumulated:=0
+var $hour : Object
+For each ($hour; $history)
+	$cumulated+=$hour.webBytesSent.rest
+	$hour.restCumulated:=$cumulated  // bytes sent for REST from the first hour to this one
+End for each
+```
+
 ## See also
 
-[Desktop and web usage page](../../ServerWindow/desktop-web-usage.md)<br/>
+[Usage page](../../ServerWindow/usage.md)<br/>
 [License info](../../commands/license-info)<br/>
 [License usage](../../commands/license-usage)<br/>
 [WEB Get server info](../../commands/web-get-server-info)
