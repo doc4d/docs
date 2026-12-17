@@ -1,6 +1,6 @@
 ---
 id: data-file-configuration
-title: Data File Configuration
+title: Configuración del archivo de datos
 ---
 
 ## Apertura del archivo de datos
