@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.FORM Get color scheme.Summary-->**FORM Get color scheme** コマンドは、現在表示されているフォームの実際のカラースキームの名前を返します。<!-- END REF-->カレントのフォームがない場合には、このコマンドは空の文字列を返します。
 
-**注**: Windows では、このコマンドは常に"light" しか返しません。
+**注**: Windows の [Classic テーマ](../../settings/interface.md#use-fluent-ui-on-windows)では、このコマンドは常に"light" しか返しません。
 
 フォームの実際のカラースキームは、以下の方法によって定義されます:
 

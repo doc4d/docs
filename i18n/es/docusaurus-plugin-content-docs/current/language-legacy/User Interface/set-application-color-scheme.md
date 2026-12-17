@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.SET APPLICATION COLOR SCHEME.Summary-->El comando **SET APPLICATION COLOR SCHEME** define el esquema de color a utilizar a nivel de la aplicación para la sesión actual.<!-- END REF--> Este esquema se aplicará a los formularios que no declaren ya un esquema específico (un esquema de color definido a nivel de formulario tiene prioridad sobre el nivel de aplicación).
 
-**Nota:** este comando sólo funciona en macOS. En Windows, el único esquema disponible es "claro".
+**Nota:** este comando no tiene efecto en Windows con el [tema Classic](../../settings/interface.md#use-fluent-ui-on-windows) (el único esquema disponible es "claro").
 
 En el parámetro *esquemaColor*, pase un esquema de color a aplicar:
 

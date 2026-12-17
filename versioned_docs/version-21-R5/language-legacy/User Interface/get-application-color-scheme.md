@@ -30,7 +30,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Get Application color scheme.Summary-->The **Get Application color scheme** command returns the name of the actual color scheme in use at the application level.<!-- END REF--> 
 
-**Note:** On Windows, this command always returns "light".
+**Note:** This command always returns "light" on Windows with [Classic theme](../../settings/interface.md#use-fluent-ui-on-windows).
 
 The actual color scheme is defined by:
 
