@@ -542,7 +542,7 @@ La [barre d'état](#status-bar) fournit également des informations contextuelle
 
 - Vous pouvez également créer un **fichier de documentation dédié** nommé `<MethodName>MethodName<MethodName>.md` dans le dossier `<package>package<package>/documentation`. Voir [Afficher la documentation dans l'éditeur de code](../Project/documentation.md#viewing-documentation-in-the-code-editor)
 
-- **Commentaires de fonctions de classe et de constructeurs** : lorsque vous appelez une fonction de classe ou un constructeur (`cs.MyClass.new()`), l'info-bulle et l'aide affichent sa signature ainsi que le [bloc de commentaires situé juste au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description. Cela s'applique aux classes de projet, aux classes partagées et singleton, ainsi qu'aux classes de composants, et fonctionne de la même manière dans VS Code.
+- **Commentaires de fonctions de classe et de constructeurs** : lorsque vous appelez une fonction de classe ou un constructeur (`cs.MyClass.new()`), l'info-bulle et l'aide affichent sa signature ainsi que le [bloc de commentaires situé juste au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description). Cela s'applique aux classes de projet, aux classes partagées et singleton, ainsi qu'aux classes de composants, et fonctionne de la même manière dans VS Code.
 
   - Le texte s'affiche sous forme de texte brut : les balises Markdown s'affichent telles qu'elles ont été saisies.
   - Seul le code enregistré est utilisé : un commentaire modifié s'affiche une fois la classe enregistrée.
