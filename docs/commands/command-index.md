@@ -332,7 +332,7 @@ title: Commands by name
 [`FORM LOAD`](../commands/form-load)<br/>
 [`FORM NEXT PAGE`](../commands/form-next-page)<br/>
 [`FORM PREVIOUS PAGE`](../commands/form-previous-page)<br/>
-[`FORM SCREENSHOT`](../commands/form-screenshot)<br/>
+[`FORM SCREENSHOT`](../commands/form-screenshot) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 21 R6</span><br/>
 [`FORM SET ENTRY ORDER`](../commands/form-set-entry-order)<br/>
 [`FORM SET HORIZONTAL RESIZING`](../commands/form-set-horizontal-resizing)<br/>
 [`FORM SET INPUT`](../commands/form-set-input)<br/>
