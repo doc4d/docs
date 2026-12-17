@@ -12,7 +12,7 @@ This tutorial quickly shows how to build and use a client/server desktop applica
 
 You will create a server project directly from 4D Server, connect to it, define a table, enter and query data with ORDA, create a menu and a form, then work with several users and see how 4D Server handles concurrent access.
 
-## Checking your installation
+## Verificación de la instalación
 
 You need at least:
 
@@ -73,8 +73,8 @@ Each time you perform **Save all** in the Design environment (from the **File** 
 
 1. In the 4D client, choose **Design > Database Structure**. The Structure window is empty.
 2. Create a table: click the **+** button of the Structure window and choose **Table**, or right-click and choose **Add table**.
-3. Rename it **Employee**.
-4. Add the following fields:
+3. Cámbiele el nombre por **Employee**.
+4. Añada los siguientes campos:
 
     | Campo        | Tipo |
     | ------------ | ---- |
@@ -227,11 +227,11 @@ Function add()
 4. Add an input field **Department** bound to `Form.department` along with a label.
 5. Add three buttons. For each button, click on the **[...]** button in the "Method" area of the Property List to create an object method, and write calls to the corresponding function of the form class:
 
-| Botón    | Object method code |
-| -------- | ------------------ |
-| Buscar   | `Form.search()`    |
-| Show all | `Form.showAll()`   |
-| Add...   | `Form.add()`       |
+| Botón        | Object method code |
+| ------------ | ------------------ |
+| Buscar       | `Form.search()`    |
+| Mostrar todo | `Form.showAll()`   |
+| Add...       | `Form.add()`       |
 
 El formulario se ve así:
 
@@ -288,7 +288,7 @@ DIALOG("List")
 CLOSE WINDOW($window)
 ```
 
-### The menu bar
+### La barra de menús
 
 1. Choose **Design > Toolbox > Menus**. The [Menu bar editor](../Menus/overview.md#menu-editor) contains a default menu bar.
 2. Select "Menu Bar #1" and click the add button.
@@ -376,15 +376,15 @@ For more information, read the [Entity Locking](../ORDA/entities#entity-locking)
 
 While both clients are still connected, choose **Quit** on the server machine (**File** menu on Windows, **4D Server** menu on macOS). In the shutdown dialog box, click **OK**. Both clients are almost instantly informed that the server is about to quit, and have enough time to finish and validate any data entry in progress. You can also choose **Wait for all users to quit** (optionally with a message) or **Disconnect clients and quit**.
 
-## Conclusion
+## Conclusión
 
-In this tutorial you have:
+En este tutorial encontrará:
 
 - created a server **project** directly from 4D Server and connected to it with 4D;
 - defined an `Employee` **dataclass** and its data model classes (`DataClass`, `EntitySelection`, `Entity`);
 - created, queried and modified data with **ORDA** (`ds`, `new()`, `save()`, `query()`, `orderBy()`...);
 - built **forms** based on an entity selection or entity and a **form class**, available through a custom menu bar;
 - observed **optimistic locking** (stamp, `dk auto merge`), **pessimistic locking** (`lock()`, `unlock()`);
-- quit the server cleanly.
+- salir del servidor correctamente.
 
 
