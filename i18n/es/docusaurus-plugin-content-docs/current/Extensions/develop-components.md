@@ -117,7 +117,7 @@ Las funcionalidades estándar del IDE 4D están disponibles para el componente. 
 
 ### Compilación de componentes
 
-You can compile a component [directly from the host project](../Project/compiler.md#compile-components) without having to open it separately, provided it is compliant with the [requirements](../Project/compiler.md#requirements).
+Puede compilar un componente [directamente desde el proyecto host](../Project/compiler.md#compile-components) sin tener que abrirlo por separado, siempre que sea compatible con las [condiciones](../Project/compiler.md#requirements).
 
 ### Buscar y reemplazar
 
@@ -260,7 +260,7 @@ Un archivo de sintaxis (formato JSON) se crea automáticamente durante la fase d
 
 Si no ingresa un [namespace](#declaring-the-component-namespace), los recursos de las clases y de los métodos exposed no se generan incluso si la opción de archivo de sintaxis está marcada.
 
-When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#syntax-description), the syntax file also contains their description and parameter comments. Host projects then display them as plain text in the code completion and help of the compiled component. For example, with the following function in a component class:
+When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#comments-for-syntax-description, the syntax file also contains their description and parameter comments. Host projects then display them as plain text in the code completion and help of the compiled component. For example, with the following function in a component class:
 
 ```4d
 // Class: Tools

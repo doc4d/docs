@@ -67,7 +67,7 @@ Les objets 4D.QuotaManager exposent les propriétés suivantes :
 
 La propriété `.currentValues` contient les <!-- REF #QuotaManagerClass.currentValues.Summary -->valeurs courantes utilisées par le gestionnaire de quotas<!-- END REF -->. Elle est mise à jour automatiquement par 4D et est en lecture seule.
 
-Cet objet possède les mêmes propriétés que l'objet `4D.QuotaManager`, mais seules les propriétés suivantes indiquent des valeurs courantes :
+Cet objet possède les mêmes propriétés que l'objet `4D.QuotaManager`, mais **seules les propriétés suivantes fournissent des valeurs utilisées** :
 
 - [`nbEntitySets`](#nbentitysets)
 - [`nbSessions`](#nbsessions)
@@ -103,7 +103,7 @@ Si vous définissez une valeur supérieure à celle de la propriété `maxEntity
 
 :::
 
-Vous ne pouvez pas passer une valeur <= 0 (une erreur est générée dans ce cas). Pour réinitialiser la valeur de la propriété pour la session, passez *undefined*.
+Vous ne pouvez pas passer une valeur <= 0 (une erreur est générée dans ce cas). Pour réinitialiser la valeur de la propriété pour la session, passez *Null*.
 
 #### Exemple
 
@@ -201,7 +201,7 @@ http://127.0.0.1/rest/People?$filter=ID>=4&$method=entityset&$timeout=3000
 
 ... alors le délai défini dans la requête est ignoré et l'entity set sera libéré après 40 minutes s'il n'est pas utilisé pendant cette période.
 
-Vous ne pouvez pas passer une valeur <= 0 (une erreur est générée dans ce cas). Pour réinitialiser la valeur de la propriété pour la session, passez *undefined*.
+Vous ne pouvez pas passer une valeur <= 0 (une erreur est générée dans ce cas). Pour réinitialiser la valeur de la propriété pour la session, passez *Null*.
 
 #### Exemple
 
@@ -235,7 +235,7 @@ Par défaut, il n'y a pas de limite pour les entity sets [stockés en mémoire p
 
 Lorsque le nombre maximal d'entity sets autorisé est atteint, une requête REST visant à créer un entity set recevra un [**status code HTTP 429** et une réponse d'erreur](../REST/REST_requests.md#rest-status-and-response), jusqu'à ce qu'au moins un entity set soit libéré. Vous pouvez libérer un entity set du cache à l'aide de la [commande REST `$release`](../REST/$entityset.md#entitysetrelease).
 
-Vous ne pouvez pas passer une valeur <= 0 (une erreur est générée dans ce cas). Pour réinitialiser la valeur de la propriété pour la session, passez *undefined*.
+Vous ne pouvez pas passer une valeur <= 0 (une erreur est générée dans ce cas). Pour réinitialiser la valeur de la propriété pour la session, passez *Null*.
 
 #### Exemple
 
@@ -277,6 +277,12 @@ Portée : [session par défaut](./WebServerClass.md#scope-levels)
 #### Description
 
 La propriété `.nbGuestSessions` contient <!-- REF #QuotaManagerClass.nbGuestSessions.Summary -->le nombre total maximal de [sessions Guest](./SessionClass.md#isguest) actives sur le serveur Web<!-- END REF -->.
+
+:::note
+
+Étant donné que toute nouvelle session Web [commence par une session "Guest"](./SessionClass.md#isguest), gardez à l'esprit qu'une fois le quota de sessions "Guest" atteint, aucune nouvelle session ne peut être créée, même si le quota `.nbSessions` n'est pas lui-même atteint.
+
+:::
 
 Portée : [serveur global](./WebServerClass.md#scope-levels)
 
