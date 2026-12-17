@@ -68,25 +68,25 @@ El siguiente ejemplo configura las cuotas del servidor web al iniciar una aplica
 var $quotas:={}
 var $webServer : Object:=WEB Server
 
-// Maximum number of input bytes accepted in a one-minute time window on the web server
+// Número máximo de bytes de entrada aceptados en un intervalo de tiempo de un minuto en el servidor web
 $quotas.inBytesPerMin:=20000000
 
-// Maximum number of output bytes sent in a one-minute time window for a session
+// Número máximo de bytes de salida enviados en un intervalo de tiempo de un minuto por sesión
 $quotas.outBytesPerMinPerSession:=10000000
 
-// Maximum number of active sessions on the web server
+// Número máximo de sesiones activas en el servidor web
 $quotas.nbSessions:=50
 
-// Maximum number of unauthenticated sessions on the web server
+// Número máximo de sesiones no autenticadas en el servidor web
 $quotas.nbGuestSessions:=10
 
-// Maximum number of requests accepted in a one-minute time window on the web server
+// Número máximo de solicitudes aceptadas en un intervalo de tiempo de un minuto en el servidor web
 $quotas.nbRequestsPerMin:=500
 
-// Maximum number of requests accepted in a one-hour time window on the web server
+// Número máximo de solicitudes aceptadas en un intervalo de una hora en el servidor web
 $quotas.nbRequestsPerHour:=20000
 
-// We launch the Web server
+// Iniciamos el servidor web
 $webServer.start({quotas: $quotas})
 ```
 
