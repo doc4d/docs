@@ -8,7 +8,7 @@ This page describes how to connect a remote 4D to a project published by [4D Ser
 
 ## Connecting to 4D Server
 
-### Standard Connection Dialog
+### Diálogo de conexión estándar
 
 La primera vez que se conecte a un proyecto 4D Server a través de un 4D remoto, normalmente utilizará la caja de diálogo de conexión estándar. Cada vez que 4D realiza una acción **Guardar todo** desde el entorno de diseño (explícitamente desde el menú **Archivo** o implícitamente al cambiar al modo aplicación, por ejemplo), 4D Server recarga sincronizadamente los archivos del proyecto.
 
