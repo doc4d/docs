@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Usage history.Summary-->**Usage history** コマンドは、現在の時間帯とその前の 24 時間帯について、使用された 4D Client ライセンスと、4D Server が送信した Web トラフィックの 1時間ごとの数値を返します。<!-- END REF-->
 
-これらは、4D Server 管理ウィンドウの [デスクトップと Web の使用状況ページ](../../ServerWindow/desktop-web-usage.md) に表示される数値です。このコマンドを使用すると、ヘッドレスで実行されているサーバーを含め、あらゆる 4D Server でこれらの数値を取得することができます。たとえば、数値を保存したり、独自の監視ツールに送信したりできます。
+これらは、4D Server 管理ウィンドウの [使用状況ページ](../../ServerWindow/usage.md) に表示される数値です。このコマンドを使用すると、ヘッドレスで実行されているサーバーを含め、あらゆる 4D Server でこれらの数値を取得することができます。たとえば、数値を保存したり、独自の監視ツールに送信したりできます。
 
 :::note
 
@@ -66,8 +66,8 @@ displayed_sidebar: docs
 | clients.viewPro | 数値 | リモートの 4D ユーザーによって使用された 4D View Pro ライセンス |
 | webBytesSent | オブジェクト | 時間帯の中で Web サーバーが送信したバイト数 (リクエストの種類別、以下参照) |
 | webBytesSent.webDynamic | 数値 | 動的な Web リクエストに対して送信されたバイト数: `/4DACTION/` および `/4DSCRIPT/` URL、`.shtm` および `.shtml` ページ、`On Web Connection` データベースメソッドが応答したリクエスト |
-| webBytesSent.webStatic | 数値 | 静的な Web リクエストに対して送信されたバイト数: Web フォルダーのファイル |
-| webBytesSent.rest | 数値 | [REST リクエスト](../../REST/gettingStarted.md) に対して送信されたバイト数。リモートデータストアのリクエストおよび [HTTP リクエストハンドラー](../../WebServer/http-request-handler.md) を含みます |
+| webBytesSent.webStatic | 数値 | 静的な Web リクエストに対して送信されたバイト数: Web フォルダーのファイル、および Qodly ページが読み込むファイル (`/$lib/` および `/$shared/` URL) |
+| webBytesSent.rest | 数値 | [REST リクエスト](../../REST/gettingStarted.md) に対して送信されたバイト数。リモートデータストアのリクエスト、Qodly ページの REST 呼び出し、および [HTTP リクエストハンドラー](../../WebServer/http-request-handler.md) を含みます |
 | webBytesSent.soap | 数値 | SOAP リクエスト (4D が公開する Web サービス) に対して送信されたバイト数 |
 | webBytesSent.mcp | 数値 | 4D の MCP サーバーへのリクエストに対して送信されたバイト数 |
 | webBytesSent.total | 数値 | 上記 5種類の合計 |
@@ -80,6 +80,7 @@ displayed_sidebar: docs
 
 - 4D Write Pro (または 4D View Pro) ライセンスは、リモートの 4D ユーザーが 4D Write Pro (または 4D View Pro) エリアを含むフォームを開いたときに使用されます。
 - 4D Client ライセンスではなく、ライセンスの SQL サーバー製品を使用する SQL セッションはカウントされません。
+- [使用状況ページ](../../ServerWindow/usage.md) の "4D Client (total)" の数値は返されません: これはその時間帯の `desktop` + `restAndSQL` です ([例題 5](#example-5) 参照)。
 
 #### webBytesSent
 
@@ -87,9 +88,11 @@ displayed_sidebar: docs
 
 - レスポンスについてカウントされるバイト数は、4D がそのレスポンスのために書き込むすべてのバイトです: ステータスライン、ヘッダー、ボディ (チャンク形式のボディを含む)。圧縮されたレスポンスの場合は圧縮後のサイズがカウントされ、HTTPS の場合は暗号化前のバイト数がカウントされます。
 - 受信したバイト数はカウントされません。
-- 拒否されたリクエスト (たとえばステータス 401、403、404、429、503) は、受け付けられたリクエストと同様に、その URL の種類でカウントされます。静的 Web サーバーが応答できないファイルへのリクエストは、`On Web Authentication` または `On Web Connection` データベースメソッドが存在する場合は `webDynamic` に、それ以外の場合は `webStatic` にカウントされます。
+- 拒否されたリクエスト (たとえばステータス 401、403、404、429、503 のリクエストや、[HTTP ルール](../../WebServer/http-rules.md) によって拒否されたリクエスト) は、受け付けられたリクエストと同様に、その URL の種類でカウントされます。静的 Web サーバーが応答できないファイルへのリクエストは、`On Web Authentication` または `On Web Connection` データベースメソッドが存在する場合は `webDynamic` に、それ以外の場合は `webStatic` にカウントされます。
+- 4D が認識しない HTTP メソッド (たとえば `FOO`) を使用したリクエストは、4D によってステータス 501 で拒否され、その URL のみによって決まる種類でカウントされます: たとえば `/rest/$catalog` は `rest`、`/4DACTION/...` は `webDynamic`、MCP URL は `mcp`、その他の URL は `On Web Connection` データベースメソッドが存在する場合でも `webStatic` にカウントされます。
+- Qodly ページがサーバーから読み込むファイル (レンダラーおよびその他の `/$lib/` ファイル、ならびに `/$shared/` ファイル) は `webStatic` に、それらの REST 呼び出しは `rest` にカウントされます。
 - コンポーネントの Web サーバーは、ホストプロジェクトの Web サーバーと合わせてカウントされます。
-- リモートの 4D アプリケーションのクライアント/サーバー接続、SQL 接続、Web 管理サーバー、リモートデバッガー、WebSocket 接続によって送信されたバイト数はカウントされません。Qodly ページなど、Web サーバーが処理するその他の 4D サービスのトラフィックもカウントされません。
+- リモートの 4D アプリケーションのクライアント/サーバー接続、SQL 接続、Web 管理サーバー、リモートデバッガー、WebSocket 接続 (接続を開くリクエストを含む) によって送信されたバイト数はカウントされません。
 
 ### 同じマシン上のサーバー {#servers-on-the-same-machine}
 
@@ -157,9 +160,35 @@ If ($history.length>1)
 End if
 ```
 
+## 例題 5 {#example-5}
+
+使用状況ページに表示されるとおりに、各時間帯の "4D Client (total)" の値を取得します:
+
+```4d
+var $history:=Usage history
+var $hour : Object
+For each ($hour; $history)
+	$hour.clientsTotal:=$hour.clients.desktop+$hour.clients.restAndSQL  // for example 14 + 6 = 20
+End for each
+```
+
+## 例題 6
+
+使用状況ページの **Web トラフィック** カテゴリーに描画されるとおりに、各時間帯の累積 REST トラフィックを取得します:
+
+```4d
+var $history:=Usage history
+var $cumulated:=0
+var $hour : Object
+For each ($hour; $history)
+	$cumulated+=$hour.webBytesSent.rest
+	$hour.restCumulated:=$cumulated  // bytes sent for REST from the first hour to this one
+End for each
+```
+
 ## 参照
 
-[デスクトップと Web の使用状況ページ](../../ServerWindow/desktop-web-usage.md)<br/>
+[使用状況ページ](../../ServerWindow/usage.md)<br/>
 [License info](../../commands/license-info)<br/>
 [License usage](../../commands/license-usage)<br/>
 [WEB Get server info](../../commands/web-get-server-info)

@@ -29,7 +29,7 @@ displayed_sidebar: docs
 
 <!--REF #_command_.Usage history.Summary-->El comando **Usage history** devuelve las cifras por hora de las licencias 4D Client utilizadas y del tráfico web enviado por 4D Server durante la hora actual y las 24 horas de reloj anteriores.<!-- END REF-->
 
-Estas son las cifras que se muestran en la [página Uso desktop y web](../../ServerWindow/desktop-web-usage.md) de la ventana de administración de 4D Server. Con este comando, puede obtenerlas en cualquier 4D Server, incluido un servidor que se ejecuta en modo headless, por ejemplo para almacenarlas o enviarlas a sus propias herramientas de monitoreo.
+Estas son las cifras que se muestran en la [página Uso](../../ServerWindow/usage.md) de la ventana de administración de 4D Server. Con este comando, puede obtenerlas en cualquier 4D Server, incluido un servidor que se ejecuta en modo headless, por ejemplo para almacenarlas o enviarlas a sus propias herramientas de monitoreo.
 
 :::note
 
@@ -66,8 +66,8 @@ Cada objeto de la colección tiene las siguientes propiedades:
 | clients.viewPro | Número | Licencias 4D View Pro utilizadas por los usuarios 4D remotos |
 | webBytesSent | Objeto | Número de bytes enviados por el servidor web durante la hora, por tipo de petición (ver más abajo) |
 | webBytesSent.webDynamic | Número | Bytes enviados para las peticiones web dinámicas: URLs `/4DACTION/` y `/4DSCRIPT/`, páginas `.shtm` y `.shtml`, y las peticiones respondidas por el método base `On Web Connection` |
-| webBytesSent.webStatic | Número | Bytes enviados para las peticiones web estáticas: archivos de la carpeta web |
-| webBytesSent.rest | Número | Bytes enviados para las [peticiones REST](../../REST/gettingStarted.md), incluidas las peticiones de datastore remoto y los [gestores de peticiones HTTP](../../WebServer/http-request-handler.md) |
+| webBytesSent.webStatic | Número | Bytes enviados para las peticiones web estáticas: archivos de la carpeta web, y los archivos cargados por las páginas Qodly (URLs `/$lib/` y `/$shared/`) |
+| webBytesSent.rest | Número | Bytes enviados para las [peticiones REST](../../REST/gettingStarted.md), incluidas las peticiones de datastore remoto, las llamadas REST de las páginas Qodly y los [gestores de peticiones HTTP](../../WebServer/http-request-handler.md) |
 | webBytesSent.soap | Número | Bytes enviados para las peticiones SOAP (servicios web publicados por 4D) |
 | webBytesSent.mcp | Número | Bytes enviados para las peticiones al servidor MCP de 4D |
 | webBytesSent.total | Número | Suma de los cinco tipos anteriores |
@@ -80,6 +80,7 @@ Los valores de `clients` son picos, no recuentos acumulados: para cada hora, un 
 
 - Se utiliza una licencia 4D Write Pro (o 4D View Pro) cuando un usuario 4D remoto abre un formulario con un área 4D Write Pro (o 4D View Pro).
 - Una sesión SQL que utiliza un producto servidor SQL de la licencia en lugar de una licencia 4D Client no se cuenta.
+- La cifra "4D Client (total)" de la [página Uso](../../ServerWindow/usage.md) no se devuelve: es `desktop` + `restAndSQL` de la hora (ver el [ejemplo 5](#example-5)).
 
 #### webBytesSent
 
@@ -87,9 +88,11 @@ Los valores de `webBytesSent` son únicamente los bytes enviados *durante* la ho
 
 - Los bytes contados para una respuesta son todos los bytes que 4D escribe para ella: línea de estado, encabezados y cuerpo (incluido un cuerpo chunked). Para una respuesta comprimida, se cuenta el tamaño comprimido; en HTTPS, los bytes se cuentan antes del cifrado.
 - Los bytes recibidos no se cuentan.
-- Una petición rechazada (por ejemplo, con el estado 401, 403, 404, 429 o 503) se cuenta en el tipo de su URL, como una petición aceptada. Una petición de un archivo que el servidor web estático no puede responder se cuenta en `webDynamic` cuando existe el método base `On Web Authentication` o `On Web Connection`, y en `webStatic` en caso contrario.
+- Una petición rechazada (por ejemplo, con el estado 401, 403, 404, 429 o 503, o una petición rechazada por una [regla HTTP](../../WebServer/http-rules.md)) se cuenta en el tipo de su URL, como una petición aceptada. Una petición de un archivo que el servidor web estático no puede responder se cuenta en `webDynamic` cuando existe el método base `On Web Authentication` o `On Web Connection`, y en `webStatic` en caso contrario.
+- Una petición con un método HTTP que 4D no conoce (por ejemplo, `FOO`), que 4D rechaza con el estado 501, se cuenta en el tipo determinado únicamente por su URL: por ejemplo, `rest` para `/rest/$catalog`, `webDynamic` para `/4DACTION/...`, `mcp` para una URL MCP, y `webStatic` para cualquier otra URL, incluso cuando existe el método base `On Web Connection`.
+- Los archivos que las páginas Qodly cargan desde el servidor (el renderizador y los demás archivos `/$lib/`, y los archivos `/$shared/`) se cuentan en `webStatic`, y sus llamadas REST en `rest`.
 - Los servidores web de los componentes se cuentan con el servidor web del proyecto local.
-- Los bytes enviados por las conexiones cliente/servidor de las aplicaciones 4D remotas, por las conexiones SQL, por el Web Administration Server, por el depurador remoto y por las conexiones WebSocket no se cuentan. Tampoco se cuenta el tráfico de otros servicios 4D gestionados por el servidor web, como las páginas Qodly.
+- Los bytes enviados por las conexiones cliente/servidor de las aplicaciones 4D remotas, por las conexiones SQL, por el Web Administration Server, por el depurador remoto y por las conexiones WebSocket (incluida la petición que las abre) no se cuentan.
 
 ### Servidores en la misma máquina {#servers-on-the-same-machine}
 
@@ -157,9 +160,35 @@ If ($history.length>1)
 End if
 ```
 
+## Ejemplo 5 {#example-5}
+
+Desea obtener el valor "4D Client (total)" de cada hora, tal como se muestra en la página Uso:
+
+```4d
+var $history:=Usage history
+var $hour : Object
+For each ($hour; $history)
+	$hour.clientsTotal:=$hour.clients.desktop+$hour.clients.restAndSQL  // for example 14 + 6 = 20
+End for each
+```
+
+## Ejemplo 6
+
+Desea obtener el tráfico REST acumulado de cada hora, tal como se dibuja en la categoría **Tráfico web** de la página Uso:
+
+```4d
+var $history:=Usage history
+var $cumulated:=0
+var $hour : Object
+For each ($hour; $history)
+	$cumulated+=$hour.webBytesSent.rest
+	$hour.restCumulated:=$cumulated  // bytes sent for REST from the first hour to this one
+End for each
+```
+
 ## Ver también
 
-[Página Uso desktop y web](../../ServerWindow/desktop-web-usage.md)<br/>
+[Página Uso](../../ServerWindow/usage.md)<br/>
 [License info](../../commands/license-info)<br/>
 [License usage](../../commands/license-usage)<br/>
 [WEB Get server info](../../commands/web-get-server-info)
