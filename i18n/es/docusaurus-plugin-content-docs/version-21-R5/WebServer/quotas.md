@@ -68,25 +68,25 @@ El siguiente ejemplo configura las cuotas del servidor web al iniciar una aplica
 var $quotas:={}
 var $webServer : Object:=WEB Server
 
-// Maximum number of input bytes accepted in a one-minute time window on the web server
+// Número máximo de bytes de entrada aceptados en un intervalo de tiempo de un minuto en el servidor web
 $quotas.inBytesPerMin:=20000000
 
-// Maximum number of output bytes sent in a one-minute time window for a session
+// Número máximo de bytes de salida enviados en un intervalo de tiempo de un minuto por sesión
 $quotas.outBytesPerMinPerSession:=10000000
 
-// Maximum number of active sessions on the web server
+// Número máximo de sesiones activas en el servidor web
 $quotas.nbSessions:=50
 
-// Maximum number of unauthenticated sessions on the web server
+// Número máximo de sesiones no autenticadas en el servidor web
 $quotas.nbGuestSessions:=10
 
-// Maximum number of requests accepted in a one-minute time window on the web server
+// Número máximo de solicitudes aceptadas en un intervalo de tiempo de un minuto en el servidor web
 $quotas.nbRequestsPerMin:=500
 
-// Maximum number of requests accepted in a one-hour time window on the web server
+// Número máximo de solicitudes aceptadas en un intervalo de una hora en el servidor web
 $quotas.nbRequestsPerHour:=20000
 
-// We launch the Web server
+// Iniciamos el servidor web
 $webServer.start({quotas: $quotas})
 ```
 
@@ -106,13 +106,19 @@ Si se supera una cuota de bytes de salida mientras se envía una respuesta, se i
 
 Las cuotas de limitación de velocidad utilizan intervalos de tiempo fijos. Cuando se alcanza una cuota, las solicitudes posteriores se rechazan hasta el fin de la ventana actual de un minuto o de una hora. La respuesta **HTTP 429 Too Many Requests** incluye un encabezado `Retry-After` que indica el tiempo que hay que esperar antes de enviar otra solicitud.
 
-When one of concurrent quotas (`nbSessions`, `nbGuestSessions`, and `nbEntitySetsPerSession`) is reached, the response includes an empty `Retry-After` header until the quota is no longer reached.
+Cuando se alcanza las quotas simultáneas (`nbSessions`, `nbGuestSessions` y `nbEntitySetsPerSession`), la respuesta incluye un encabezado `Retry-After` vacío hasta que no se supere dicho límite.
 
 Las cuotas de bytes de entrada se aplican a todos los datos recibidos en una solicitud, incluidos sus encabezados y su cuerpo. Los límites de bytes de salida se calculan en función del tamaño de la respuesta sin comprimir, independientemente de la configuración de compresión del servidor web.
 
 ## Valores de las cuotas
 
 Los límites de cuota deben ser números enteros positivos. Un valor *Undefined* significa que la cuota no está configurada y no se aplica. Establecer un valor de cuota en cero o en un número negativo genera un error, y el valor de cuota existente permanece sin cambios.
+
+Para restablecer el valor de una cuota, pase *Null* en la propiedad; por ejemplo:
+
+```4d
+WEB Server.quotas.inBytesPerHour:=Null //restablece la cuota
+```
 
 Los contadores de cuota se almacenan en la memoria de cada instancia de 4D Server y no se comparten entre las distintas instancias del servidor.
 

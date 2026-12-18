@@ -27,6 +27,7 @@ They provide the following properties and functions:
 |[<!-- INCLUDE #WebServerClass.CORSSettings.Syntax -->](#corssettings)<br/><!-- INCLUDE #WebServerClass.CORSSettings.Summary --> |
 |[<!-- INCLUDE #WebServerClass.debugLog.Syntax -->](#debuglog)<br/><!-- INCLUDE #WebServerClass.debugLog.Summary -->|
 |[<!-- INCLUDE #WebServerClass.defaultHomepage.Syntax -->](#defaulthomepage)<br/><!-- INCLUDE #WebServerClass.defaultHomepage.Summary -->|
+|[<!-- INCLUDE #WebServerClass.getUsage().Syntax -->](#getusage)<br/><!-- INCLUDE #WebServerClass.getUsage().Summary -->|
 |[<!-- INCLUDE #WebServerClass.handlers.Syntax -->](#handlers)<br/><!-- INCLUDE #WebServerClass.handlers.Summary -->|
 |[<!-- INCLUDE #WebServerClass.HSTSEnabled.Syntax -->](#hstsenabled)<br/><!-- INCLUDE #WebServerClass.HSTSEnabled.Summary --> |
 |[<!-- INCLUDE #WebServerClass.HSTSMaxAge.Syntax -->](#hstsmaxage)<br/><!-- INCLUDE #WebServerClass.HSTSMaxAge.Summary -->|
@@ -46,12 +47,12 @@ They provide the following properties and functions:
 |[<!-- INCLUDE #WebServerClass.maxConcurrentProcesses.Syntax -->](#maxconcurrentprocesses)<br/><!-- INCLUDE #WebServerClass.maxConcurrentProcesses.Summary -->|
 |[<!-- INCLUDE #WebServerClass.maxRequestSize.Syntax -->](#maxrequestsize)<br/><!-- INCLUDE #WebServerClass.maxRequestSize.Summary -->|
 |[<!-- INCLUDE #WebServerClass.maxSessions.Syntax -->](#maxsessions)<br/><!-- INCLUDE #WebServerClass.maxSessions.Summary -->|
-|[<!-- INCLUDE #WebServerClass.mcp.Syntax -->](#mcp)<br/><!-- INCLUDE #WebServerClass.mcp.Summary -->|
 |[<!-- INCLUDE #WebServerClass.minTLSVersion.Syntax -->](#mintlsversion)<br/><!-- INCLUDE #WebServerClass.minTLSVersion.Summary -->|
 |[<!-- INCLUDE #WebServerClass.name.Syntax -->](#name)<br/><!-- INCLUDE #WebServerClass.name.Summary -->|
 |[<!-- INCLUDE #WebServerClass.openSSLVersion.Syntax -->](#opensslversion)<br/><!-- INCLUDE #WebServerClass.openSSLVersion.Summary -->|
 |[<!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Syntax -->](#perfectforwardsecrecy)<br/><!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Summary -->|
 |[<!-- INCLUDE #WebServerClass.quotas.Syntax -->](#quotas)<br/><!-- INCLUDE #WebServerClass.quotas.Summary -->|
+|[<!-- INCLUDE #WebServerClass.recordUsage.Syntax -->](#recordusage)<br/><!-- INCLUDE #WebServerClass.recordUsage.Summary -->|
 |[<!-- INCLUDE #WebServerClass.rootFolder.Syntax -->](#rootfolder)<br/><!-- INCLUDE #WebServerClass.rootFolder.Summary -->|
 |[<!-- INCLUDE #WebServerClass.rules.Syntax -->](#rules)<br/><!-- INCLUDE #WebServerClass.rules.Summary -->|
 |[<!-- INCLUDE #WebServerClass.scalableSession.Syntax -->](#scalablesession)<br/><!-- INCLUDE #WebServerClass.scalableSession.Summary -->|
@@ -185,6 +186,53 @@ The <!-- REF #WebServerClass.debugLog.Summary -->status of the HTTP request log 
 
 
 The <!-- REF #WebServerClass.defaultHomepage.Summary -->name of the default home page<!-- END REF --> or "" to not send the custom home page.
+
+<!-- END REF -->
+
+<!-- REF WebServerClass.getUsage().Desc -->
+
+## .getUsage()
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+<!-- REF #WebServerClass.getUsage().Syntax -->**.getUsage**() : Object<!-- END REF -->
+
+<!-- REF #WebServerClass.getUsage().Params -->
+<div class="no-index">
+
+|Parameter|Type||Description|
+|---|---|----|---|
+|Result|Object|<-|`WebUsage` object|
+</div>
+<!-- END REF -->
+
+#### Description
+
+The `.getUsage()` function <!-- REF #WebServerClass.getUsage().Summary -->returns the [web usage](../WebServer/quotas.md#reading-web-usage) recorded over the last 30 days, including inbound and outbound data volumes, request counts, and peaks of active sessions, Guest sessions and REST entity sets<!-- END REF -->.
+
+The function can be called at any time, including when the web server is not launched. Usage is recorded only if the web server was started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
+
+The returned object is a [`WebUsage` object](../WebServer/quotas.md#webusage-object) containing 30 day objects, each of them containing 24 hour objects, ordered from the oldest to the most recent. Periods with no activity are returned with zero values.
+
+#### Example
+
+```4d
+var $usage:=WEB Server.getUsage()
+var $lastDay:=$usage.serverUsage[29]
+var $bytesIn:=$lastDay.in.bytes
+```
+
+#### See also
+
+[Web server usage](../WebServer/quotas.md#recording-web-usage)  
+[`.recordUsage`](#recordusage)  
+[`WEB Quotas from usage`](../commands/web-quotas-from-usage)
 
 <!-- END REF -->
 
@@ -449,62 +497,6 @@ Contains the <!-- REF #WebServerClass.maxSessions.Summary -->maximum number of s
 
 <!-- END REF -->
 
-<!-- REF WebServerClass.mcp.Desc -->
-
-## .mcp
-
-<details><summary>History</summary>
-
-| Release | Changes |
-| ------- | ------- |
-| 21 R6   | Added   |
-
-</details>
-
-<!-- REF #WebServerClass.mcp.Syntax -->**.mcp** : Object<!-- END REF -->
-
-#### Description
-
-The `.mcp` property contains <!-- REF #WebServerClass.mcp.Summary -->the settings of the MCP server of the web server<!-- END REF -->. For more information, see [MCP server](../WebServer/mcp-server.md).
-
-The MCP server is only available on the web server of the host application, and requires [scalable sessions](#scalablesession).
-
-The `.mcp` object contains the following properties:
-
-|Property|Type|Default|Description|
-|---|---|---|---|
-|enabled|Boolean|False|True to enable the MCP server on the `/mcp` URL. Can be modified while the web server is running|
-|serverName|Text|""|Name of the server returned by `server/discover`. If empty, the application name is returned|
-|serverVersion|Text|""|Version of the server returned by `server/discover`. If empty, the version of the built application is returned ("0.0.0" if the application is not built)|
-|instructions|Text|""|Instructions for the MCP clients, returned by `server/discover`|
-|maxResults|Integer|100|Maximum number of entities returned by a `queryEntities` page or by a custom tool returning an entity selection|
-|crudTools|Collection|All the tools|Names of the [built-in CRUD tools](../WebServer/mcp-server.md#built-in-crud-tools) available to the clients: "describeModel", "getEntity", "queryEntities", "aggregateEntities", "addEntity", "updateEntity", "dropEntity", "getBinaryAttribute", "setBinaryAttribute"|
-|allowInsecureHTTP|Boolean|False|True to accept MCP requests over plain HTTP from any address (not recommended). By default, plain HTTP is only accepted from a loopback address or a trusted proxy. See [Secure connections](../WebServer/mcp-server.md#secure-connections)|
-|trustedProxies|Collection|[]|IP addresses of the reverse proxies whose `X-Forwarded-For`, `X-Forwarded-Proto`, and `X-Forwarded-Host` headers are used|
-|publicURL|Text|""|Base URL (scheme and host) of the URLs published by the MCP server, for example "https://sales.example.com". If empty, the base URL is built from the request|
-|oauthDynamicRegistration|Boolean|True|True to allow dynamic client registration in [OAuth mode](../WebServer/mcp-server.md#oauth-21-mode)|
-
-The MCP settings are defined in the Settings of the application, or by passing an `mcp` object in the *settings* parameter of the [`.start()`](#start) function. On the `.mcp` object, all properties are read-only except `enabled`: while the web server is running, setting `mcp.enabled` to **True** or **False** enables or disables the MCP server without restarting the web server. This change applies until 4D quits: it is not saved in the settings, and the next start of 4D uses the settings. The MCP settings are kept when the web server is restarted.
-
-#### Example 1
-
-You enable the MCP server at startup:
-
-```4d
-var $webServer : 4D.WebServer:=WEB Server
-var $status:=$webServer.start({mcp: {enabled: True; serverName: "Sales"; maxResults: 50}})
-```
-
-#### Example 2
-
-You disable the MCP server while the web server is running:
-
-```4d
-var $webServer : 4D.WebServer:=WEB Server
-$webServer.mcp.enabled:=False // /mcp now answers 404, MCP sessions are closed
-```
-
-<!-- END REF -->
 
 <!-- REF WebServerClass.minTLSVersion.Desc -->
 
@@ -674,6 +666,35 @@ $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 
 <!-- END REF -->
 
+<!-- REF WebServerClass.recordUsage.Desc -->
+
+## .recordUsage
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+<!-- REF #WebServerClass.recordUsage.Syntax -->**.recordUsage** : Boolean<!-- END REF -->
+
+#### Description
+
+The `.recordUsage` property contains <!-- REF #WebServerClass.recordUsage.Summary -->`True` if the [web usage](../WebServer/quotas.md#recording-web-usage) is currently being recorded, `False` otherwise (default)<!-- END REF -->.
+
+*Read-only property*
+
+The web usage is recorded when the web server is started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
+
+#### See also
+
+[`.getUsage()`](#getusage)  
+[Recording web usage](../WebServer/quotas.md#recording-web-usage)
+
+<!-- END REF -->
+
 <!-- REF WebServerClass.rootFolder.Desc -->
 ## .rootFolder
 
@@ -804,7 +825,7 @@ The <!-- REF #WebServerClass.sessionIPAddressValidation.Summary -->IP address va
 
 |Release|Changes|
 |---|---|
-|21 R6|Support of `mcp` in the `settings` parameter|
+|21 R6|Support `recordUsage` in the `settings` parameter|
 |21 R5|Support quotas in the `settings` parameter|
 |18 R3|Added
 </details>
@@ -826,7 +847,7 @@ The `.start()` function <!-- REF #WebServerClass.start().Summary -->starts the w
 
 The web server starts with default settings defined in the settings file of the project or (host database only) using the `WEB SET OPTION` command. However, using the *settings* parameter, you can define customized properties for the web server session.
 
-All settings of [Web Server objects](../commands/web-server) can be customized, except read-only properties ([.isRunning](#isrunning), [.name](#name), [.openSSLVersion](#opensslversion), [.perfectForwardSecrecy](#perfectforwardsecrecy), and [.sessionCookieName](#sessioncookiename)).
+All settings of [Web Server objects](../commands/web-server) can be customized, except read-only properties ([.isRunning](#isrunning), [.name](#name), [.openSSLVersion](#opensslversion), [.perfectForwardSecrecy](#perfectforwardsecrecy), [.recordUsage](#recordusage), and [.sessionCookieName](#sessioncookiename)).
 
 :::note
 
@@ -834,9 +855,8 @@ You can configure quotas via the `quotas` property in the *settings* parameter o
 
 ::: 
 
-You can configure the [MCP server](../WebServer/mcp-server.md) via the [`mcp`](#mcp) property in the *settings* parameter.
 
-Customized session settings will be reset when the [`.stop()`](#stop) function is called, except the `mcp` settings, which are kept.
+Customized session settings will be reset when the [`.stop()`](#stop) function is called.
 
 #### Returned object
 
@@ -852,7 +872,7 @@ The function returns an object describing the Web server launch status. This obj
 
 >If the Web server was already launched, an error is returned.
 
-#### Example 1
+#### Example
 
 The following example starts the web server with customized settings:
 
@@ -871,15 +891,6 @@ The following example starts the web server with customized settings:
  If($result.success)
   //...
  End if
-```
-
-#### Example 2
-
-The following example starts the web server with the MCP server enabled:
-
-```4d
-var $webServer:=WEB Server
-var $result:=$webServer.start({mcp: {enabled: True; instructions: "Use describeModel to learn the data model."}})
 ```
 
 <!-- END REF -->

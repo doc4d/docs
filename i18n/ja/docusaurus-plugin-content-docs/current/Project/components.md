@@ -39,7 +39,7 @@ title: 依存関係
 
 この章では、**4D** と **4D Server** 環境でのコンポーネントの使用方法について説明します。他の環境では、コンポーネントの管理は異なります:
 
-- [リモートモードの 4D](../Desktop/clientServer.md) では、サーバーがコンポーネントを読み込み、リモートアプリケーションに送信します。
+- [リモートモードの 4D](../Desktop/cs-overview.md) では、サーバーがコンポーネントを読み込み、リモートアプリケーションに送信します。
 - 統合されたアプリケーションでは、コンポーネントは [ビルドする際に組み込まれます](../Desktop/building.md#プラグインコンポーネントページ)。
 
 :::
@@ -361,9 +361,10 @@ GitHubでリリースが作成されると、そこに**タグ** と**バージ�
 
 - **コンフリクトの解決**: 複数の依存関係が同じコンポーネントの[異なるバージョン](#defining-a-dependency-version-range) を必要とする場合、依存関係マネージャーは全ての重なったバージョン範囲を満たすバージョンを探し出すことでコンフリクトを自動的に解決しようとします。一次依存関係が二次依存関係とコンフリクトを起こした場合には、一次依存関係が優先されます。
 
-:::note
+:::note 注記
 
-[**Components** フォルダー](architecture.md#components) からロードされたコンポーネントに関しては`dependencies.json` は無視されます。
+- [**Components** フォルダー](architecture.md#components) からロードされたコンポーネントに関しては`dependencies.json` は無視されます。
+- [`Project dependencies`](../commands/project-dependencies) コマンドを使用することで、コンパイル用の順番に並べられた依存関係のリストを取得することができます。
 
 :::
 
@@ -380,11 +381,11 @@ GitHubでリリースが作成されると、そこに**タグ** と**バージ�
 依存関係パネルを表示するには:
 
 - 4D では、**デザイン/プロジェクト依存関係** メニューアイテムを選択します (開発環境)。<br/>
-  ![dependency-menu](../assets/en/Project/dependency-menu.png)
+![dependency-menu](../assets/en/Project/dependency-menu.png)
 
 - 4D Server では、**ウィンドウ/プロジェクト依存関係** メニュー項目を選択します。<br/>
-  ![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
-  ![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
+![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
+![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
 
 依存関係パネルが表示されます。依存関係は ABC順にソートされます。
 

@@ -13,7 +13,7 @@ Read [**What’s new in 4D 20**](https://blog.4d.com/en-whats-new-in-4d-v20/), t
 
 #### Lo más destacado
 
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.9): list of all bugs that have been fixed in 4D 20.9 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.9): list of all bugs that have been fixed in 4D 20.9 LTS.
 
 La versión de los clientes 4D que se conecten a 4D Server 20.9 y versiones posteriores debe ser, como mínimo, la 20.9.
 
@@ -23,13 +23,13 @@ La versión de los clientes 4D que se conecten a 4D Server 20.9 y versiones post
 
 - 4D 20.8 LTS está certificado en Windows 11 25H2.
 - 4D 20.8 LTS está certificado en macOS Tahoe (macOS 26).
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.8): list of all bugs that have been fixed in 4D 20.8 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.8): list of all bugs that have been fixed in 4D 20.8 LTS.
 
 ## 4D 20.7 LTS
 
 #### Lo más destacado
 
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.7): list of all bugs that have been fixed in 4D 20.7 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.7): list of all bugs that have been fixed in 4D 20.7 LTS.
 
 :::note Versión mínima del cliente para 4D Server 20.7 y posterior
 
@@ -60,7 +60,7 @@ En Windows Server 2025, algunas opciones personalizadas de la nueva caja de diá
 :::
 
 - Posibilidad de [crear aplicaciones autónomas sin licencias integradas](../Desktop/building.md#licenses).
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.6): list of all bugs that have been fixed in 4D 20.6 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.6): list of all bugs that have been fixed in 4D 20.6 LTS.
 
 ## 4D 20.5 LTS
 
@@ -75,13 +75,13 @@ En Windows 11 24H2, la generación de archivos pdf mediante el driver Microsoft 
 
 :::
 
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.5): list of all bugs that have been fixed in 4D 20.5 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.5): list of all bugs that have been fixed in 4D 20.5 LTS.
 
 ## 4D 20.4 LTS
 
 #### Lo más destacado
 
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.4): list of all bugs that have been fixed in 4D 20.4 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.4): list of all bugs that have been fixed in 4D 20.4 LTS.
 
 ## 4D 20.3 LTS
 
@@ -89,7 +89,7 @@ En Windows 11 24H2, la generación de archivos pdf mediante el driver Microsoft 
 
 - CEF actualizado a Chromium 5993
 - SpreadJS actualizado a la versión 16.2.6 (en 4D 20.2 HF1).
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.3): list of all bugs that have been fixed in 4D 20.3 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.3): list of all bugs that have been fixed in 4D 20.3 LTS.
 
 #### Cambios de comportamiento
 
@@ -113,7 +113,7 @@ Por razones internas, la versión de los clientes remotos que se conectan a 4D S
 
 :::
 
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.2): list of all bugs that have been fixed in 4D 20.2 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.2): list of all bugs that have been fixed in 4D 20.2 LTS.
 
 #### Cambios de comportamiento
 
@@ -133,7 +133,7 @@ Por razones internas, la versión de los clientes remotos que se conectan a 4D S
 
 :::
 
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20.1): list of all bugs that have been fixed in 4D 20.1 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.1): list of all bugs that have been fixed in 4D 20.1 LTS.
 
 ## 4D 20 LTS
 
@@ -168,7 +168,7 @@ Por razones internas, la versión de los clientes remotos que se conectan a 4D S
 - Nueva opción `validateTLSCertificate` para [`4D.HTTPRequest.new()`](../API/HTTPRequestClass.md#4dhttprequestnew) que permite controlar la validación automática de certificados.
 - Comandos del lenguaje 4D: [página Novedades](https://doc.4d.com/4Dv20/4D/20/What-s-new.901-6237190.en.html) en doc.4d.com.
 - 4D Write Pro: [página Novedades](https://doc.4d.com/4Dv20/4D/20/What-s-new.901-6229455.en.html) en doc.4d.com.
-- [**Fixed bugs list**](https://bugs.4d.com/fixes?version=20): list of all bugs that have been fixed in 4D 20 LTS.
+- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20): list of all bugs that have been fixed in 4D 20 LTS.
 
 #### Cambios de comportamiento
 
@@ -193,7 +193,7 @@ Lee [**Novedades en 4D 19 R8**](https://blog.4d.com/en-whats-new-in-4d-19-r8/), 
   - nuevo comando [VP Get table dirty rows](../ViewPro/method-list.md#vp-get-table-dirty-rows)
 - Comandos del lenguaje 4D: [página Novedades](https://doc.4d.com/4Dv19R8/4D/19-R8/What-s-new.901-6101683.en.html) en doc.4d.com.
 - 4D Write Pro: [página Novedades](https://doc.4d.com/4Dv19R8/4D/19-R8/What-s-new.901-6130471.en.html) en doc.4d.com.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=19_R8): lista de todos los bugs que se han corregido en 4D 19 R8.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/19_R8): lista de todos los bugs que se han corregido en 4D 19 R8.
 
 #### Cambios de comportamiento
 
@@ -217,7 +217,7 @@ Lee [**Novedades en 4D 19 R7**](https://blog.4d.com/en-whats-new-in-4d-19-r7/), 
 - Los objetos Área de texto y Formulario de entrada soportan ahora la [propiedad radio de esquina](../FormObjects/properties_CoordinatesAndSizing.md#corner-radius).
 - Comandos del lenguaje 4D: [página Novedades](https://doc.4d.com/4Dv19R7/4D/19-R7/What-s-new.901-5944528.en.html) en doc.4d.com.
 - 4D Write Pro: [página Novedades](https://doc.4d.com/4Dv19R7/4D/19-R7/What-s-new.901-6011873.en.html) en doc.4d.com.
-- [**Lista de bugs corregidos**](https://bugs.4d.fr/fixedbugslist?version=19_R7): lista de todos los bugs que se han corregido en 4D 19 R7.
+- [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/19_R7): lista de todos los bugs que se han corregido en 4D 19 R7.
 
 #### Cambios de comportamiento
 
@@ -325,7 +325,7 @@ Para obtener información detallada, consulte [esta entrada del blog](https://bl
 - Se ha eliminado el acceso directo al Explorador de ejecución en los proyectos creados: el acceso directo **Cmd/Ctrl+Mayús+F9** ya no muestra la ventana del Explorador de ejecución en aplicaciones de proyectos fusionados de un solo usuario. Este acceso directo ahora puede ser un acceso directo a una aplicación de usuario. Puede llamar a la ventana del Explorador de tiempo de ejecución utilizando el nuevo comando `OPEN RUNTIME EXPLORER`.
 
 - Capacidades de depuración extendidas con 4D Server: en modo interpretado, 4D Server puede ahora depurar todo tipo de procesos, incluidas las sesiones web escalables. Está disponible cuando el depurador está conectado al servidor o a un cliente remoto.  
-  *Atención: en modo interpretado, para que la depuración extendida esté disponible en la máquina servidor, todos los procesos del servidor se ejecutan ahora automáticamente en modo cooperativo cuando el depurador está conectado al servidor (configuración por defecto). Esto puede tener un impacto significativo en el rendimiento de sus aplicaciones convertidas cuando se ejecutan con 4D Server v19 R3 y superiores. Para restaurar la ejecución preferente en el servidor en este caso, todo lo que tiene que hacer es desconectar el depurador del servidor (y conectarlo a un cliente remoto si es necesario).*
+*Atención: en modo interpretado, para que la depuración extendida esté disponible en la máquina servidor, todos los procesos del servidor se ejecutan ahora automáticamente en modo cooperativo cuando el depurador está conectado al servidor (configuración por defecto). Esto puede tener un impacto significativo en el rendimiento de sus aplicaciones convertidas cuando se ejecutan con 4D Server v19 R3 y superiores. Para restaurar la ejecución preferente en el servidor en este caso, todo lo que tiene que hacer es desconectar el depurador del servidor (y conectarlo a un cliente remoto si es necesario).*
 
 - En Windows, los proyectos 4D y las bases de datos creadas con 4D 19 R3 y superiores utilizan la [API DirectWrite](https://docs.microsoft.com/en-us/windows/win32/DirectWrite/direct-write-portal) en los formularios. Esta API mejora el renderizado de texto, especialmente en configuraciones de alto DPI. DirectWrite se utiliza para la representación de texto con texto estático y de entrada, casillas de verificación, botones y botones radio. Tenga en cuenta que los listboxes ya utilizan DirectWrite. Una opción de compatibilidad permite activar DirectWrite en proyectos y bases de datos creados con versiones anteriores de 4D.
 

@@ -117,7 +117,33 @@ module.exports =
         "code-editor/write-class-method",
         "Project/components",
         "Project/compiler",
-        "Desktop/building",
+        {
+          type: "category",
+          label: "Building Applications",
+          items: [
+            "Desktop/building",
+            "Desktop/data-file-configuration",
+            "Desktop/merged-client-connections",
+            "Desktop/managing-updates",
+            {
+              type: "category",
+              label: "XML keys",
+              link: {
+                type: "doc",
+                id: "BuildApplication/overview"
+              },
+              items: [
+                "BuildApplication/general",
+                "BuildApplication/runtime-vl",
+                "BuildApplication/client-server",
+                "BuildApplication/source-files",
+                "BuildApplication/versioning",
+                "BuildApplication/auto-update",
+                "BuildApplication/licenses-signature"
+              ]
+            }
+          ]
+        },
           {
            type: "category",
            label: "Debugging",
@@ -252,7 +278,6 @@ module.exports =
             "API/IMAPTransporterClass",
             "API/IncomingMessageClass",
             "API/MailAttachmentClass",
-            "API/MCPContextClass",
             "API/MethodClass",
             "API/OutgoingMessageClass",
             "API/POP3TransporterClass",
@@ -350,7 +375,7 @@ module.exports =
             link: {
               type: "generated-index",
             title: "Records & Selections",
-            description: "Legacy data access based upon records, selections, and sets.",
+            description: "Data access based upon records, selections, and sets. Legacy but still supported",
             slug: "/category/records-selections",
             keywords: [
               "records",
@@ -410,7 +435,6 @@ module.exports =
             "WebServer/preemptiveWeb"
           ]
         },
-        "WebServer/mcp-server",
         {
           type: "category",
           label: "REST API",
@@ -522,9 +546,17 @@ module.exports =
       },
       items: [
         {
-          type: "doc",
+          type: "category",
           label: "Client/Server",
-          id: "Desktop/clientServer"
+          link: {
+             type: "doc",
+             id: "Desktop/cs-overview"
+          },
+          items: [
+            "Desktop/cs-get-started",
+            "Desktop/cs-connect",
+            "Desktop/clientServer"
+          ]
         },
        {
           type: "doc",

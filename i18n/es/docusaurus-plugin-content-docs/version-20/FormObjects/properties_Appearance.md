@@ -31,9 +31,9 @@ En Windows, el concepto de "opción recomendada" no está soportado: sólo el bo
 
 ---
 
-## Display formula source as symbol
+## Mostrar la fórmula fuente como símbolo
 
-Displays source text of formulas as symbols when expressions are shown as references.
+Muestra el texto original de las fórmulas como símbolos cuando las expresiones se muestran como referencias.
 
 #### Gramática JSON
 
@@ -133,7 +133,7 @@ Define la resolución de la pantalla para el contenido del área 4D Write Pro. P
 
 ---
 
-## Show background and anchored elements
+## Mostrar fondo y elementos anclados
 
 Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
@@ -149,9 +149,9 @@ Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
 ---
 
-## Show empty or unsupported images
+## Mostrar imágenes vacías o no soportadas
 
-Displays/hides a black rectangle for images that cannot be loaded or computed (empty images or images in an unsupported format).
+Muestra u oculta un rectángulo negro en el caso de las imágenes que no se pueden cargar o procesar (imágenes vacías o en un formato no compatible).
 
 #### Gramática JSON
 

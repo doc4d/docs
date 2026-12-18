@@ -191,8 +191,7 @@ title: データソース
 
 ## 式
 
-This description is specific to [selection](FormObjects/listbox-object.md#selection-list-boxes)
-and [collection](FormObjects/listbox-object.md#collection-or-entity-selection-list-boxes) type list box columns. **[変数あるいは式](properties_Object.md#variable-or-expression)** の章も参照ください。
+[セレクション型](FormObjects/listbox-object.md#セレクションリストボックス) および [コレクション / エンティティセレクション型](/FormObjects/listbox-object.md#コレクションまたはエンティティセレクションリストボックス) リストボックス特有のプロパティです。**[変数あるいは式](properties_Object.md#variable-or-expression)** の章も参照ください。
 
 列に割り当てる 4D式です。以下のものを指定できます:
 
@@ -205,7 +204,7 @@ and [collection](FormObjects/listbox-object.md#collection-or-entity-selection-li
   - Time
   - Picture
   - ブール  
-    マスターテーブルおよび他のテーブルのフィールドを指定できます。
+マスターテーブルおよび他のテーブルのフィールドを指定できます。
 
 - **4D式** (単純な式、フォーミュラ、または 4Dメソッド)。式は値を返す必要があります。値は `On Display Detail` および `On Data Change` イベントで評価されます。式の結果は、アプリケーションモードでフォームを実行すると自動で表示されます。式は、セレクション型リストボックスではマスターテーブルの (カレントまたは命名) セレクションの各レコードごとに、コレクション型リストボックスではコレクションの各要素ごとに、エンティティセレクション型リストボックスではセレクションのエンティティごとに評価されます。空の場合、列には何も表示されません。以下の型の式がサポートされています:
   - String

@@ -39,7 +39,7 @@ Lorsque vous développez dans 4D, les fichiers de composants peuvent être stock
 
 Cette section décrit comment travailler avec des composants dans les environnements **4D** et **4D Server**. Dans les autres environnements, les composants sont gérés différemment :
 
-- dans [4D en mode distant](../Desktop/clientServer.md), les composants sont chargés par le serveur et envoyés à l'application distante.
+- dans [4D en mode distant](../Desktop/cs-overview.md), les composants sont chargés par le serveur et envoyés à l'application distante.
 - dans les applications fusionnées, les composants sont [inclus à l'étape de construction](../Desktop/building.md#plugins--components-page).
 
 :::
@@ -361,9 +361,10 @@ Le gestionnaire de dépendances lit le fichier `dependencies.json` de chaque com
 
 - **les résolutions de conflits** : Lorsque plusieurs dépendances nécessitent [différentes versions](#defining-a-dependency-version-range) du même composant, le gestionnaire de dépendances tente automatiquement de résoudre les conflits en trouvant une version qui satisfait toutes les plages de versions qui se chevauchent. Si une dépendance primaire entre en conflit avec des dépendances secondaires, la dépendance primaire est prioritaire.
 
-:::note
+:::note Notes
 
-Les fichiers `dependencies.json` sont ignorés dans les composants chargés depuis le dossier [**Components**](architecture.md#components).
+- Les fichiers `dependencies.json` sont ignorés dans les composants chargés depuis le dossier [**Components**](architecture.md#components).
+- Vous pouvez récupérer la liste des dépendances ordonnées en vue de la compilation en utilisant la commande [`Project dependencies`](../commands/project-dependencies).
 
 :::
 
@@ -380,10 +381,10 @@ Dans un projet ouvert, vous pouvez ajouter, supprimer, mettre à jour et obtenir
 Pour afficher la fenêtre Dépendances :
 
 - avec 4D, sélectionnez la ligne de menu **Développement/Dépendances du projet** (environnement de développement),<br/>
-  ![dependency-menu](../assets/en/Project/dependency-menu.png)
+![dependency-menu](../assets/en/Project/dependency-menu.png)
 
 - avec 4D Server, sélectionnez la ligne de menu **Fenêtre/Dépendances du projet**.<br/>
-  ![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
+![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
 
 La fenêtre Dépendances s'affiche alors. Les dépendances sont classées par nom par ordre alphabétique :
 

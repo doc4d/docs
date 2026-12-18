@@ -29,9 +29,9 @@ En Windows, el concepto de "opción recomendada" no está soportado: sólo el bo
 
 [Botón personalizado](button_overview.md#custom) - [Botón normal](button_overview.md#regular) - [Botón plano](button_overview.md#regular)
 
-## Display formula source as symbol
+## Mostrar la fórmula fuente como símbolo
 
-Displays source text of formulas as symbols when expressions are shown as references.
+Muestra el texto original de las fórmulas como símbolos cuando las expresiones se muestran como referencias.
 
 #### Gramática JSON
 
@@ -153,7 +153,7 @@ Define la resolución de la pantalla para el contenido del área 4D Write Pro. P
 
 ---
 
-## Show background and anchored elements
+## Mostrar fondo y elementos anclados
 
 Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
@@ -171,9 +171,9 @@ Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
-## Show empty or unsupported images
+## Mostrar imágenes vacías o no soportadas
 
-Displays/hides a black rectangle for images that cannot be loaded or computed (empty images or images in an unsupported format).
+Muestra u oculta un rectángulo negro en el caso de las imágenes que no se pueden cargar o procesar (imágenes vacías o en un formato no compatible).
 
 #### Gramática JSON
 
@@ -355,9 +355,9 @@ Con la propiedad Mostrar referencias activada, se muestra la referencia:
 
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
-## Show table borders
+## Mostrar bordes de la tabla
 
-Displays internal and external table borders as dotted lines when these borders are partially or totally invisible. Esto facilita el diseño de la página (mayor accesibilidad y un ajuste de tamaño más intuitivo) y la introducción de datos (lo cual resulta muy práctico, por ejemplo, en el caso de las celdas fusionadas).
+Muestra los bordes internos y externos de las tablas como líneas punteadas cuando dichos bordes son parcial o totalmente invisibles. Esto facilita el diseño de la página (mayor accesibilidad y un ajuste de tamaño más intuitivo) y la introducción de datos (lo cual resulta muy práctico, por ejemplo, en el caso de las celdas fusionadas).
 
 ![](../assets/en/FormObjects/visible.png)
 

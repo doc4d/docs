@@ -36,7 +36,7 @@ WEB Server().start({quotas: $quotas})
 
 #### HTTPQuotas.json ファイルを使用して設定する
 
-ホストWeb サーバーの場合、**HTTPQuotas.json** ファイルを作成し、[`Project/Sources`](../Project/architecture.md#sources) フォルダ内に保管しておくことができます。 This file is loaded at startup by the host Web server. The file must contain a JSON object whose properties are [quota property names](../API/QuotaManagerClass.md):
+ホストWeb サーバーの場合、**HTTPQuotas.json** ファイルを作成し、[`Project/Sources`](../Project/architecture.md#sources) フォルダ内に保管しておくことができます。ファイルはホストWeb サーバーによって起動時にロードされます。このファイルは、プロパティが[クォータプロパティ名](../API/QuotaManagerClass.md) であるJSON オブジェクトを格納していなければなりません:
 
 ```json title="/Project/Sources/HTTPQuotas.json"
 {
@@ -47,80 +47,86 @@ WEB Server().start({quotas: $quotas})
 }
 ```
 
-If the **HTTPQuotas.json** file contains malformed JSON, the Web server does not start and returns error *551 - JSON malformed*.
+**HTTPQuotas.json** ファイルの中身が不正な形式のJSON であった場合、Web サーバーは開始されず、エラー*551 - JSON malformed* を返します。
 
-If `settings.quotas` is provided when the Web server starts, **HTTPQuotas.json** is ignored.
+Web サーバー起動時に`settings.quotas` が渡されていた場合、**HTTPQuotas.json** は無視されます。
 
-### At runtime
+### ランタイム
 
-For a running Web server, you can update quotas through the [`WebServer.quotas`](../API/WebServerClass.md#quotas) property. Changes are applied to subsequent Web server activity; session default quotas apply to new sessions created after the quota value is updated.
+実行中のWeb サーバーに対しては、[`WebServer.quotas`](../API/WebServerClass.md#quotas) プロパティを通してクォータを更新することができます。行った変更はその後のWeb サーバーの動作に適用されます。セッションのデフォルトのクォータは、クォータの値が更新された後に作成された新規のセッションに対して適用されます。
 
-### Current REST session quotas
+### カレントのRESTセッションクォータ
 
-The [`Session.quotas`](../API/SessionClass.md#quotas) property configures quotas for the current REST session. It provides current usage values and lets you configure the session's REST entity-set limits and timeouts. These quotas are distinct from the session default quotas configured through [`WebServer.quotas`](../API/WebServerClass.md#quotas), which are applied when new Web sessions are created.
+[`Session.quotas`](../API/SessionClass.md#quotas) プロパティは、カレントのREST セッションに対するクォータを設定します。これはカレントの使用状況の値を提供し、セッションのREST エンティティセットの制限とタイムアウトを設定することができます。これらのクォータは[`WebServer.quotas`](../API/WebServerClass.md#quotas) を通して設定されるセッションのデフォルトクォータとは異なります。これらは新しいWeb セッションが作成されたときに適用されます。
 
 ### 例題
 
-The following example configures web server quotas at startup for an internal application used by approximately 20 people with occasional usage:
+以下の例では、約20人が時折使用するような内部アプリケーションに対して、その起動時にWeb サーバークォータを設定する場合を考えます:
 
 ```4d
 
 var $quotas:={}
 var $webServer : Object:=WEB Server
 
-// Maximum number of input bytes accepted in a one-minute time window on the web server
+// Web サーバー上で1分間のタイムウィンドウ内で受け入れる入力バイトの最大数
 $quotas.inBytesPerMin:=20000000
 
-// Maximum number of output bytes sent in a one-minute time window for a session
+// セッションに対して1分間のタイムウィンドウ内で送信される出力バイトの最大数
 $quotas.outBytesPerMinPerSession:=10000000
 
-// Maximum number of active sessions on the web server
+// Web サーバー上でアクティブなセッションの最大数
 $quotas.nbSessions:=50
 
-// Maximum number of unauthenticated sessions on the web server
+// Web サーバー上の認証されていないセッションの最大数
 $quotas.nbGuestSessions:=10
 
-// Maximum number of requests accepted in a one-minute time window on the web server
+// Web サーバー上で1分間のタイムウィンドウ内で受け入れるリクエストの最大数
 $quotas.nbRequestsPerMin:=500
 
-// Maximum number of requests accepted in a one-hour time window on the web server
+// Web サーバー上で1時間のタイムウィンドウ内で受け入れるリクエストの最大数
 $quotas.nbRequestsPerHour:=20000
 
-// We launch the Web server
+// この設定でWeb サーバーを起動する
 $webServer.start({quotas: $quotas})
 ```
 
-## Quota enforcement
+## クォータの適用
 
-For each incoming request, the Web server checks quotas during preprocessing, before the [`On Web Connection`](./httpRequests.md#on-web-connection) database method is called (if defined):
+Web サーバーは、受信するリクエストごとに事前処理中にクォータをチェックします。これは[`On Web Connection`](./httpRequests.md#on-web-connection) データベースメソッドが(定義されていたとしても)呼び出される前にチェックします:
 
-1. If a session quota is configured, it is checked first.
-2. If the request is accepted, the server global quota is checked.
-3. If both checks pass, the request is processed.
+1. セッションクォータが設定されていれば、それが最初にチェックされます。
+2. リクエストが受け入れられると、サーバーグローバルクォータがチェックされます。
+3. 両方のチェックに合格すると、リクエストが処理されます。
 
-If either quota is exceeded, the request is rejected with an **HTTP 429 Too Many Requests** response. No web process is created and [`On Web Connection`](./httpRequests.md#on-web-connection) is not called (if defined).
+いずれかのクォータを超過していた場合、そのリクエストは**HTTP 429 Too Many Requests** レスポンスで拒否されます。 Web プロセスは作成されず、[`On Web Connection`](./httpRequests.md#on-web-connection) は(定義されていたとしても)呼び出されません。
 
-If an output byte quota is exceeded while a response is being sent, the current request is interrupted. The preprocessing rules above apply to the next request in the same time window.
+レスポンスが送信中に出力バイトのクォータを超えた場合、カレントのリクエストは中断されます。上記の事前処理ルールは、同じ時間ウィンドウ内の次のリクエストに適用されます。
 
-### Rate limiting responses
+### レート制限レスポンス
 
-Rate-limiting quotas use fixed time windows. When a quota is reached, subsequent requests are rejected until the current one-minute or one-hour window ends. The **HTTP 429 Too Many Requests** response includes a `Retry-After` header containing the time to wait before sending another request.
+レート制限クォータは固定の時間ウィンドウを使用します。クォータに達した場合、それ以降のリクエストはカレントの1分または1時間のウィンドウが終了されまで拒否されます。 **HTTP 429 Too Many Requests** レスポンスには`Retry-After` ヘッダーが含まれ、さらなるリクエストを送信するまでに待機すべき時間を格納しています。
 
-When one of concurrent quotas (`nbSessions`, `nbGuestSessions`, and `nbEntitySetsPerSession`) is reached, the response includes an empty `Retry-After` header until the quota is no longer reached.
+同時接続クォータ(`nbSessions`、 `nbGuestSessions`、および `nbEntitySetsPerSession`)のいずれかが上限に達した場合、クォータの上限を下回るまで、空の`Retry-After` ヘッダーがレスポンスに含まれます。
 
-The input byte quotas apply to all data received for a request, including its headers and body. The output byte quotas are evaluated against the uncompressed response size, regardless of the Web server compression settings.
+入力バイトクォータは、ヘッダーと本文を含めて、リクエストに対して受信された全てのデータに対して適用されます。出力バイトクォータはWeb サーバーの圧縮設定に関わらず、圧縮されていないレスポンスのサイズに基づいて評価されます。
 
-## Quota values
+## クォータ値
 
-Quota limits must be positive integers. An *Undefined* value means that the quota is not configured and is not enforced. Setting a quota value to zero or a negative number raises an error, and the existing quota value remains unchanged.
+クォータ制限は正の整数でなければなりません。 *Undefined* 値の場合は、クォータが設定されておらず、適用もされていないことを意味します。クォータの値をゼロまたは負の値に設定した場合にはエラーが生成され、既存のクォータの値は変更されないままとなります。
 
-Quota counters are stored in memory for each 4D Server instance and are not shared between multiple server instances.
+To reset a quota value, pass *Null* in the property, for example:
 
-## Component Web servers
+```4d
+WEB Server.quotas.inBytesPerHour:=Null //resets the quota
+```
 
-Quotas configured for a component Web server apply only to that server and are independent of the quotas configured for the host Web server or other component Web servers.
+クォータのカウンターは各4D Server インスタンスごとにメモリに保存され、複数のサーバーインスタンス間で共有されることはありません。
 
-The [**HTTPQuotas.json**](#using-an-httpquotasjson-file) configuration file applies only to the host Web server. Component Web servers must be configured with the Web server [`.quotas`](../API/WebServerClass.md#quotas) property and/or the session [`.quotas`](../API/SessionClass.md#quotas) property.
+## コンポーネントWebサーバー
+
+コンポーネントのWeb サーバーに対して設定されたクォータはそのサーバーに対してのみ適用され、ホストWeb サーバーや他のコンポーネントのWeb サーバーに対して設定されたクォータとは独立しています。
+
+[**HTTPQuotas.json**](#httpquotasjson-ファイルを使用して設定する) 設定ファイルはホストのWeb サーバーに対してのみ適用されます。コンポーネントWeb サーバーに対しては、Web サーバーの[`.quotas`](../API/WebServerClass.md#quotas) プロパティマッタはセッションの[`.quotas`](../API/SessionClass.md#quotas) プロパティを使用して設定する必要があります。
 
 ## 参照
 

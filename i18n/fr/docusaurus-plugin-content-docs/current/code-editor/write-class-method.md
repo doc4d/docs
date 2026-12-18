@@ -391,7 +391,7 @@ Si les caractères saisis correspondent à différents types d'objets, la liste 
 
 > Pour des raisons pratiques, vous pouvez désactiver l'affichage automatique de la liste des suggestions pour les **constantes**, les **variables (locales ou interprocess) et attributs d'objets**, les **tables** et/ou les **prototypes**. Ces options se trouvent dans **Préférences** > **Méthodes** > **Options**
 
-When a suggested class function or class constructor is documented with a [comment block above its declaration](../Concepts/comments.md#syntax-description), its description and parameter comments are displayed with its signature in the suggestion details.
+Lorsqu'une fonction ou un constructeur de classe proposé est documenté par un [bloc de commentaires situé au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description, sa description et les commentaires relatifs à ses paramètres s'affichent avec sa signature dans les détails de la suggestion.
 
 #### Noms de propriétés d'objets
 
@@ -542,24 +542,24 @@ La [barre d'état](#status-bar) fournit également des informations contextuelle
 
 - Vous pouvez également créer un **fichier de documentation dédié** nommé `<MethodName>MethodName<MethodName>.md` dans le dossier `<package>package<package>/documentation`. Voir [Afficher la documentation dans l'éditeur de code](../Project/documentation.md#viewing-documentation-in-the-code-editor)
 
-- **Class function and class constructor comments**: When you call a class function or a class constructor (`cs.MyClass.new()`), the help tip and the signature help display its signature along with the [comment block written right above its declaration](../Concepts/comments.md#syntax-description): the description lines, then the `$name:` parameter lines. `MCP:` lines are not displayed. This applies to project classes, shared and singleton classes, and component classes, and works the same in VS Code.
+- **Commentaires de fonctions de classe et de constructeurs** : lorsque vous appelez une fonction de classe ou un constructeur (`cs.MyClass.new()`), l'info-bulle et l'aide affichent sa signature ainsi que le [bloc de commentaires situé juste au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description). Cela s'applique aux classes de projet, aux classes partagées et singleton, ainsi qu'aux classes de composants, et fonctionne de la même manière dans VS Code.
 
-  - The text is displayed as plain text: Markdown markers are shown as written.
-  - Only the saved code is used: an edited comment is displayed once the class is saved.
-  - If there is no comment block right above the declaration (for example, if a blank line separates them), only the signature is displayed.
+  - Le texte s'affiche sous forme de texte brut : les balises Markdown s'affichent telles qu'elles ont été saisies.
+  - Seul le code enregistré est utilisé : un commentaire modifié s'affiche une fois la classe enregistrée.
+  - S'il n'y a pas de bloc de commentaires juste au-dessus de la déclaration (par exemple, si une ligne vide les sépare), seule la signature s'affiche.
 
-  For example, with the following class function:
+  Par exemple, avec la fonction de classe suivante :
 
   ```4d
-  // Class: Invoice
+  // Classe : Invoice
 
-  // Returns the price with taxes
-  // $rate: tax rate to apply (20 for 20%)
+  // Renvoie le prix TTC
+  // $rate: taux de taxe à appliquer (20 pour 20 %)
   Function priceWithTaxes($rate : Real) : Real
   	return This.price*(1+($rate/100))
   ```
 
-  typing `$invoice.priceWithTaxes(` displays "Returns the price with taxes" and "$rate: tax rate to apply (20 for 20%)" below the signature.
+  si vous saisissez `$invoice.priceWithTaxes(`, les messages "Renvoie le prix TTC" et "$rate: taux de taxe à appliquer (20 pour 20 %)" s'affichent sous la signature.
 
 ## Commenter / Ne pas commenter
 

@@ -73,9 +73,9 @@ Ver la sección [Funciones expuestas vs. no expuestas](../ORDA/ordaClasses.md#ex
 
 ### `onHTTPGet`
 
-Las funciones permitidas para ser llamadas desde solicitudes HTTP `GET` también deben ser declaradas específicamente con la [palabra clave `onHTTPGet`](../ORDA/ordaClasses.md#onhttpget-keyword). Functions declared with `exposed` alone can only be called with `POST`.
+Las funciones permitidas para ser llamadas desde solicitudes HTTP `GET` también deben ser declaradas específicamente con la [palabra clave `onHTTPGet`](../ORDA/ordaClasses.md#onhttpget-keyword). Las funciones declaradas únicamente con `exposed` solo se pueden invocar mediante `POST`.
 
-Declare with `onHTTPGet` only functions that read and return content: depending on the session cookie's [`SameSite` value](../WebServer/webServerConfig.md#session-cookie-samesite), a link on another website can send a request that runs in the session of a logged-in user (see the caution in [`onHTTPGet` keyword section](../ORDA/ordaClasses.md#onhttpget-keyword)).
+Declara con `onHTTPGet` únicamente las funciones que leen y devuelven contenido: dependiendo del [valor `SameSite`](../WebServer/webServerConfig.md#session-cookie-samesite) de la cookie de sesión, un enlace de otra página web puede enviar una solicitud que se ejecute en la sesión de un usuario que haya iniciado sesión (consulte la advertencia en la [sección de la palabra clave `onHTTPGet`](../ORDA/ordaClasses.md#onhttpget-keyword)).
 
 Por ejemplo:
 

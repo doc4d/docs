@@ -302,7 +302,7 @@ En el tema Windows Classic UI, este estilo no es compatible.
 
 ### Personalizado
 
-The Custom button style accepts a personalized background picture and allows managing [additional properties](#additional-properties-for-custom-buttons) such as [icon offset](properties_TextAndPicture.md#icon-offset) and [margins](properties_TextAndPicture.md#horizontal-margin).
+El estilo de botón Personalizado acepta una imagen de fondo personalizada y permite administrar [propiedades adicionales](#additional-properties-for-custom-buttons) como [desplazamiento de iconos](properties_TextAndPicture.md#icon-offset) y [márgenes](properties_TextAndPicture.md#horizontal-margin).
 
 #### Ejemplo JSON:
 
@@ -346,7 +346,7 @@ Todos los botones comparten el mismo conjunto de propiedades básicas:
 
 Las propiedades específicas adicionales están disponibles para los botones de estilo [personalizado](#custom):
 
-[Background pathname](properties_TextAndPicture.md#background-pathname) - [Border color](./properties_BackgroundAndBorder.md#border-color) - [Border width](./properties_BackgroundAndBorder.md#border-width) - [Corner radius](./properties_BackgroundAndBorder.md#corner-radius) - [Default Button](properties_Appearance.md#default-button) - [Fill color](./properties_BackgroundAndBorder.md#background-color--fill-color) - [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) - [Icon Offset](properties_TextAndPicture.md#icon-offset) - [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
+[Ruta de fondo](properties_TextAndPicture.md#background-pathname) - [Color del borde](./properties_BackgroundAndBorder.md#border-color) - [Ancho del borde](./properties_BackgroundAndBorder.md#border-width) - [Radio de las esquinas](./properties_BackgroundAndBorder.md#corner-radius) - [Botón por defecto](properties_Appearance.md#default-button) - [Color de relleno](./properties_BackgroundAndBorder.md#background-color--fill-color) - [Margen horizontal](properties_TextAndPicture.md#horizontal-margin) - [Desplazamiento del icono](properties_TextAndPicture.md#icon-offset) - [Margen vertical](properties_TextAndPicture.md#vertical-margin)
 
 ### Propiedades adicionales para botones planos y clásicos
 

@@ -12,12 +12,11 @@ Para crear un nuevo proyecto:
 1. Lance 4D o 4D Server.
 2. Haga una de las siguientes cosas:
    - Selecciona **Nuevo > Proyecto...** en el menú **Archivo**: ![](../assets/en/getStart/projectCreate-1.png)
-   - (4D only) Select **Project...** from the **New** toolbar button:<p>![](../assets/en/getStart/projectCreate-2.png)   <br/>
-     A standard **Save** dialog appears so you can choose the name and location of the 4D project's main folder.
+   - (solo 4D) Seleccione **Proyecto...** desde el **Nuevo** botón de la barra de herramientas:<p>![](../assets/en/getStart/projectCreate-2.png)   <br/>            Aparece un diálogo **Guardar** estándar para que pueda elegir el nombre y la ubicación de la carpeta principal del proyecto 4D.
 
 :::note
 
-The **Database...** and **Database From Structure Definition...** items are only available if you have selected the [**Enable binary database creation** option](../Preferences/general.md#enable-binary-database-creation) in your Preferences (disabled by default).
+Los elementos **Base de datos...** y la \**Base de datos de la definición de la estructura...* solo están disponibles si ha seleccionado la [opción **Activar la creación de base de datos binarias** (../Preferences/general.md#enable-binary-database-creation) en sus preferencias (desactivado por defecto).
 
 :::
 
@@ -79,7 +78,7 @@ Una vez cambiado el archivo de datos actual, 4D lo abre de forma predeterminada.
 
 ### Diálogo de mantenimiento al inicio
 
-If you need to interrupt the startup sequence, for example if the project is not launching properly or if you want to switch to a different data file, hold down the **Alt** (Windows) or **Option** (macOS) key during database startup to display the startup maintenance dialog box:
+Si necesita interrumpir la secuencia de inicio, por ejemplo si el proyecto no se está ejecutando correctamente o si desea cambiar a un archivo de datos diferente, mantenga presionada la tecla **Alt** (Windows) o **Opción** (macOS) durante el arranque de la base de datos para mostrar el cuadro de diálogo de mantenimiento al inicio:
 
 ![](../assets/en/getStart/startup.png)
 
@@ -87,7 +86,7 @@ Se ofrecen las siguientes opciones de mantenimiento:
 
 - **Abrir la aplicación con el archivo de datos predeterminado**: continúa con el proceso de apertura habitual.
 - **Seleccionar otro archivo de datos** / **Crear un nuevo archivo de datos**: le permite cambiar de archivo de datos (ver arriba).
-- **Restore a backup file**: opens standard Open file dialog box, so that you can select a backup file (.4bk) or a log backup file (.4bl) to [restore](../Backup/restore.md#manually-restoring-a-backup-standard-dialog).
+- **Restaurar un archivo de copia de seguridad**: abre el cuadro de diálogo estándar de apertura de archivo, para que pueda seleccionar un archivo de copia de seguridad (.4bk) o un archivo de copia de seguridad de registro (.4bl) a [restaurar](../Backup/restore.md#manually-restoring-a-backup-standard-dialog).
 - **Abrir el Centro de mantenimiento y seguridad**: abre el proyecto en [modo mantenimiento](../MSC/overview.md#display-in-maintenance-mode).
 
 ## Atajos de apertura de los proyectos
@@ -95,7 +94,7 @@ Se ofrecen las siguientes opciones de mantenimiento:
 4D ofrece varias formas de abrir proyectos directamente y evitar el diálogo de apertura:
 
 - a través del submenú **Abrir proyectos recientes / {nombre del proyecto}** del menú **Archivo** o del botón **Abrir** de la barra de herramientas.  
-  ![open-recent-projects](../assets/en/Project/4Dlinkfiles.png)
+![open-recent-projects](../assets/en/Project/4Dlinkfiles.png)
 - haga doble clic o arrastre y suelte un archivo `.4DLink` en la aplicación 4D (ver abajo).
 - configurando la preferencia general **Al iniciar** en [**Abrir el último proyecto utilizado**](../Preferences/general.md#at-startup).
 

@@ -8,7 +8,7 @@ Un bouton image est similaire à un [bouton standard](button_overview.md). Cepen
 Les boutons image peuvent être utilisés de deux manières :
 
 - Comme boutons de commande dans un formulaire. Dans ce cas, le bouton image accepte généralement quatre états : actif, désactivé, enfoncé et survolé.  
-  Par exemple, un tableau de vignettes qui comporte une ligne de quatre colonnes, chaque vignette correspond aux états Par défaut, Cliqué, Survol et Désactivé.
+Par exemple, un tableau de vignettes qui comporte une ligne de quatre colonnes, chaque vignette correspond aux états Par défaut, Cliqué, Survol et Désactivé.
 
   | Propriété                      | Nom JSON               | Valeur |
   | ------------------------------ | ---------------------- | ------ |
@@ -19,7 +19,7 @@ Les boutons image peuvent être utilisés de deux manières :
   | Dernière imagette si désactivé | useLastFrameAsDisabled | true   |
 
 - Comme bouton permettant à l’utilisateur de choisir entre plusieurs options. Dans ce cas, le bouton image peut être utilisé à la place d’un pop-up menu image. Avec un [pop-up menu image](picturePopupMenu_overview.md), tous les choix sont affichés simultanément (comme les éléments du menu contextuel), tandis que le bouton image affiche les choix consécutivement (lorsque l'utilisateur clique sur le bouton).  
-  Voici un exemple de bouton image. Vous souhaitez permettre aux utilisateurs de votre application de choisir la langue qui sera utilisée dans les menus, les boîtes de dialogue, etc. Vous pouvez implémenter cette option à l’aide d’un bouton image, placé dans une boîte de dialogue personnalisée de Propriétés :
+Voici un exemple de bouton image. Vous souhaitez permettre aux utilisateurs de votre application de choisir la langue qui sera utilisée dans les menus, les boîtes de dialogue, etc. Vous pouvez implémenter cette option à l’aide d’un bouton image, placé dans une boîte de dialogue personnalisée de Propriétés :
 
 ![](../assets/en/FormObjects/button_pictureButton.png)
 
@@ -58,11 +58,11 @@ Les autres modes disponibles sont les suivants :
 
 > La [variable associée](properties_Object.md#variable-or-expression) au bouton image renvoie le numéro d'index, dans la table des vignettes, de l'image courante affichée. La numérotation des images dans le tableau débute à 0.
 
-## Supported standard actions
+## Actions standard prises en charge
 
-Picture buttons support the same [standard actions as buttons](button_overview.md#supported-standard-actions), except for actions restricted to a specific button style, such as [automaticSplitter](../Desktop-legacy/standard-actions.md#automaticsplitter) for invisible buttons. Assign an action using the [Standard action property](properties_Action.md#standard-action).
+Les boutons image prennent en charge les mêmes [actions standard que les boutons](button_overview.md#supported-standard-actions), à l'exception des actions réservées à un style de bouton spécifique, comme [automaticSplitter](../Desktop-legacy/standard-actions.md#automaticsplitter) pour les boutons invisibles. Attribuez une action à l'aide de la [propriété Action standard](properties_Action.md#standard-action).
 
-For action descriptions and activation conditions, see [Standard actions](../Desktop-legacy/standard-actions.md#available-actions). See also the [standard action compatibility table](../Desktop-legacy/standard-actions.md#supported-form-objects).
+Pour connaître la description des actions et leurs conditions d'activation, consultez la page [Actions standard](../Desktop-legacy/standard-actions.md#available-actions). Voir également le [tableau de compatibilité des actions standard](../Desktop-legacy/standard-actions.md#supported-form-objects).
 
 ## Propriétés prises en charge
 

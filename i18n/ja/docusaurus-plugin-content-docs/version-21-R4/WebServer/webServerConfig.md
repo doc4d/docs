@@ -318,15 +318,15 @@ TLS を介した HTTPS接続を受け付ける IPポート番号。デフォル�
 #### IPv6 のサポートについて
 
 - **TCPポートが使用済みでも警告は出ません**<br/>
-  サーバーが応答する IPアドレスが "任意" に設定されていた場合、TCPポートが他のアプリケーションで使用されていても、それはサーバー起動時に指摘されません。 IPv6 アドレスのポートが空いているため、この場合 4D Server はどのようなエラーも検知しません。しかしながら、マシンの IPv4アドレスを使用、またはローカルアドレス 127.0.0.1 を使用してアクセスすることは不可能です。
+サーバーが応答する IPアドレスが "任意" に設定されていた場合、TCPポートが他のアプリケーションで使用されていても、それはサーバー起動時に指摘されません。 IPv6 アドレスのポートが空いているため、この場合 4D Server はどのようなエラーも検知しません。しかしながら、マシンの IPv4アドレスを使用、またはローカルアドレス 127.0.0.1 を使用してアクセスすることは不可能です。
 
 定義されたポートで 4D Server が反応していないようであれば、サーバーマシンで [::1] のアドレスを試してみてください (IPv6 における 127.0.0.1 と同義です。他のポート番号をテストするには [:portNum] を追加してください)。 4D が応答するようであれば、IPv4 のポートを他のアプリケーションが使用している可能性が高いです。
 
 - **IPv4-マップされた IPv6アドレス**<br/>
-  プロセスを標準化するために、4D では IPv4アドレスの標準ハイブリッド表示を IPv6 で提供しています。これらのアドレスは IPv6フォーマットにおいて 96ビットの接頭辞付きで書かれ、その後に IPv4ドット区切り表記で書かれた 32ビットが続きます。たとえば、::ffff:192.168.2.34 は、192.168.2.34 という IPv4アドレスを表します。
+プロセスを標準化するために、4D では IPv4アドレスの標準ハイブリッド表示を IPv6 で提供しています。これらのアドレスは IPv6フォーマットにおいて 96ビットの接頭辞付きで書かれ、その後に IPv4ドット区切り表記で書かれた 32ビットが続きます。たとえば、::ffff:192.168.2.34 は、192.168.2.34 という IPv4アドレスを表します。
 
 - **ポート番号の表記**<br/>
-  IPv6 記法はコロン (:) を使用するので、ポート番号を追加するときには混乱を招く恐れがあることに注意が必要です。たとえば:
+IPv6 記法はコロン (:) を使用するので、ポート番号を追加するときには混乱を招く恐れがあることに注意が必要です。たとえば:
 
 ```code4d
 	2001:0DB8::85a3:0:ac1f:8001 // IPv6アドレス
@@ -582,28 +582,28 @@ User-Agent: <name>
 
 次の値が提供されています:
 
-- "Strict" (default `SameSite` attribute value for 4D session cookies): the session cookie is only sent with requests coming from pages of the same site, and never with requests coming from other websites. A "site" is a domain with all its subdomains, with the same scheme: `https://app.example.com` and `https://blog.example.com` are the same site, `http://app.example.com` is another one.
-- "Lax": Cookies are not sent on cross-site subrequests (for example to load images or frames into a third-party site), but are sent when a user is navigating to the origin site with a GET request (i.e. they follow a link).
+- "Strict" (4D セッションクッキーの`SameSite` 属性のデフォルト値): セッションクッキーは、同じサイト内のページからのリクエストにのみ送信sなれ、他のWeb サイトからのリクエストには送信されません。 "site" とは同じスキームを持つドメインとその全てのサブドメインのことです: `https://app.example.com` および `https://blog.example.com` は同じサイトであり、`http://app.example.com` は他のものとみなされます。
+- "Lax": クッキーはクロスサイトのサブリクエスト(例えばサードパーティのサイドに画像やフレームをロードする場合など)では送信されませんが、ユーザーがGET リクエストでオリジンのサイトに移動する(つまりリンクを辿っている)ときには送信されます。
 - "None": ファーストパーティやオリジン間リクエストにかかわらず、すべてのコンテキストにおいて cookie が送信されます。 "None" を使用する場合は、cookie の `Secure` 属性も設定する必要があります (設定しないと、cookie がブロックされます)。
 
-#### Effect on exposed functions
+#### 公開された関数に対する影響
 
-Any web page open in a user's browser can make that browser send requests to your application. If the user has opened a 4D web session in the same browser, the `SameSite` value determines whether these requests carry the 4D session cookie:
+ユーザーのブラウザで開かれていれば、あらゆるWeb ページがブラウザに対してアプリケーションにリクエストを送信させることができます。ユーザーがその同じブラウザで4D Web セッションを開いていた場合、この`SameSite` の値がこれらのリクエストが4D セッションCookie を持つかどうかを決めます:
 
-- with the cookie, the request runs in the user's session. This can be intended (from an intranet portal, for example), but a malicious website can use it to act on behalf of the user (cross-site request forgery, CSRF);
-- without the cookie, the request runs as a guest.
+- Cookie を持っていれば、リクエストはユーザーのセッション内で実行されます。これは意図的にそうする(例えば内部ポータルなど)こともできますが、悪意あるWeb サイトが使用すればユーザーを装って行動する(cross-site リクエスト偽装、CSRF)ことも可能になってしまいます。
+- Cookie がない場合、リクエストはゲストとして実行されます。
 
-In both cases, the function is executed only if the privileges of that session allow it.
+どちらの場合も、関数はそのセッションの権限が実行を許可する場合にのみ実行されます。
 
-| Request from another website to                                                                               | "Strict"        | "Lax"                                                                            | "None"                                                                                 |
-| ------------------------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| an [exposed](../ORDA/ordaClasses.md#exposed-vs-non-exposed-functions) function (POST only) | Runs as a guest | Runs as a guest                                                                  | Runs in the user's session (form, script)                           |
-| an exposed [onHTTPGet](../ORDA/ordaClasses.md#onhttpget-keyword) function (GET and POST)   | Runs as a guest | Runs in the user's session through a link or a redirection; as a guest otherwise | Runs in the user's session (link, redirection, image, form, script) |
+| 他のWebサイトからのリクエストの行き先                                                                         | "Strict"    | "Lax"                                                    | "None"                                                            |
+| -------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------- | ----------------------------------------------------------------- |
+| [公開された](../ORDA/ordaClasses.md#公開vs非公開関数) 関数(POST のみ)                     | ゲストとして実行される | ゲストとして実行される                                              | ユーザーのセッション(フォーム、スクリプト) 内で実行される                 |
+| 公開された[onHTTPGet](../ORDA/ordaClasses.md#onhttpget-キーワード) 関数(GET および POST) | ゲストとして実行される | リンクまたはリダイレクト経由の場合はユーザーセッションの中で実行され、それ以外の場合にはゲストとして実行されます | ユーザーのセッション内(リンク、リダイレクト、画像、フォーム、 スクリプト) で実行されます |
 
 :::note 注記
 
-- Keep in mind that a site includes its subdomains. Whatever the `SameSite` value, requests sent by pages of another application on your site (for example https://blog.example.com for https://app.example.com) run in the user's session.
-- Use "None" only if your application must be used inside another website (for example in a frame), and check that each exposed function can safely run in the user's session when another website requests it.
+- サイトには、そのサブドメインも含まれるという点に留意してください。 `SameSite` の値に関わらず、サイト上の他のアプリケーションのページから送信されたリクエスト(例えばhttps://app.example.com から https://blog.example.com など)はユーザーのセッション内で実行されます。
+- "None" は、アプリケーションが他のWeb サイトの内部で使用されなければならない場合(例えばフレーム内など)にのみ使用し、他のWeb サイトからリクエストが来た際に、それぞれの公開された関数がユーザーセッション内で安全に実行できるということをチェックしてください。
 - セッションcookie の `Secure` 属性値は、HTTPS接続の場合には (`SameSite` 属性値が何であれ)、自動的に "True" に設定されます。 HTTPサーバーで `SameSite=None` を設定することは、(HTTPS でのみ使用される) `Secure` 属性が欠落し、cookie がブロックされるため、推奨されません。
 
 :::
@@ -647,7 +647,7 @@ In both cases, the function is executed only if the privileges of that session a
 Keep-Alive接続を設定する 2つのオプションがあります:
 
 - **接続毎のリクエスト数**: ひとつの Keep-Alive接続におけるリクエストとレスポンスの最大数を設定します。接続あたりのリクエスト数を制限することで、サーバーのリクエスト過多を避けることができます (攻撃者が使用するテクニック)。<p>
-  4D Webサーバーをホストするマシンのリソースに応じて、デフォルト値 (100) を増減できます。</p>
+4D Webサーバーをホストするマシンのリソースに応じて、デフォルト値 (100) を増減できます。</p>
 
 - **タイムアウト**: この値を使用して、Webブラウザーからリクエストがおこなわれない状態で、Webサーバーが開かれた接続を保守する最大の待ち秒数を設定します。この秒数が経過すると、サーバーは接続を閉じます。<p>接続が閉じられた後に Webブラウザーがリクエストを送信すると、新しい TCP接続が作成されます。この動作はユーザーからは見えません。</p>
 

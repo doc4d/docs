@@ -8,6 +8,16 @@ You can use the macOS Terminal or the Windows console to drive your 4D applicati
 - launch a database remotely, which can be especially useful for administering Web servers.
 - run automatic tests for your applications.
 
+
+
+:::tip Related blog post
+
+[A Tool for 4D Code Execution in CLI](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/)  
+
+:::
+
+
+
 ## Basic information
 
 You can execute command lines for 4D applications using the macOS Terminal or the Windows Console.
@@ -27,7 +37,7 @@ Syntax:
 <applicationPath> [--version] [--help] [--project] [<projectPath | packagePath | 4dlinkPath> [--data <dataPath>]]
 [--opening-mode interpreted | compiled] [--create-data] [--user-param <user string>] [--headless] [--dataless]  
 [--webadmin-settings-file] [--webadmin-access-key] [--webadmin-auto-start] [--webadmin-store-settings]  
-[--utility] [--skip-onstartup] [--startup-method <methodName string>]
+[--utility] [--skip-onstartup] [--startup-method <methodName string>] [--rewrite-code withTokens | withoutTokens]
 ```
 
 |Argument|Value|Description|
@@ -49,6 +59,7 @@ Syntax:
 |`--utility`||Only available with 4D Server. Launches [4D Server in utility mode](#4d-server-in-utility-mode).|
 |`--skip-onstartup`||Launches the project without executing any "automatic" methods, including the `On Startup` and `On Exit` database methods|
 |`--startup-method`|Project method name (string)|Project method to execute immediately after the `On Startup` database method (if not skipped with `--skip-onstartup`).|
+|`--rewrite-code`|withTokens &#124; withoutTokens|Only available with 4D Server and [tool4d](#tool4d) (refused by single-user 4D). Sets the [writing format](../settings/general.md#format) of the project's source files and rewrites all of them in this format, then quits. Requires the `--project` argument. See [Rewriting project source files](#rewriting-project-source-files).|
 
 (*) Some dialogs are displayed before the database is opened, so that it's impossible to write into the [Diagnostic log file](Debugging/debugLogFiles.md#4ddiagnosticlogtxt) (license alert, conversion dialog, database selection, data file selection). In such case, an error message is thrown both in the stderr stream and the system event log, and then the application quits.
 
@@ -255,9 +266,34 @@ Unlike tool4d, 4D Server in utility mode has all its features enabled. However, 
 :::
 
 
-:::tip See also
+## Rewriting project source files
 
-See [this blog post](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/) for examples of how to use tool4d and 4D Server in utility mode.  
+You can use the `--rewrite-code` argument with **4D Server** or **[tool4d](#tool4d)** to rewrite all the source files of an interpreted project with or without [tokens](../Concepts/methods.md#language-tokens), without opening the Structure Settings. This is the command line equivalent of the [**Rewrite all source files**](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation) option, and is particularly useful in scripted workflows (CI/CD, version upgrade...).
+
+When this argument is passed:
+
+- the application runs in headless mode: no window is displayed, and no 4D Client can connect. With 4D Server, the [utility mode](#4d-server-in-utility-mode) is implicitly enabled.
+- the project is opened in interpreted mode, without data file. No code is executed (`--skip-onstartup` is implied): neither `On Startup` nor `On Exit` database methods are called.
+- the application quits automatically with the following exit code:
+
+|Exit code|Description|
+|---|---|
+|0|All source files were processed without error|
+|1|At least one source file could not be processed|
+|2|Invalid arguments (missing `--project`, value other than `withTokens` or `withoutTokens`, project not found, binary database or compiled project)|
+
+Examples:
+
+```bash
+"C:\Program Files\4D Server\4D Server.exe" --project "C:\Projects\MyProject\Project\MyProject.4DProject" --rewrite-code withoutTokens
+
+tool4d --project ~/Documents/MyProject/Project/MyProject.4DProject --rewrite-code withTokens
+```
+
+
+:::tip Related blog post
+
+[Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
 
 :::
 

@@ -39,7 +39,7 @@ Tener una fórmula como objeto permite pasarla como parámetro (atributo calcula
 La fórmula devuelta puede ser llamada con:
 
 - los métodos [`.call()`](../API/FunctionClass.md#call) o [`.apply()`](../API/FunctionClass.md#apply), o
-- la sintaxis de notación objeto (ver [objeto formula](../commands/formula.md-object)).
+- object notation syntax (see [Executing code in Function objects](../../API/FunctionClass.md#executing-code-in-function-objects)).
 
 ```4d
  var $f : 4D.Function

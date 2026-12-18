@@ -53,7 +53,7 @@ For ($vCounter;1;100)
 End for
 ```
 
-## Comments for syntax description
+## シンタックス詳細のコメント
 
 Comments can describe the syntax of your methods, class functions, or constructors.
 
@@ -128,10 +128,6 @@ You can display:
 ![tips](../assets/en/Concepts/comments-tips.png)
 
 ## Comments for specific features
-
-### MCP tool
-
-When a function is published as an **MCP tool**, its comments are used to provide [MCP tool code description](../WebServer/mcp-server.md#describing-the-tools), including MCP behavior tags.
 
 ### Code navigation markers
 

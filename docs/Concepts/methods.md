@@ -42,7 +42,9 @@ You can configure your **existing projects** to save code without tokens by inse
 "tokenizedText": false
 ```
 
-This setting is only taken into account when methods are saved. Existing methods in your projects are left untouched, unless you resave them.
+This setting is only taken into account when methods are saved. Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation).
+
+You can also select the writing format and rewrite all the source files of an interpreted project from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing) or from the [command line](../Admin/cli.md#rewriting-project-source-files).
 
 ### Using tokens in formulas
 

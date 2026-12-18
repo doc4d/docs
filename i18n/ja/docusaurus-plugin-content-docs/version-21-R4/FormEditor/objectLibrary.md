@@ -12,7 +12,7 @@ title: オブジェクトライブラリ
 
 ## 標準のオブジェクトライブラリの使用
 
-標準のオブジェクトライブラリはフォームエディターからアクセスすることができます: ツールバーの右にある次のボタンをクリックします:
+The standard object library is available from the Form editor: click on the following button in the toolbar:  
 ![](../assets/en/FormEditor/library1.png)
 
 すると、ライブラリが別ウィンドウに開きます:
@@ -29,14 +29,14 @@ title: オブジェクトライブラリ
 
 - Tips 付きプレビューエリア: 中央のエリアには各オブジェクトのプレビューが表示されます。オブジェクトにマウスオーバーすると、オブジェクトに関する情報が Tips として表示されます。
 - 表示オブジェクトは **カテゴリー** メニューを使って絞り込むことができます:
-  ![](../assets/en/FormEditor/library3.png)
+![](../assets/en/FormEditor/library3.png)
 - ライブラリのオブジェクトをフォーム上で使うには:
   - オブジェクト上で右クリックし、コンテキストメニューから **コピー** を選択してフォーム上で同様に **ペースト** するか、
   - 一つのオブジェクトライブラリを複数のプロジェクトで同時に開くことはできませんが、 一つのプロジェクトで複数のライブラリを開くことは可能です。
 
 設定済みオブジェクトライブラリは変更できません。デフォルトオブジェクトを編集したり、設定済みオブジェクトやフォームのライブラリを独自に作るには、カスタムオブジェクトライブラリを作成します (後述参照)。
 
-標準のオブジェクトライブラリにて提供されているオブジェクトについては[このセクション](../FormEditor/objectLibrary.md) で詳しく説明されています。
+To get information about an object, simply hover your mouse over it to display its tooltip. All objects proposed in the standard object library are also described in [this section](https://doc.4d.com/4Dv21/4D/21/Library-objects.200-7676601.en.html).
 
 ## カスタムオブジェクトライブラリの作成と使用
 

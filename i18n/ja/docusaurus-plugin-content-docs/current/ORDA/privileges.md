@@ -29,7 +29,7 @@ ORDA セキュリティアーキテクチャーはWeb およびREST セッショ
 
 ## スコープ
 
-Permissions apply to **web and REST sessions**: [REST requests](../REST/gettingStarted.md), including [Qodly pages](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), [`Open datastore`](../commands/open-datastore) sessions, [MCP sessions](../WebServer/mcp-server.md) and **4D code executed in a web process**. これには[公開された関数](./ordaClasses.md)、[HTTP リクエストハンドラ](../WebServer/http-request-handler.md)、[On Web Connection データベースメソッド](../commands/on-web-connection-database-method)、 およびそれらが呼び出すあらゆるコードが含まれます。例えば、関数がデータクラスを読み出すがセッションに読み出しのパーミッション(許可)がない場合には、許可された関数の呼び出しも失敗します。
+パーミッションは**Web および REST セッション** に対して適用されます: これには[Qodly ページ](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview) を含めた[REST リクエスト](../REST/gettingStarted.md)、[`Open datastore`](../commands/open-datastore) セッション および **Web プロセス内で実行された4D コード** が含まれます。これには[公開された関数](./ordaClasses.md)、[HTTP リクエストハンドラ](../WebServer/http-request-handler.md)、[On Web Connection データベースメソッド](../commands/on-web-connection-database-method)、 およびそれらが呼び出すあらゆるコードが含まれます。例えば、関数がデータクラスを読み出すがセッションに読み出しのパーミッション(許可)がない場合には、許可された関数の呼び出しも失敗します。
 
 :::info 例外
 
@@ -150,7 +150,7 @@ Class extends Entity
 4. **関数はデータクラスを置き換えます**。関数に対して定義された`execute` パーミッションは、その関数に対するデータクラス(およびデータストア) の`execute` パーミッションを置き換えます。エンティティとエンティティセレクションの関数はデータクラス関数と同じルールに従います。
 5. **シングルトンはデータストアを置き換え**、**シングルトン関数はシングルトンを置き換えます**。
 6. **データストア関数はデータストアを置き換えます**。
-7. **A function inherits what it does not set**. At every level, an action that a function permission does not list is inherited from its dataclass or singleton, then from the datastore. For example, a singleton function permission that only defines `promote` keeps the `execute` permission of its singleton. A `promote` permission never grants `execute`: to let a privilege call a promoted function, list it in the function's `execute` permission.
+7. **関数は、それが設定しないものを継承します**。どのレベルにおいても、関数のパーミッションに含まれていないアクションは、そのデータクラスまたはシングルトンから継承され、次にデータストアから継承されます。例えば、`promote` しか定義されていないシングルトン関数のパーミッションは、そのシングルトンが持つ`execute` パーミッションを受け取ります。 `promote` パーミッションは決して`execute` を付与することはありません: 昇格された関数を、権限が呼び出せるようにするためには、その権限を関数の`execute` パーミッション内で指定してください。
 8. **属性はその親に対して追加されます**。独自のパーミッションを持つ属性に対してアクションを行うには、セッションは属性パーミッションから付与された権限 **に加えて** データクラス上でのアクションを許可する権限も(直接、あるいはデータクラスを通して)必要になります。
 9. **権限が与えられていないアクション** (例えば、`"read": []` など) は"未設定"とみなされ、一つ上のレベルのパーミッションが適用されます。これは"誰も実行できない"ということを意味しません。アクションを拒否するためには、パーミッションを定義しないで[制限モード](#制限モード) を使用するか、どのセッションにも付与されない権限に付与します。
 
@@ -216,29 +216,29 @@ exposed Function authenticate($identifier : Text; $password : Text)->$result : T
 
 プロジェクトのWeb セキュリティ設定は`roles.json` 内で定義されています:
 
-| プロパティ                           | 型                                | 必須 | 説明                                                                                                                                               |
-| ------------------------------- | -------------------------------- | -- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `privileges`                    | 権限オブジェクトのコレクション                  | ◯  | 定義された権限。それぞれのオブジェクトは`privilege` 名を持ち、また権限名のコレクションである`includes` を持ちます。                                                                            |
-| `roles`                         | ロールオブジェクトのコレクション                 | ×  | 定義されたロール。それぞれのオブジェクトは`role` 名を持ち、権限名の`privileges` コレクションであるを持ちます。                                                                                |
-| `permissions.allowed`           | Collection of permission objects | ◯  | Permissions assigned to resources.                                                                                               |
-| `permissions.allowed[].applyTo` | Text                             | ◯  | Target [resource](#resources) name.                                                                                              |
-| `permissions.allowed[].type`    | Text                             | ◯  | [Resource](#resources) type: `datastore`, `dataclass`, `attribute`, `method`, `singletonMethod`, or `singleton`. |
-| `permissions.allowed[].read`    | String の Collection              | ×  | Privileges granted read access.                                                                                                  |
-| `permissions.allowed[].create`  | String の Collection              | ×  | Privileges granted create access.                                                                                                |
-| `permissions.allowed[].update`  | String の Collection              | ×  | Privileges granted update access.                                                                                                |
-| `permissions.allowed[].drop`    | String の Collection              | ×  | Privileges granted delete access.                                                                                                |
-| `permissions.allowed[].execute` | String の Collection              | ×  | Privileges granted execute access.                                                                                               |
-| `permissions.allowed[].promote` | String の Collection              | ×  | Privileges temporarily granted during function execution.                                                                        |
-| `restrictedByDefault`           | Boolean                          | ×  | If `true`, access to resources without explicit permissions is denied.                                                           |
-| `forceLogin`                    | Boolean                          | ×  | If `true`, enables [force login mode](../REST/authUsers.md#force-login-mode).                                                    |
+| プロパティ                           | 型                    | 必須 | 説明                                                                                                                      |
+| ------------------------------- | -------------------- | -- | ----------------------------------------------------------------------------------------------------------------------- |
+| `privileges`                    | 権限オブジェクトのコレクション      | ◯  | 定義された権限。それぞれのオブジェクトは`privilege` 名を持ち、また権限名のコレクションである`includes` を持ちます。                                                   |
+| `roles`                         | ロールオブジェクトのコレクション     | ×  | 定義されたロール。それぞれのオブジェクトは`role` 名を持ち、権限名の`privileges` コレクションであるを持ちます。                                                       |
+| `permissions.allowed`           | パーミッションオブジェクトのコレクション | ◯  | リソースに割り当てられたパーミッション。                                                                                                    |
+| `permissions.allowed[].applyTo` | Text                 | ◯  | 対象の[リソース](#リソース) 名。                                                                                                     |
+| `permissions.allowed[].type`    | Text                 | ◯  | [リソース](#リソース) タイプ: `datastore`, `dataclass`, `attribute`, `method`, `singletonMethod`, あるいは`singleton`。 |
+| `permissions.allowed[].read`    | String の Collection  | ×  | 読み出しアクセスが付与された権限。                                                                                                       |
+| `permissions.allowed[].create`  | String の Collection  | ×  | 作成アクセスが付与された権限。                                                                                                         |
+| `permissions.allowed[].update`  | String の Collection  | ×  | 更新アクセスが付与された権限。                                                                                                         |
+| `permissions.allowed[].drop`    | String の Collection  | ×  | 削除アクセスが付与された権限。                                                                                                         |
+| `permissions.allowed[].execute` | String の Collection  | ×  | 実行アクセスが付与された権限。                                                                                                         |
+| `permissions.allowed[].promote` | String の Collection  | ×  | 関数の実行中に一時的に付与された権限。                                                                                                     |
+| `restrictedByDefault`           | Boolean              | ×  | `true` であれば、明示的なパーミッションがないリソースへのアクセスは拒否されます。                                                                            |
+| `forceLogin`                    | Boolean              | ×  | `true` であれば、[強制ログインモード](../REST/authUsers.md#強制ログインモード) が有効化されます。                                                       |
 
 :::note 注記
 
-- The `WebAdmin` privilege name is reserved for the application; do not use it for custom privileges.
-- Privileges および roles の名称においては文字の大小が区別されません。 Unknown names passed to [`.setPrivileges()`](../API/SessionClass.md#setprivileges) are ignored.
-- Qodly Studio can add an optional `id` property to privileges and roles to preserve references when they are renamed.
-- Multiple entries with the same `applyTo` are not merged: the last entry wins without an error. Define only one entry per resource.
-- A resource entry that grants no actions has no effect.
+- `WebAdmin` 権限名はアプリケーションのために予約されています。カスタムの権限のために使用しないでください。
+- Privileges および roles の名称においては文字の大小が区別されません。 [`.setPrivileges()`](../API/SessionClass.md#setprivileges) に渡された不明な名前は無視されます。
+- Qodly Studio の場合は、権限とロールに対してオプションの`id` プロパティを追加することで、名称変更された場合でもその参照関係を維持することができます。
+- 同じ`applyTo` を持った複数のエントリは統合されません: 最後のエントリが優先されます(エラーは発生しません)。リソースに対して定義するエントリは1つのみにしてください。
+- 何のアクションも付与しないリソースエントリには、何の効果もありません。
 
 :::
 
@@ -248,15 +248,15 @@ exposed Function authenticate($identifier : Text; $password : Text)->$result : T
 
 :::
 
-### Default location and content
+### デフォルトの場所と内容
 
-New projects generate `roles.json` at:
+新規作成されたプロジェクトは`roles.json` を以下の場所に生成します:
 
 ```
 <project folder>/Project/Sources/ 
 ```
 
-See the [Architecture](../Project/architecture.md#sources) section for details.
+詳細については[アーキテクチャー](../Project/architecture.md#sources) を参照してください。
 
 デフォルトの内容:
 
@@ -288,7 +288,7 @@ See the [Architecture](../Project/architecture.md#sources) section for details.
 
 :::note 互換性
 
-In releases before 4D 20 R6, `roles.json` was not created by default. In 4D 20 R6 and later, opening an existing project without a `roles.json` file or `"forceLogin": true` setting makes the **Activate REST authentication through ds.authentify() function** button available on the [Web Features page of the Settings dialog box](../settings/web.md#access). This button upgrades the security settings; you may need to modify your code. [こちらの blog 記事](https://blog.4d.com/force-login-becomes-default-for-all-rest-auth/) をご覧ください。
+4D 20 R6 より前のリリースでは、`roles.json` はデフォルトでは作成されていませんでした。 4D 20 R6 以降、`roles.json`ファイルがない、または `"forceLogin": true` の設定がない既存のプロジェクトを開く場合、[設定ダイアログボックスのWeb 機能ページ](../settings/web.md#アクセス権) で **ds.authentify() 関数を通しての REST認証を有効化** ボタンが利用可能になります。このボタンを使用するとセキュリティ設定が更新されるため、コードの修正が必要になる場合があります。[こちらの blog 記事](https://blog.4d.com/force-login-becomes-default-for-all-rest-auth/) をご覧ください。
 
 :::
 
@@ -300,76 +300,76 @@ Qodly Studio for 4D においては、ログインモードはRoles and Privileg
 
 ## 制限モード
 
-`restrictedByDefault` determines access to a [resource](#resources) when no [specific permission](#permissions) is defined:
+`restrictedByDefault` は、[特定のパーミッション](#パーミッション) が何も定義されていない場合の[リソース](#リソース) へのアクセスを決定します。
 
-- **Unrestricted mode** (`restrictedByDefault: false`): Resources without defined permissions are accessible to all requests.
-- **Restricted mode** (`restrictedByDefault: true`): Resources without defined permissions are blocked. Access is granted explicitly, and the [permission inheritance rules](#inherited-permissions) still apply.
+- **無制限モード** (`restrictedByDefault: false`): リソースに対して定義されたパーミッションがなくても、全てのリクエストがそれにアクセス可能です。
+- **制限モード** (`restrictedByDefault: true`): 定義されたパーミッションがないリソースは、デフォルトでブロックされます。アクセスは明示的に付与され、また[パーミッションの継承ルール](#継承されたパーミッション) も引き続き適用されます。
 
 :::note 互換性
 
-- New projects set `restrictedByDefault` to `false` by default; see [recommended configurations](#recommended-configuration).
-- For projects converted from earlier releases, enabling access to Qodly Studio through the [One-click configuration dialog](https://developer.4d.com/qodly/4DQodlyPro/gettingStarted#one-click-configuration) adds `restrictedByDefault: true` to `roles.json`.
+- 新規プロジェクトはデフォルトでは`restrictedByDefault` を`false` に設定します。詳細は[推奨される設定](#recommended-configuration) を参照してください。
+- 以前のリリースから変換されたプロジェクトの場合、 Qodly Studio へのアクセスを[ワンクリック設定ダイアログ](https://developer.4d.com/qodly/4DQodlyPro/gettingStarted#one-click-configuration) を使用して有効化した場合、`roles.json` ファイル内に`restrictedByDefault: true` が追加されます。
 
 :::
 
-### Restriction strategies
+### 制限の戦略
 
-#### Lock everything and open gradually
+#### 全てをロックして徐々に許可していく
 
-Choose either restricted mode or a lock privilege to close access by default:
+デフォルトでアクセスを制限するには、制限モードを選択するかまたは権限をロックしてください:
 
-|                              | Restricted mode                                                                                                                                                                                                                                                                                                                                            | Lock privilege                                                                                                                                     |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Setting                      | `"restrictedByDefault": true` (Qodly Studio: **Restrict Access By Default**)                                                                                                                                                                                                                                            | `"restrictedByDefault": false`, with every action on `ds` granted to a privilege that no session receives (for example, `none`) |
-| What is closed               | Every resource without a permission                                                                                                                                                                                                                                                                                                                        | Every resource that inherits datastore permissions                                                                                                 |
-| How to open                  | Grant permissions on the datastore, dataclasses, attributes, and functions                                                                                                                                                                                                                                                                                 | Grant permissions on dataclasses and functions to replace the lock                                                                                 |
-| If 4D drops an invalid entry | The resource stays closed                                                                                                                                                                                                                                                                                                                                  | The resource falls back to the lock and stays closed                                                                                               |
-| 重要                           | Explicitly grant access to public resources, usually to `guest`, including the login function unless [force login](../REST/authUsers.md#force-login-mode) is used, and [HTTP request handlers](../WebServer/http-request-handler.md) called before login. In this mode, Qodly Studio's role review is currently incorrect. | Never assign the lock privilege to a role, including the administration role.                                                      |
+|                      | 制限モード                                                                                                                                                                        | 権限をロックする                                                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 設定                   | `"restrictedByDefault": true` (Qodly Studio: **Restrict Access By Default**)                                                              | `"restrictedByDefault": false` に設定した上で、`ds` に対する全てのアクションをどのセッションにも渡されない権限に付与する(例えば`none` に付与する、など) |
+| 閉じられるもの              | パーミッションがない全てのリソース                                                                                                                                                            | データストアのパーミッションを継承する全てのリソース                                                                                            |
+| 開くには                 | データストア、データクラス、属性および関数に対してパーミッションを付与します                                                                                                                                       | データクラスと関数にパーミッションを付与してロックを上書きする                                                                                       |
+| 4D が無効なエントリをドロップした場合 | リソースは引き続き閉じられたままです                                                                                                                                                           | リソースはロックにフォールバックし、閉じられたままになります                                                                                        |
+| 重要                   | [強制ログイン](../REST/authUsers.md#強制ログインモード)) を使用しない場合のログイン関数や、ログイン前に呼び出される [HTTP リクエストハンドラー](../WebServer/http-request-handler.md) を含め、公開リソースへのアクセスを、通常は `guest` に対して明示的に付与します。 | ロックする権限を決して(管理者ロールを含めて)ロールに対して割り当ててはいけません。                                                         |
 
-Both approaches close access by default and follow the same inheritance and replacement rules. A lock privilege makes the lock visible in the editor; restricted mode requires no extra privilege.
+どちらのアプローチもデフォルトではアクセスを制限しており、同じ継承と置き換えのルールに従います。ロック権限はエディター内でロックが表示され、制限モードの場合には追加の権限は必要ありません。
 
-#### Open everything, restrict gradually
+#### 全てを解放して徐々に制限していく
 
-Set unrestricted mode (`"restrictedByDefault": false`), grant `guest` read access to `ds`, then restrict sensitive dataclasses with dataclass-level permissions.
+無制限モード(`"restrictedByDefault": false`) を設定し、`guest` に`ds` への読み取りアクセスを付与し、データクラスレベルのパーミッションで機密性の高井データクラスを制限します。
 
-Remember that [guest](#guest-privilege) permissions apply to every session. Without a lock privilege, an invalid entry dropped by 4D leaves the resource open in unrestricted mode.
+[ゲスト](#guest-権限) パーミッションは全てのセッションに適用されるということに注意してください。ロック機構なしでは、4D が無効なエントリをドロップした場合、リソースは無制限モードで開いたまになってしまいます。
 
 #### 推奨される設定{#recommended-configuration}
 
-Use these settings as a starting point:
+以下の設定を参考にしてください:
 
-- **Development**: Set both properties to `false` for easier access while developing and debugging. Apply restrictions gradually as needed.
-- **Production**: Set `restrictedByDefault` and [`forceLogin`](../REST/authUsers.md#force-login-mode) to `true` so that users must authenticate and resource access must be explicitly granted.
+- **開発段階**: 開発およびデバッグの際のアクセスをしやすくするために、両方のプロパティを`false` に設定してください。必要に応じて徐々に制限を適用していってください。
+- **製品環境(本番環境)**: `restrictedByDefault` および [`forceLogin`](../REST/authUsers.md#強制ログインモード) を `true` に設定し、ユーザーの認証を必須とし、またリソースへのアクセスは明示的に付与されなければならないように設定してください。
 
-## Permission errors
+## パーミッションエラー
 
 ### `Roles_Errors.json` ファイル
 
-4D parses `roles.json` at startup. Restart the application for changes to take effect.
+4D は`roles.json` を起動時に解析します。変更を適用するためにはアプリケーションを再起動してください。
 
-If parsing fails, 4D writes the errors to `Roles_Errors.json` in the project's [`Logs` folder](../Project/architecture.md#logs). It deletes this file after `roles.json` is corrected.
+解析に失敗した場合、4D はプロジェクトの[`Logs` フォルダ](../Project/architecture.md#logs)内の`Roles_Errors.json` ファイル内にエラーを記録します。このファイルは、`roles.json` が修正されると削除されます。
 
-Check at startup, especially in production, whether `Roles_Errors.json` exists. Its presence indicates a parsing error, and permissions may not be enforced as intended. たとえば、次のように書くことができます:
+起動時、特に製品環境(本番環境)においては、`Roles_Errors.json` が存在するかどうかをチェックするようにしてください。このファイルが存在する場合には解析エラーが起きたことを示唆し、パーミッションが想定通りに適用されていない可能性があります。たとえば、次のように書くことができます:
 
 ```4d title="/Sources/DatabaseMethods/onStartup.4dm"
 If (Not(File("/LOGS/"+"Roles_Errors.json").exists))
 ...
-Else // you can prevent the project to open
- ALERT("The roles.json file is malformed or contains inconsistencies, the application will quit.")
+Else // プロジェクトが開くのを拒否する
+ ALERT("roles.json ファイルが不正であるか不整合性が含まれているため、アプリケーションは終了します。")
  QUIT 4D
 End if
 ```
 
-Permission errors are returned as follows:
+パーミッションエラーは以下のように返されます:
 
-| パス                                    | read / create / update / drop refused                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | execute refused                                                                                                                               |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| REST                                  | HTTP 401 with message                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | **HTTP 500** with message (singleton: "Bad permission...") |
-| Code (web session) | Read: error 1557 (dataclass) or 1607 (attribute). Create: error 1608 when assigning an attribute to a new entity if create is restricted by a permission; in restricted mode without permission, `save()` returns `success: false` and `statusText: "Permission Error"`. Update/drop: error 1557 when loading the entity (both require read). | Error 1561                                                                                                                                    |
+| パス                                | 読み出し / 作成 / 更新 / 削除 が拒否された                                                                                                                                                                                                                                                                                                                                  | 実行が拒否された                                                                                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| REST                              | HTTP 401 (メッセージ付き)                                                                                                                                                                                                                                                                                                                       | メッセージ付きの**HTTP 500** (singleton: "Bad permission...") |
+| コード(Web セッション) | 読み出し: エラー1557 (データクラス) または 1607 (属性)。作成: 作成がパーミッションにより制限されている場合に、新規エンティティの属性に代入をしようとした場合にはエラー1608。パーミッションのない制限モードの場合、`save()` は`success: false` および `statusText: "Permission Error"`のエラーステータスを返します。更新/削除: エンティティをロードする際にエラー1557(どちらも読み出しが必要になります)。 | エラー 1561                                                                                                                                 |
 
 ## 例題
 
-This example grants a broad set of permissions through a `manager` privilege, while the `payroll` privilege grants read access to the sensitive `Salaries` dataclass.
+以下の例では`manager` 権限に対して幅広いパーミッションを付与する一方で、`payroll` 権限に対しては機密性の高い`Salaries` データクラスに対する読み出しアクセス権を付与します。
 
 ```json title="roles.json"
 {
@@ -404,12 +404,12 @@ This example grants a broad set of permissions through a `manager` privilege, wh
 
 ```
 
-Here are the resulting rules:
+この場合、結果は以下のルールに従います:
 
-| Session              | Read Salaries                                                                                 | Create Salaries                                                                    | Update/drop Salaries                          | Read other dataclasses |
-| -------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------- |
-| `manager`            | Refused (the `Salaries` read permission replaces the datastore permission) | Allowed (inherited from the datastore)                          | Refused (read is required) | Allowed                |
-| `payroll`            | Allowed                                                                                       | Refused (the datastore permission is granted only to `manager`) | Refused                                       | Refused                |
-| `administrator` role | Allowed                                                                                       | Allowed                                                                            | Allowed                                       | Allowed                |
+| Session              | Salaries を読み出す                                                         | Salaries で作成する                                                 | Salaries を更新/削除する                    | 他のデータクラスを読み出す |
+| -------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------ | ------------- |
+| `manager`            | 拒否されます(`Salaries` の読み出しパーミッションがデータストアパーミッションに優先します) | 許可されます(データストアから継承)                          | 拒否されます(読み出しが必要です) | 許可されます        |
+| `payroll`            | 許可されます                                                                 | 拒否されます(データストアパーミッションは`manager` にのみ付与されています) | 拒否されます                               | 拒否されます        |
+| `administrator` role | 許可されます                                                                 | 許可されます                                                         | 許可されます                               | 許可されます        |
 
-The `Salaries` read permission replaces the datastore read permission, so `manager` alone cannot read that dataclass. The `administrator` role receives the combined permissions of `manager` and `payroll`.
+`Salaries` の読み出しパーミションはデータストアの読み出しパーミッションを上書きするので、`manager` だけではデータクラスを読み出すことはできません。 `administrator` ロールは`manager` および `payroll` との組み合わさったパーミッション受け取ります。

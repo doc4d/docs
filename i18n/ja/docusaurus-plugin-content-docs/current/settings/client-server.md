@@ -24,7 +24,7 @@ title: クライアント-サーバーページ
 
 #### 公開名
 
-このオプションでは、4D Server データベースの公開名を変更できます。この名前は接続ダイアログボックスの **利用可能** ページに表示されます ([リモートプロジェクトを開く](../Desktop/clientServer.md#リモートプロジェクトを開く) 参照)。デフォルトで 4D Server はプロジェクトファイル名を使用します。これを好きな名前に変更できます。
+This option lets you change the publication name of a 4D Server database, *i.e.*, the name displayed on the dynamic **Available** tab of the connection dialog box (see the [Standard Connection Dialog](../Desktop/cs-connect.md#standard-connection-dialog) paragraph). デフォルトで 4D Server はプロジェクトファイル名を使用します。これを好きな名前に変更できます。
 
 :::note
 
@@ -133,7 +133,7 @@ Single Sign On (SSO) が有効になっている場合 (上述参照)、認証�
 
 - **しない**: ローカルの **Resources** フォルダーはセッション中に更新されません。サーバーから送信される通知は無視されます。**ローカルリソースを更新** アクションメニューコマンド [(リソースエクスプローラーを使用する](https://doc.4d.com/4Dv20/4D/20.2/Using-the-Resources-explorer.300-6750254.ja.html) 参照) を使用すれば、ローカルの **Resources**フォルダーを手動で更新することができます。
 - **常に**: セッション中にサーバーから通知が送信されると、ローカルの **Resources** フォルダーは自動で同期されます。
-- **その都度指定**: サーバーから通知を受け取ると、クライアントマシン上でダイアログボックスが表示されます。ユーザーはローカルの **Resources** フォルダーの同期を受け入れ、あるいは拒否できます。\ **Resources** フォルダーは、データベースインターフェースで使用されるカスタムファイルを格納しています (翻訳ファイルやピクチャーなど)。このフォルダーの内容が更新されたときには、自動又は手動メカニズムを使用して各クライアントに通知できます。 For more information, please refer to the [Resources folder](../Desktop/clientServer.md#resources-folder) section.
+- **その都度指定**: サーバーから通知を受け取ると、クライアントマシン上でダイアログボックスが表示されます。ユーザーはローカルの **Resources** フォルダーの同期を受け入れ、あるいは拒否できます。\ **Resources** フォルダーは、データベースインターフェースで使用されるカスタムファイルを格納しています (翻訳ファイルやピクチャーなど)。このフォルダーの内容が更新されたときには、自動又は手動メカニズムを使用して各クライアントに通知できます。詳細については[Resources フォルダー](../Desktop/clientServer.md#resources-フォルダー) を参照してください。
 
 ## IP設定ページ
 

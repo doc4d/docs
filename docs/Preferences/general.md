@@ -112,7 +112,12 @@ You can configure your existing projects to save code **without tokens** by inse
 "tokenizedText": false
 ```
 
-> This setting is only taken into account when methods are saved. Existing methods in your projects are left untouched, unless you resave them. 
+:::note Notes
+
+- You can also change this setting for the current project only from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing)
+- This setting is only taken into account when methods are saved. Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation). .
+
+:::
 
 
 ### Create `.gitignore` file

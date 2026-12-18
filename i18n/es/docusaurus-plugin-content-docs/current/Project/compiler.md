@@ -73,6 +73,12 @@ En la ventana del compilador se muestra una lista de componentes que se están c
 - Los componentes que tengan al menos una advertencia se pueden desplegar para mostrar la lista de advertencias.
 - Los componentes sin errores no se pueden desplegar.
 
+:::note
+
+If your components must be compiled in a dependency order, consider using the [`Project dependencies`](../commands/project-dependencies) command with the [`Compile project`](../commands/compile-project) command to organize an ordered component compilation sequence.
+
+:::
+
 #### Requisitos
 
 Para que un componente pueda ser compilado desde el proyecto principal, debe cumplir los siguientes requisitos:
@@ -297,7 +303,7 @@ Estas dos listas contienen cuatro columnas:
   - Si la variable se encontró en un método formulario, se da el nombre del formulario, precedido por el nombre de la tabla y (FM).
   - Si la variable se encontró en un método objeto, se da el nombre del método objeto, precedido por el nombre del formulario, el nombre de la tabla y por (OM).
   - Si la variable es un objeto de un formulario y no aparece en ningún método proyecto, formulario, objeto o trigger, se indica el nombre del formulario en el que aparece, precedido de (F).
-    Al final de cada lista, puede encontrar los tamaños de las variables proceso e interproceso en bytes.
+Al final de cada lista, puede encontrar los tamaños de las variables proceso e interproceso en bytes.
 
 > Al compilar, el compilador no puede determinar en qué proceso se utiliza una determinada variable proceso. Una variable proceso puede tener un valor diferente en cada proceso. En consecuencia, todas las variables proceso se duplican sistemáticamente cuando se lanza cada nuevo proceso: por lo tanto, es aconsejable vigilar la cantidad de memoria que ocuparán. También hay que tener en cuenta que el espacio para las variables proceso no está relacionado con el tamaño de la pila del proceso.
 
@@ -420,3 +426,21 @@ El compilador Silicon es incremental, lo que significa que:
 
 - Durante la primera compilación, se compilan **todos los métodos 4D**. Este paso podría tomar un cierto tiempo. Sin embargo, sólo ocurre una vez.
 - Durante todas las compilaciones posteriores, sólo se procesan los métodos **nuevos o modificados**, lo que reduce drásticamente el tiempo de compilación.
+
+## Compilation from remote machines
+
+You can compile a 4D application from a [remote 4D client](../Desktop/cs-connect.md#standard-connection-dialog) when it is connected in [Development mode](../Desktop/cs-connect.md#development-mode). On the client side, the compilation interface and principles are the same as those of single-user versions. Compilation can be triggered either from the **Design** menu or the tool bar, or from the compiler window itself.
+
+Only one client machine can compile a project at a given time. Compilation by a client locks the feature for other remote machines. If another client machine attempts to compile the project at the same time, a warning message appears.
+
+While one client machine is carrying out a compilation, the other client machines can continue to work and to modify code or any other structural element. The compiled code and the interpreted code will then be different, which means that it will be necessary to recompile the project subsequently.
+
+The compiled code is sent in the project folder on the server gradually as compilation is carried out.
+
+On the client side, after completion of the operation, it is possible to restart the server in interpreted mode or in compiled mode using the corresponding commands in the **Run** menu. When a 4D remote machine requests the restarting of the server in compiled/interpreted, the [standard server shutdown dialog box](../server/exit.md) appears. When the server has been restarted, the client at the origin of the restarting operation is automatically connected again. On the server side, restarting in compiled/interpreted requires the use of the [standard open file dialog box](../GettingStarted/creating.md#options) (pop-up menu associated with the **Open** button).
+
+:::note
+
+It is not possible to **build a custom 4D application** (single-user or client/server) from a remote connection. The [Application builder](../BuildApplication/overview.md) is not available in this environment (the menu command is dimmed) and the [`BUILD APPLICATION`](../commands/build-application) command is not supported.
+
+:::
