@@ -30,7 +30,7 @@ A partir do macOS Sierra, os aplicativos Mac podem se beneficiar do recurso Auto
 
 Você pode se beneficiar desse recurso nos seguintes ambientes (somente com versões 4D de 64 bits):
 
-- Method Editor windows
+- Code Editor windows
 - Janelas do editor de formulários
 
 Todas as janelas destes editores podem ser colocadas no formulário de tabulação:
@@ -110,7 +110,12 @@ You can configure your existing projects to save code **without tokens** by inse
 "tokenizedText": false
 ```
 
-> Este parâmetro só é tida em conta quando os métodos são guardados. Os métodos existentes em seus projetos não são modificados, a menos que você os salve novamente.
+:::note Notas
+
+- Você também pode alterar essa configuração apenas para o projeto atual na [**área de Escrita de código** das Configurações da Estrutura](../settings/general.md#code-writing)
+- Este parâmetro só é tida em conta quando os métodos são guardados. Os métodos existentes em seus projetos não são modificados, a menos que você os salve novamente ou [reescreva todos os arquivos de origem](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation). .
+
+:::
 
 ### Crear el archivo `.gitignore`
 
@@ -160,5 +165,5 @@ Define onde 4D irá procurar por páginas de documentação.
 
 Indica a localização da documentação HTML estática. Por padrão, esta é a subpasta \Help\Command\language. Pode ver a localização clicando no menu associado à zona. Se esta subpasta não estiver presente, a localização é apresentada a vermelho.
 
-Você pode modificar esse local conforme desejar, por exemplo, se quiser exibir a documentação em um idioma diferente do idioma do aplicativo. A documentação HTML estática pode estar localizada em outro volume, em um servidor da Web, etc. A documentação HTML estática pode estar localizada em outro volume, em um servidor da Web, etc. Para designar um local diferente, clique no botão [...] ao lado da área de entrada e escolha uma pasta raiz da documentação (pasta correspondente ao idioma: fr, en, de ou em ja). Para designar una ubicación diferente, haga clic en el botón **[...]** junto al área de entrada y elija una carpeta raíz de documentación (carpeta correspondiente al idioma: `fr`, `en`, `es`, `de` o `ja`).
+Você pode modificar esse local conforme desejar, por exemplo, se quiser exibir a documentação em um idioma diferente do idioma do aplicativo. A documentação HTML estática pode estar localizada em outro volume, em um servidor da Web, etc. A documentação HTML estática pode estar localizada em outro volume, em um servidor da Web, etc. Para designar um local diferente, clique no botão [...] ao lado da área de entrada e escolha uma pasta raiz da documentação (pasta correspondente ao idioma: fr, en, es, de ou em ja). Para designar una ubicación diferente, haga clic en el botón **[...]** junto al área de entrada y elija una carpeta raíz de documentación (carpeta correspondiente al idioma: `fr`, `en`, `es`, `de` o `ja`).
 

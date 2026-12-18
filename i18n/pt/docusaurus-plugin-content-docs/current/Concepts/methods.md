@@ -28,7 +28,7 @@ Na Linguagem 4D, existem várias categorias de métodos. A categoria depende da 
 
 **Note:** This also ensures automatic translation of the code when you have enabled the ["Use regional system settings" preference](../Preferences/methods.md#4d-programming-language-use-regional-system-settings) and open your databases with 4D versions in different languages.
 
-Tokenisation is completely transparent for 4D developers when working in the [4D code editor](../code-editor/write-class-method.md), and you generally won't need to worry about it. However, there are two cases where you might need to take action regarding tokenization: if you want to disable it, and if you want to use tokenization in your formulas.
+Tokenisation is completely transparent for 4D developers when working in the [4D code editor](../code-editor/write-class-method.md), and you generally won't need to worry about it. However, there are dois casos em que pode ser necessário agir em relação à tokenização: se quiser desativá-la e se quiser usar a tokenização em suas fórmulas.
 
 ### Disabling tokenization
 
@@ -40,7 +40,9 @@ You can configure your **existing projects** to save code without tokens by inse
 "tokenizedText": false
 ```
 
-Este parâmetro só é tida em conta quando os métodos são guardados. Os métodos existentes em seus projetos não são modificados, a menos que você os salve novamente.
+Este parâmetro só é tida em conta quando os métodos são guardados. Os métodos existentes em seus projetos não são modificados, a menos que você os salve novamente ou [reescreva todos os arquivos fonte](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation).
+
+Você também pode selecionar o formato de gravação e reescrever todos os arquivos fonte de um projeto interpretado a partir da [área **Gravação de código** das Configurações da Estrutura](../settings/general.md#code-writing) ou pela [linha de comando](../Admin/cli.md#rewriting-project-source-files).
 
 ### Using tokens in formulas
 
