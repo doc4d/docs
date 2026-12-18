@@ -20,7 +20,7 @@ In addition, 4D project files make it easier to program generically, create appl
 
 4D projects are developed using the **4D** application. It provides an Integrated Development Environment (IDE) for 4D projects as well as a web server, a web interface builder, a mobile project generator, and an application runtime, allowing you to develop, test, and debug any kind of project. 
 
-During a development session, project files are automatically saved or reloaded by the 4D IDE when the application **moves to the foreground or background**. You can also trigger this update at any time using the [`RELOAD PROJECT`](../commands/reload-project) command.
+During a development session, project files are automatically [saved or reloaded](../GettingStarted/creating.md#saving-changes) by the 4D IDE when the application **moves to the foreground or background**. 
 
 ### Source control
 
