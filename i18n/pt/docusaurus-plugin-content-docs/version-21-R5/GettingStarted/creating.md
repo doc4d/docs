@@ -32,6 +32,12 @@ Al validar el diálogo **Guardar**, 4D cierra el proyecto actual (si lo hay), cr
 
 Pode então começar a desenvolver o seu projeto.
 
+## Salvando alterações
+
+Durante uma [sessão de desenvolvimento](../Project/overview.md#development), um projeto é salvo ou recarregado automaticamente quando o 4D detecta que um arquivo fonte foi adicionado, modificado ou excluído. Isso ocorre quando um arquivo foi editado diretamente a partir do IDE do 4D, ou após a janela do aplicativo 4D passar para o primeiro plano ou segundo plano.
+
+Você pode acionar uma atualização manual dos arquivos do projeto a qualquer momento usando o comando [`RELOAD PROJECT`](../commands/reload-project).
+
 ## Abrir projeto
 
 Lance uma aplicação 4D Developer.

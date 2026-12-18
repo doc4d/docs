@@ -8,15 +8,17 @@ A 4D project contains all of the source code of a 4D application, whatever its d
 
 ## Ficheiros do projecto
 
-4D project files are open and edited using regular 4D platform applications (4D or 4D Server), on Windows or macOS. With 4D, full-featured editors are available to manage files, including a [code editor](../code-editor/write-class-method.md), a [web interface builder (4D Qodly Pro)](https://developer.4d.com/qodly/), a [form editor](../FormEditor/formEditor.md), a structure editor, a menu editor...
+4D project files are open and edited using regular 4D platform applications (4D or 4D Server), on Windows or macOS. With 4D, full-featured editors are available to manage files, including a [code editor](../code-editor/write-class-method.md), a [web interface builder (4D Qodly Pro)](https://developer.4d.com/qodly/), a [form editor](../FormEditor/formEditor.md), a [structure editor](../Develop/structure-editor.md), a [menu editor](../Menus/overview.md)...
 
-Quando os projetos estão em ficheiros de texto simples legíveis (JSON, XML, etc.), podem ser lidos ou editados manualmente pelos programadores, utilizando qualquer editor de código.
+Quando os projetos estão em ficheiros de texto simples legíveis (JSON, XML, etc.), podem ser lidos ou editados manualmente pelos programadores, utilizando qualquer editor de código, por exemplo, [VS Code](https://github.com/4d/4D-Analyzer-VSCode).
 
 Além disso, os ficheiros de projeto 4D facilitam a programação genérica, a criação de modelos de aplicação e a partilha de código. Los proyectos se organizan internamente en [carpetas y archivos](../Project/architecture.md).
 
 ## Desenvolvimento
 
 Los proyectos 4D se desarrollan con la aplicación **4D**. It provides an Integrated Development Environment (IDE) for 4D projects as well as a web server, a web interface builder, a mobile project generator, and an application runtime, allowing you to develop, test, and debug any kind of project.
+
+Durante uma sessão de desenvolvimento, os ficheiros do projeto são automaticamente [salvos ou recarregados](../GettingStarted/creating.md#saving-changes) pelo IDE do 4D quando a aplicação **vai para o primeiro plano ou para o plano de fundo**.
 
 ### Controle da origem
 
