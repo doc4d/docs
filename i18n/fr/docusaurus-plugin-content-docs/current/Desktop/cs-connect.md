@@ -1,14 +1,14 @@
 ---
 id: cs-connect
-title: Connexion client
+title: Connexion cliente
 slug: /Desktop/client-server-connection
 ---
 
-This page describes how to connect a remote 4D to a project published by [4D Server](../server/overview.md), how to use the development mode to edit the project, and how project files are synchronized between the server and the remote machines.
+Cette page explique comment connecter un 4D distant à un projet publié par [4D Server](../server/overview.md), comment utiliser le mode développement pour modifier le projet, et comment les fichiers du projet sont synchronisés entre le serveur et les machines distantes.
 
-## Connecting to 4D Server
+## Connexion à 4D Server
 
-### Standard Connection Dialog
+### Boîte de dialogue de connexion standard
 
 La première fois que vous vous connectez à un projet 4D Server via un 4D distant, vous utiliserez généralement la boîte de dialogue de connexion standard. A chaque fois que 4D effectue une action **Enregistrer tout** depuis l'environnement de développement (explicitement depuis le menu **Fichier** ou implicitement en passant en mode application par exemple), 4D Server recharge de manière synchrone les fichiers du projet.
 
@@ -36,22 +36,22 @@ Si le projet publié n'est pas affiché dans la liste **Disponible**, sélection
   - Si deux serveurs sont exécutés simultanément sur la même machine, l'adresse IP doit être suivie de deux points et d'un numéro de port, par exemple : `192.168.92.104:19814`.
   - Par défaut, le port de publication d'un 4D Server est 19813. Ce numéro peut être modifié dans les paramètres du projet.
 - L'option [**Activer le mode développement**](#development-mode) ouvre la connexion à distance dans un mode lecture/écriture spécial et nécessite de pouvoir accéder au dossier du projet depuis le 4D distant.
-- The [**Force the update of the local resources**](#force-the-update-of-the-local-resources) option systematically updates the local resources on the client machine when it connects.
+- L'option [**Forcer la mise à jour des ressources locales**](#force-the-update-of-the-local-resources) met systématiquement à jour les ressources locales sur l'ordinateur client lors de sa connexion.
 
 Une fois que cette page attribue un serveur, cliquez sur le bouton **OK** pour vous connecter au serveur.
 
 Une fois la connexion au serveur établie, le projet distant sera répertorié dans l'onglet **Récent**.
 
-### Merged client/server applications
+### Applications Client/Serveur fusionnées
 
-Connecting a [**merged client/server application**](building.md#what-is-a-clientserver-application) is customized and its starting is simplified:
+La connexion à une [**application Client/Serveur fusionnée**](building.md#what-is-a-clientserver-application) est personnalisée et son démarrage est simplifié :
 
-- To launch the server portion, the user simply double-clicks on the [server application](./building.md#build-server-application). Il n’est pas nécessaire de sélectionner le fichier projet.
-- To launch the client portion, the user simply double-clicks the [client application](./building.md#build-client-application), which connects directly to the server application. You can configure [**how to manage cases where the server is not available**](./merged-client-connections.md).
+- Pour lancer la partie serveur, il suffit à l'utilisateur de double-cliquer sur l'[application serveur](./building.md#build-server-application). Il n’est pas nécessaire de sélectionner le fichier projet.
+- Pour lancer la partie cliente, il suffit à l'utilisateur de double-cliquer sur l'[application cliente](./building.md#build-client-application), qui se connecte directement à l'application serveur. Vous pouvez configurer [**comment gérer les cas où le serveur n'est pas disponible**](./merged-client-connections.md).
 
 ## Mode développement
 
-### Overview and principles
+### Présentation générale et principes
 
 Le **Mode développement** de 4D Server est un mode spécial d'ouverture de projet qui permet l'accès en lecture/écriture aux applications 4D distantes connectées. Le projet doit être disponible en [**interprété**](../Concepts/interpreted.md).
 
@@ -77,7 +77,7 @@ Cette fonctionnalité est destinée aux équipes de développement qui ont l'hab
 
 :::
 
-### Activating development mode
+### Activation du mode développement
 
 Pour utiliser ce mode, sélectionnez l'option **Activer le mode développement** dans la [boîte de dialogue de connexion](#standard-connection-dialog) à partir de votre 4D distant. Vous êtes invité à **Sélectionner le fichier de projet 4D** : vous devez sélectionner le [fichier .project](../Project/architecture.md#applicationname4dproject-file) que 4D Server a ouvert. Si vous sélectionnez un autre fichier, une boîte de dialogue d'alerte vous avertit que le mode développement n'est pas disponible. Cela signifie que le 4D distant doit avoir accès au dossier du projet sur le réseau (l'ensemble du dossier du projet doit être partagé, c'est-à-dire le dossier racine du projet).
 
@@ -111,7 +111,7 @@ Veillez cependant aux différences de comportement suivantes, comparées à [l'a
 
 > Il n'est pas recommandé d'installer des plug-ins ou des composants au niveau de l'application 4D ou 4D Server.
 
-## Synchronizing project files
+## Synchronisation des fichiers du projet
 
 ### Mettre à jour des fichiers de projet sur le serveur
 
@@ -125,10 +125,10 @@ Veillez cependant aux différences de comportement suivantes, comparées à [l'a
 
 Lorsqu'une version .4dz mise à jour du projet a été produite sur 4D Server, les machines 4D distantes connectées doivent se déconnecter et se reconnecter à 4D Server afin de bénéficier de la version mise à jour.
 
-### Force the update of the local resources
+### Forcer la mise à jour des ressources locales
 
-This option causes systematic updating of the local resources on the client machine when it connects. The local resources are the structural information related to the project that are stored on each client machine.
+Cette option entraîne une mise à jour systématique des ressources locales sur l'ordinateur client dès qu'il se connecte. Les ressources locales correspondent aux informations structurelles relatives au projet qui sont stockées sur chaque poste client.
 
-As a rule, updating of the local resources is automatic on the remote machine each time it connects, when the structure of the database has been modified between two connections. Most of the time, this option is unnecessary. Nevertheless, in certain specific cases, it may be necessary to force the update.
+En règle générale, la mise à jour des ressources locales s'effectue automatiquement sur la machine distante à chaque connexion, lorsque la structure de la base de données a été modifiée entre deux connexions. La plupart du temps, cette option n'est pas nécessaire. Néanmoins, dans certains cas particuliers, il peut s'avérer nécessaire de forcer la mise à jour.
 
 

@@ -4,7 +4,7 @@ title: Client/Serveur
 slug: /Desktop/client-server
 ---
 
-4D Desktop applications can be used in a client/server configuration, either as merged client/server applications or as remote projects.
+Les applications 4D Desktop peuvent être utilisées en configuration client/serveur, soit sous forme d'applications client/serveur fusionnées, soit en tant que projets distants.
 
 - Les **applications client/serveur fusionnées** sont générées par le [Générateur d'application](building.md#clientserver-page). Elles sont utilisées pour les déploiements d'applications.
 
@@ -12,4 +12,4 @@ slug: /Desktop/client-server
 
   ![](../assets/en/getStart/localremote.png)
 
-> Connecting from a 4D client to 4D Server project [**from the same machine as the server**](./cs-connect.md#using-4d-and-4d-server-on-the-same-machine) or [**in development mode**](./cs-connect.md#development-mode) are specific features allowing you to modify the project files.
+> La connexion depuis un client 4D à un projet 4D Server [**depuis la même machine que le serveur**](./cs-connect.md#using-4d-and-4d-server-on-the-same-machine) ou [**en mode développement**](./cs-connect.md#development-mode) sont des fonctionnalités spécifiques qui vous permettent de modifier les fichiers du projet.

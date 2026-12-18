@@ -16,7 +16,8 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
 - The automatic object index has been renamed ["Object standard"](../Develop/structure-indexes.md#object-standard-index) to clearly differentiate it from vector indexes available for object fields. The new `Object standard index` constant is available with [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index). 
 - New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
 - Tokenize or detokenize your project's code using the new [**Code writing** area of the Structure Settings](../settings/general.md#code-writing) or the new [`--rewrite-code`](../Admin/cli.md#rewriting-project-source-files) argument of 4D Server and tool4d.
-- The [`FORM SCREENSHOT`](../commands/form-screenshot) command supports [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering) under Windows. 
+- [`FORM SCREENSHOT`](../commands/form-screenshot) now supports [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering) under Windows. 
+- [`RELOAD PROJECT`](../commands/reload-project) now also reloads [editable components](../Extensions/develop-components.md#editing-components) and supports a new *sync* parameter to wait until the project is reloaded.
 - New [web server usage measurement](../WebServer/quotas.md#recording-web-usage): [`recordUsage` startup setting](../API/WebServerClass.md#start), new [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function and new [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended [quotas](../WebServer/quotas.md).
 - [**Fixed bug list**](https://developer.4d.com/FixedBugsList/versions/21_R6): list of all bugs that have been fixed in 4D 21 R6.  
 

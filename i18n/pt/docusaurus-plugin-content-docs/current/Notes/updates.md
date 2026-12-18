@@ -15,6 +15,7 @@ Leia [**O que há de novo no 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-
 - O índice automático de objeto foi renomeado para ["Object standard"](../Develop/structure-indexes.md#object-standard-index) para diferenciar claramente dos índices vetoriais disponíveis para campos objeto. A nova constante `Object standard index` está disponível com [`CREATE INDEX`](../commands/create-index) e [`SET INDEX`](../commands/set-index).
 - Novo comando [`Project dependencies`](../commands/project-dependencies) que retorna as dependências do projeto na ordem necessária para compilar.
 - Tokenize ou detokenize o código do seu projeto usando a nova [área **Code writing** das Configurações da Estrutura](../settings/general.md#code-writing) ou o novo argumento [`--rewrite-code`](../Admin/cli.md#rewriting-project-source-files) do 4D Server e tool4d.
+- O comando [`FORM SCREENSHOT`](../commands/form-screenshot) suporta [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering) no Windows.
 - Nova [medição de uso do servidor web](../WebServer/quotas.md#recording-web-usage): configuração de inicialização [`recordUsage`](../API/WebServerClass.md#start), nova função [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) e novo comando [`WEB Quotas from usage`](../commands/web-quotas-from-usage) para obter [quotas](../WebServer/quotas.md) recomendadas.
 - [**Lista de erros corrigida**](https://developer.4d.com/FixedBugsList/versions/21_R6): lista de todos os bugs corrigidos em 4D 21 R6.
 
