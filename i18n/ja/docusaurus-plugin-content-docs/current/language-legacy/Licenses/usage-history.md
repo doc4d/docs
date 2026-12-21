@@ -88,11 +88,17 @@ displayed_sidebar: docs
 
 - レスポンスについてカウントされるバイト数は、4D がそのレスポンスのために書き込むすべてのバイトです: ステータスライン、ヘッダー、ボディ (チャンク形式のボディを含む)。圧縮されたレスポンスの場合は圧縮後のサイズがカウントされ、HTTPS の場合は暗号化前のバイト数がカウントされます。
 - 受信したバイト数はカウントされません。
-- 拒否されたリクエスト (たとえばステータス 401、403、404、429、503 のリクエストや、[HTTP ルール](../../WebServer/http-rules.md) によって拒否されたリクエスト) は、受け付けられたリクエストと同様に、その URL の種類でカウントされます。静的 Web サーバーが応答できないファイルへのリクエストは、`On Web Authentication` または `On Web Connection` データベースメソッドが存在する場合は `webDynamic` に、それ以外の場合は `webStatic` にカウントされます。
+- 拒否されたリクエスト (たとえばステータス 401、403、404、429、503 のリクエストや、[HTTP ルール](../../WebServer/http-rules.md) によって拒否されたリクエスト) は、受け付けられたリクエストと同様に、その URL の種類でカウントされます。静的 Web サーバーが応答できないファイルへのリクエスト (`/$lib/` または `/$shared/` URL を除く。後述参照) は、`On Web Authentication` または `On Web Connection` データベースメソッドが存在する場合は `webDynamic` に、それ以外の場合は `webStatic` にカウントされます。
 - 4D が認識しない HTTP メソッド (たとえば `FOO`) を使用したリクエストは、4D によってステータス 501 で拒否され、その URL のみによって決まる種類でカウントされます: たとえば `/rest/$catalog` は `rest`、`/4DACTION/...` は `webDynamic`、MCP URL は `mcp`、その他の URL は `On Web Connection` データベースメソッドが存在する場合でも `webStatic` にカウントされます。
-- Qodly ページがサーバーから読み込むファイル (レンダラーおよびその他の `/$lib/` ファイル、ならびに `/$shared/` ファイル) は `webStatic` に、それらの REST 呼び出しは `rest` にカウントされます。
+- `/$lib/` または `/$shared/` URL (レンダラーおよび Qodly ページがサーバーから読み込むその他のファイル) へのすべてのレスポンスは、存在しないファイル (404) の場合も含め、`On Web Authentication` または `On Web Connection` データベースメソッドの有無や Web ライセンスにかかわらず、`webStatic` にカウントされます ([例題 7](#example-7) 参照)。Qodly ページの REST 呼び出しは `rest` にカウントされます。
 - コンポーネントの Web サーバーは、ホストプロジェクトの Web サーバーと合わせてカウントされます。
 - リモートの 4D アプリケーションのクライアント/サーバー接続、SQL 接続、Web 管理サーバー、リモートデバッガー、WebSocket 接続 (接続を開くリクエストを含む) によって送信されたバイト数はカウントされません。
+
+:::note
+
+Web データベースメソッドが存在し、Web ライセンスがクライアントを受け付ける場合、[データ収集](../../Admin/data-collect.md) は `/$lib/` または `/$shared/` URL への 404 レスポンスを `webServer` カウンターにカウントしますが、`Usage history` コマンドはこれを `webStatic` にカウントします。
+
+:::
 
 ### 同じマシン上のサーバー {#servers-on-the-same-machine}
 
@@ -184,6 +190,19 @@ For each ($hour; $history)
 	$cumulated+=$hour.webBytesSent.rest
 	$hour.restCumulated:=$cumulated  // bytes sent for REST from the first hour to this one
 End for each
+```
+
+## 例題 7 {#example-7}
+
+サーバー上のストアドプロシージャー内で、`On Web Connection` データベースメソッドが存在する場合でも、存在しない Qodly ファイルへのリクエストが静的 Web トラフィックにカウントされることを確認します:
+
+```4d
+var $before:=Usage history
+var $response : Text
+var $status:=HTTP Get("http://localhost/$lib/missing.js"; $response)  // $status is 404
+var $after:=Usage history
+var $added:=$after[$after.length-1].webBytesSent.webStatic-$before[$before.length-1].webBytesSent.webStatic
+// $added is the size of the 404 response; webBytesSent.webDynamic is unchanged
 ```
 
 ## 参照

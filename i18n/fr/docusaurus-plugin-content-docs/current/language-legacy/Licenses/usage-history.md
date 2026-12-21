@@ -88,11 +88,17 @@ Les valeurs de `webBytesSent` sont uniquement les octets envoyés *pendant* l'he
 
 - Les octets comptés pour une réponse sont tous les octets que 4D écrit pour elle : ligne de statut, en-têtes et corps (y compris un corps chunked). Pour une réponse compressée, c'est la taille compressée qui est comptée ; en HTTPS, les octets sont comptés avant le chiffrement.
 - Les octets reçus ne sont pas comptés.
-- Une requête rejetée (par exemple avec le statut 401, 403, 404, 429 ou 503, ou une requête rejetée par une [règle HTTP](../../WebServer/http-rules.md)) est comptée dans le type de son URL, comme une requête acceptée. Une requête portant sur un fichier auquel le serveur web statique ne peut pas répondre est comptée dans `webDynamic` lorsque la méthode base `On Web Authentication` ou `On Web Connection` existe, et dans `webStatic` sinon.
+- Une requête rejetée (par exemple avec le statut 401, 403, 404, 429 ou 503, ou une requête rejetée par une [règle HTTP](../../WebServer/http-rules.md)) est comptée dans le type de son URL, comme une requête acceptée. Une requête portant sur un fichier auquel le serveur web statique ne peut pas répondre (sauf une URL `/$lib/` ou `/$shared/`, voir ci-dessous) est comptée dans `webDynamic` lorsque la méthode base `On Web Authentication` ou `On Web Connection` existe, et dans `webStatic` sinon.
 - Une requête utilisant une méthode HTTP que 4D ne connaît pas (par exemple `FOO`), que 4D rejette avec le statut 501, est comptée dans le type déterminé par sa seule URL : par exemple `rest` pour `/rest/$catalog`, `webDynamic` pour `/4DACTION/...`, `mcp` pour une URL MCP, et `webStatic` pour toute autre URL, même lorsque la méthode base `On Web Connection` existe.
-- Les fichiers que les pages Qodly chargent depuis le serveur (le moteur de rendu et les autres fichiers `/$lib/`, ainsi que les fichiers `/$shared/`) sont comptés dans `webStatic`, et leurs appels REST dans `rest`.
+- Toute réponse à une URL `/$lib/` ou `/$shared/` (le moteur de rendu et les autres fichiers que les pages Qodly chargent depuis le serveur) est comptée dans `webStatic`, y compris pour un fichier manquant (404), que la méthode base `On Web Authentication` ou `On Web Connection` existe ou non et quelle que soit la licence web (voir l'[exemple 7](#example-7)). Les appels REST des pages Qodly sont comptés dans `rest`.
 - Les serveurs web des composants sont comptés avec le serveur web du projet hôte.
 - Les octets envoyés par les connexions client/serveur des applications 4D distantes, par les connexions SQL, par le Web Administration Server, par le débogueur distant et par les connexions WebSocket (y compris la requête qui les ouvre) ne sont pas comptés.
+
+:::note
+
+Lorsqu'une méthode base web existe et que la licence web accepte le client, la [collecte des données](../../Admin/data-collect.md) compte une réponse 404 à une URL `/$lib/` ou `/$shared/` dans son compteur `webServer`, tandis que la commande `Usage history` la compte dans `webStatic`.
+
+:::
 
 ### Serveurs sur la même machine {#servers-on-the-same-machine}
 
@@ -184,6 +190,19 @@ For each ($hour; $history)
 	$cumulated+=$hour.webBytesSent.rest
 	$hour.restCumulated:=$cumulated  // bytes sent for REST from the first hour to this one
 End for each
+```
+
+## Exemple 7 {#example-7}
+
+Dans une procédure stockée sur le serveur, vous vérifiez qu'une requête portant sur un fichier Qodly manquant est comptée dans le trafic web statique, même lorsque la méthode base `On Web Connection` existe :
+
+```4d
+var $before:=Usage history
+var $response : Text
+var $status:=HTTP Get("http://localhost/$lib/missing.js"; $response)  // $status is 404
+var $after:=Usage history
+var $added:=$after[$after.length-1].webBytesSent.webStatic-$before[$before.length-1].webBytesSent.webStatic
+// $added is the size of the 404 response; webBytesSent.webDynamic is unchanged
 ```
 
 ## Voir également
