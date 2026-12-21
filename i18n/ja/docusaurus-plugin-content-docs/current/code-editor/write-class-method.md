@@ -390,7 +390,7 @@ Windows では、日本語や中国語を入力するために IME (Input Method
 
 > 使いやすさの観点から、**定数**、**変数 (ローカルあるいはインタープロセス) およびオブジェクト属性**、**テーブル**、**プロトタイプ** に関するリストの自動表示を無効にできます。これらのオプションは **環境設定** の **メソッド** ＞ **オプション** にあります。
 
-When a suggested class function or class constructor is documented with a [comment block above its declaration](../Concepts/comments.md#comments-for-syntax-description, its description and parameter comments are displayed with its signature in the suggestion details.
+When a suggested class function or class constructor is documented with a [comment block above its declaration](../Concepts/comments.md#comments-for-syntax-description), its description and parameter comments are displayed with its signature in the suggestion details.
 
 #### オブジェクトのプロパティ名
 
@@ -561,7 +561,7 @@ When a suggested class function or class constructor is documented with a [comme
 
 ## コメント/アンコメント
 
-4Dランゲージは [コメント](../Concepts/quick-tour.md#コメント) をサポートしています。コメントとは、コード内の実行されない行のことです。コードエディターは、コメントに特定のスタイルを適用しません。コメントの長さは、各行につき最大32,000文字までです。
+The 4D language supports [comments](../Concepts/comments.md), which are inactive lines of code. コードエディターは、コメントに特定のスタイルを適用しません。コメントの長さは、各行につき最大32,000文字までです。
 
 コメントの書き方は 2通りあります: `//コメント` (単一行のコメント) と `/*コメント*/` (インラインコメントや複数行のコメントブロック)。
 
