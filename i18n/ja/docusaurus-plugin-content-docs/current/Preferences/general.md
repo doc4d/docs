@@ -110,7 +110,12 @@ macOS Sierra 以降、Mac のアプリケーションは、複数のウィンド
 "tokenizedText": false
 ```
 
-> この設定は、メソッドが保存されるときにのみ考慮されます。つまり、再保存しない限り、プロジェクト内の既存メソッドはそのまま残されます。
+:::note 注記
+
+- You can also change this setting for the current project only from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing)
+- この設定は、メソッドが保存されるときにのみ考慮されます。 Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation). 。
+
+:::
 
 ### `.gitignore` ファイルを作成する
 
