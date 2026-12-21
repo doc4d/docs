@@ -1052,7 +1052,7 @@
     "description": "The label for category 'Building Applications' in sidebar 'docs'"
   },
   "sidebar.docs.category.XML keys": {
-    "message": "XML keys",
+    "message": "Llaves XML",
     "description": "The label for category 'XML keys' in sidebar 'docs'"
   },
   "sidebar.docs.category.4D Embedding Studio": {
