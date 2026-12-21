@@ -31,6 +31,12 @@ OS によって許可されている名称であれば使用可能です。し�
 
 これで、プロジェクトの開発を始めることができます。
 
+## Saving changes
+
+During a [development session](../Project/overview.md#development), a project is automatically saved or reloaded when 4D detects that a source file has been added, modified, or deleted. It is the case when a file was directly edited from the 4D IDE, or after the 4D application window moves to the foreground or background.
+
+You can trigger a manual update of the project files at any time using the [`RELOAD PROJECT`](../commands/reload-project) command.
+
 ## プロジェクトを開く
 
 既存のプロジェクトを 4D で開くには:
