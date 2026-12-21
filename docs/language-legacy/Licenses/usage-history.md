@@ -88,11 +88,17 @@ The `webBytesSent` values are the bytes sent *during* the hour only. To get the 
 
 - The bytes counted for a response are all the bytes 4D writes for it: status line, headers and body (a chunked body included). For a compressed response, the compressed size is counted; over HTTPS, the bytes are counted before encryption.
 - Bytes received are not counted.
-- A rejected request (for example with the status 401, 403, 404, 429 or 503, or a request rejected by an [HTTP rule](../../WebServer/http-rules.md)) is counted in the kind of its URL, like an accepted request. A request for a file that the static web server cannot answer is counted in `webDynamic` when the `On Web Authentication` or `On Web Connection` database method exists, and in `webStatic` otherwise.
+- A rejected request (for example with the status 401, 403, 404, 429 or 503, or a request rejected by an [HTTP rule](../../WebServer/http-rules.md)) is counted in the kind of its URL, like an accepted request. A request for a file that the static web server cannot answer (except a `/$lib/` or `/$shared/` URL, see below) is counted in `webDynamic` when the `On Web Authentication` or `On Web Connection` database method exists, and in `webStatic` otherwise.
 - A request with an HTTP method that 4D does not know (for example `FOO`), which 4D rejects with the status 501, is counted in the kind given by its URL alone: for example `rest` for `/rest/$catalog`, `webDynamic` for `/4DACTION/...`, `mcp` for an MCP URL, and `webStatic` for any other URL, even when the `On Web Connection` database method exists.
-- The files that Qodly pages load from the server (the renderer and the other `/$lib/` files, and the `/$shared/` files) are counted in `webStatic`, and their REST calls in `rest`.
+- Every response to a `/$lib/` or `/$shared/` URL (the renderer and the other files that Qodly pages load from the server) is counted in `webStatic`, including a missing file (404), whether or not the `On Web Authentication` or `On Web Connection` database method exists and whatever the web license (see [example 7](#example-7)). The REST calls of Qodly pages are counted in `rest`.
 - The web servers of components are counted with the web server of the host project.
 - The bytes sent by client/server connections of remote 4D applications, by SQL connections, by the Web Administration Server, by the remote debugger, and by WebSocket connections (including the request that opens them) are not counted.
+
+:::note
+
+When a web database method exists and the web license accepts the client, the [data collection](../../Admin/data-collect.md) counts a 404 response to a `/$lib/` or `/$shared/` URL in its `webServer` counter, while the `Usage history` command counts it in `webStatic`.
+
+:::
 
 ### Servers on the same machine
 
@@ -184,6 +190,19 @@ For each ($hour; $history)
 	$cumulated+=$hour.webBytesSent.rest
 	$hour.restCumulated:=$cumulated  // bytes sent for REST from the first hour to this one
 End for each
+```
+
+## Example 7
+
+In a stored procedure on the server, you check that a request for a missing Qodly file is counted in the web static traffic, even when the `On Web Connection` database method exists:
+
+```4d
+var $before:=Usage history
+var $response : Text
+var $status:=HTTP Get("http://localhost/$lib/missing.js"; $response)  // $status is 404
+var $after:=Usage history
+var $added:=$after[$after.length-1].webBytesSent.webStatic-$before[$before.length-1].webBytesSent.webStatic
+// $added is the size of the 404 response; webBytesSent.webDynamic is unchanged
 ```
 
 ## See also

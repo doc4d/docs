@@ -56,7 +56,7 @@ The five kinds of request are drawn as stacked areas, from the bottom: Web dynam
 | --- | --- |
 | Total | the sum of the five kinds below, whether they are displayed or not |
 | Web dynamic | `/4DACTION/` and `/4DSCRIPT/` URLs, `.shtm` and `.shtml` pages, and the requests answered by the `On Web Connection` database method |
-| Web static | files of the web folder, including the files loaded by Qodly pages |
+| Web static | files of the web folder, and every response to the `/$lib/` and `/$shared/` URLs that Qodly pages load, a missing file (404) included |
 | REST | [REST requests](../REST/gettingStarted.md), including remote datastore requests, the REST calls of Qodly pages, and [HTTP request handlers](../WebServer/http-request-handler.md) |
 | SOAP | SOAP requests (web services published by 4D) |
 | MCP | requests to the MCP server of 4D |
@@ -65,7 +65,7 @@ When you open the page, the Total and the five kinds are all displayed. Use the 
 
 Byte values are displayed with an automatic unit: bytes, KB, MB or GB, with 1 KB = 1,024 bytes. The vertical axis uses one unit for all its values, chosen from its largest value.
 
-The bytes counted for a response are all the bytes 4D writes for it: status line, headers and body (a chunked body included). Rejected requests (for example with the status 401, 404, 429, 501 or 503) are counted in the kind of their URL. Bytes received are not counted, and neither is the traffic of client/server connections, SQL connections, WebSocket connections, the Web Administration Server, or the remote debugger. See the [`Usage history`](../commands/usage-history#webbytessent) command for details.
+The bytes counted for a response are all the bytes 4D writes for it: status line, headers and body (a chunked body included). Rejected requests (for example with the status 401, 404, 429, 501 or 503) are counted in the kind of their URL. A response to a `/$lib/` or `/$shared/` URL (Qodly files) is always counted in Web static, a 404 included, whatever the web database methods and the web license, unlike the `webServer` counter of the [data collection](../Admin/data-collect.md), which can count such a 404. Bytes received are not counted, and neither is the traffic of client/server connections, SQL connections, WebSocket connections, the Web Administration Server, or the remote debugger. See the [`Usage history`](../commands/usage-history#webbytessent) command for details.
 
 ### Hour details
 
