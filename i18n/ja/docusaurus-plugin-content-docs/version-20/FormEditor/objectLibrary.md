@@ -12,7 +12,7 @@ title: オブジェクトライブラリ
 
 ## 標準のオブジェクトライブラリの使用
 
-The standard object library is available from the Form editor: click on the following button in the toolbar:  
+標準のオブジェクトライブラリはフォームエディターからアクセスすることができます: ツールバーの右にある次のボタンをクリックします:
 ![](../assets/en/FormEditor/library1.png)
 
 すると、ライブラリが別ウィンドウに開きます:
