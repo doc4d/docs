@@ -8,15 +8,17 @@ Un projet 4D contient l'intégralité du code source d'une application 4D, quel 
 
 ## Fichiers du projet
 
-Les fichiers de projet 4D sont ouverts et édités à l'aide des applications standard de la plate-forme 4D (4D ou 4D Server) sous Windows ou macOS. Avec 4D, des éditeurs complets sont disponibles pour gérer les fichiers, y compris un [éditeur de code](../code-editor/write-class-method.md), un [constructeur d'interface web (4D Qodly Pro)](https://developer.4d.com/qodly/), un [éditeur de formulaires](../FormEditor/formEditor.md), un éditeur de structure, un éditeur de menu...
+Les fichiers de projet 4D sont ouverts et édités à l'aide des applications standard de la plate-forme 4D (4D ou 4D Server) sous Windows ou macOS. With 4D, full-featured editors are available to manage files, including a [code editor](../code-editor/write-class-method.md), a [web interface builder (4D Qodly Pro)](https://developer.4d.com/qodly/), a [form editor](../FormEditor/formEditor.md), a [structure editor](../Develop/structure-editor.md), a [menu editor](../Menus/overview.md)...
 
-Les projets étant des fichiers lisibles, en texte brut (JSON, XML, etc.), ils peuvent être lus ou édités manuellement par les développeurs, à l’aide de n’importe quel éditeur de code.
+Since projects are in human-readable, plain text files (JSON, XML, etc.), they can be read or edited manually by developers, using any code editor, e.g. [VS Code](https://github.com/4d/4D-Analyzer-VSCode).
 
 De plus, les fichiers de projet 4D facilitent la programmation générique, la création de modèles d'application et le partage de code. Les projets sont organisés en interne dans des [fichiers et dossiers](../Project/architecture.md).
 
 ## Développement
 
 Les projets 4D sont développés à l'aide de l'application **4D**. Elle fournit un Environnement de Développement Intégré (IDE) pour les projets 4D ainsi qu'un serveur web, un constructeur d'interface web, un générateur d'application mobile, et un environnement d'exécution d'application, permettant de développer, tester et déboguer tout type de projet.
+
+During a development session, project files are automatically [saved or reloaded](../GettingStarted/creating.md#saving-changes) by the 4D IDE when the application **moves to the foreground or background**.
 
 ### Contrôle des sources
 
