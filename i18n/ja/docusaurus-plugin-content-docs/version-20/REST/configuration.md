@@ -9,7 +9,7 @@ REST機能を使い始めるまえに、まずは 4D REST サーバーの設定�
 
 > - 4D Server 上では、開かれる RESTセッションにつき、4Dクライアントライセンスが 1 消費されます。<br/>
 > - シングルユーザーの 4D では、テスト目的で RESTセッションを 3つまで開くことができます。
-> - You need to manage the [session](authUsers.md) for your requesting application.
+> - リクエストをおこなうアプリケーションの [セッション](authUsers.md) は別途管理する必要があります。
 
 ## RESTサーバーを開始する
 
@@ -29,23 +29,22 @@ REST機能を使い始めるまえに、まずは 4D REST サーバーの設定�
 
 REST接続は次の方法で制限することができます:
 
-- assigning a **Read/Write** user group to REST services in the "**Web** > **Web Features**" page of the Structure Settings;
-- writing an `On REST Authentication` database method to intercept and handle every initial REST request.
+- ストラクチャー設定の "**Web** ＞ **Web機能**" ページにて、RESTサービスに割り当てる **読み込み/書き出し** ユーザーグループを設定する。
+- `On REST Authentication` データベースメソッドに、RESTの最初のリクエストを処理するコードを書く。
 
-> 上に挙げた 2つの方法を同時に使用することはできません。 Once an `On REST Authentication` database method has been defined, 4D fully delegates control of REST requests to it: any setting made using the "Read/Write" menu on the **Web** > **Web Features** page of the Structure Settings is ignored.
+> 上に挙げた 2つの方法を同時に使用することはできません。 `On REST Authentication` データベースメソッドを定義した場合、4D は RESTリクエストの処理を同メソッドに委ねます。つまり、ストラクチャー設定の **Web** ＞ **Web機能** ページにて指定した "読み込み/書き出し" の設定は無視されます。
 
 ### ストラクチャー設定を使用する
 
 ストラクチャー設定の "**Web** ＞ **Web機能**" ページにある **読み込み/書き出し** 設定は、RESTクエリを使って 4Dアプリケーションへのリンクを設立することのできる 4Dユーザーのグループを指定します。
 
-By default, the menu displays `<Anyone>`, which means that REST accesses are open to all users. グループを指定すると、そのグループに所属する 4Dユーザーアカウントのみが [RESTリクエストを通して 4D にアクセス](authUsers.md) できるようになります。このグループに所属していないアカウントの場合、4D はリクエストの送信者に対して認証エラーを返します。
+デフォルトでは、メニューには `<Anyone>` が選択されています。 これは、REST接続はすべてのユーザーに対してオープンであるという状態を示しています。グループを指定すると、そのグループに所属する 4Dユーザーアカウントのみが [RESTリクエストを通して 4D にアクセス](authUsers.md) できるようになります。このグループに所属していないアカウントの場合、4D はリクエストの送信者に対して認証エラーを返します。
 
 > この設定を使用するには、`On REST Authentication` データベースメソッドを定義してはいけません。これが定義されている場合は、ストラクチャー設定にて指定したアクセス設定は無視されます。
 
 ### On REST Authentication データベースメソッドを使用する
 
-`On REST Authentication` データベースメソッド は 4D 上で RESTセッションの開始を管理するための方法を提供します。 RESTリクエストによって新規セッションが開始される際、このデータベースメソッドは自動的に呼び出されます。 [RESTセッション開始のリクエスト](authUsers.md) を受信すると、そのリクエストヘッダーには接続の識別子が含まれています。これらの識別子を評価するために `On REST Authentication` データベースメソッドは呼び出されます。評価にあたっては、4Dアプリケーションのユーザーリストを使用することもできますし、独自の識別子のテーブルを使用することもできます。
-For more information, refer to the `On REST Authentication` database method [documentation](https://doc.4d.com/4Dv20/4D/20.6/On-REST-Authentication-database-method.301-7487975.en.html).
+`On REST Authentication` データベースメソッド は 4D 上で RESTセッションの開始を管理するための方法を提供します。 RESTリクエストによって新規セッションが開始される際、このデータベースメソッドは自動的に呼び出されます。 [RESTセッション開始のリクエスト](authUsers.md) を受信すると、そのリクエストヘッダーには接続の識別子が含まれています。これらの識別子を評価するために `On REST Authentication` データベースメソッドは呼び出されます。評価にあたっては、4Dアプリケーションのユーザーリストを使用することもできますし、独自の識別子のテーブルを使用することもできます。詳細については `On REST Authentication` データベースメソッドの [ドキュメンテーション](https://doc.4d.com/4Dv20/4D/20.6/On-REST-Authentication-database-method.301-7487975.ja.html) を参照ください。
 
 ## テーブルやフィールドの公開
 
