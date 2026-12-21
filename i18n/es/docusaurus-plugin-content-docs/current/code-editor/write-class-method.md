@@ -391,7 +391,7 @@ Si los caracteres tecleados corresponden a distintos tipos de objetos, la lista 
 
 > Por razones prácticas, puede desactivar la visualización automática de la lista de sugerencias para **constantes**, **variables (locales o interprocesos) y atributos de objeto**, **tablas** y/o **prototipos**. Estas opciones se encuentran en **Preferencias** > **Métodos** > **Opciones**
 
-When a suggested class function or class constructor is documented with a [comment block above its declaration](../Concepts/comments.md#comments-for-syntax-description, its description and parameter comments are displayed with its signature in the suggestion details.
+When a suggested class function or class constructor is documented with a [comment block above its declaration](../Concepts/comments.md#comments-for-syntax-description), its description and parameter comments are displayed with its signature in the suggestion details.
 
 #### Nombres de propiedad objeto
 
@@ -563,7 +563,7 @@ La [barra de estado](#status-bar) también ofrece información contextual.
 
 ## Comentar / Descomentar
 
-El lenguaje 4D soporta los [comentarios](../Concepts/quick-tour.md#comments), que son líneas de código inactivas. El editor de código no aplica ningún estilo particular dentro de los comentarios. La longitud de los comentarios está limitada al tamaño máximo de 32.000 caracteres por línea.
+El lenguaje 4D soporta los [comentarios](../Concepts/comments.md), que son líneas de código inactivas. El editor de código no aplica ningún estilo particular dentro de los comentarios. La longitud de los comentarios está limitada al tamaño máximo de 32.000 caracteres por línea.
 
 Existen dos tipos de comentarios: `//comment` (comentario de una línea) y `/*comment*/`(comentarios en línea o bloques de comentarios multilínea).
 
