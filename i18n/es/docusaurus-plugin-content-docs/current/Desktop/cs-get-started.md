@@ -4,17 +4,17 @@ title: Comencemos
 slug: /Desktop/clent-server-getting-started
 ---
 
-This tutorial quickly shows how to build and use a client/server desktop application with 4D Server, using:
+Este tutorial explica de forma rápida cómo crear y utilizar una aplicación de escritorio de tipo cliente/servidor con 4D Server, utilizando:
 
-- the [**project** architecture](../Project/architecture.md) (`.4DProject`);
-- [**ORDA** technology](../ORDA/overview.md) (`ds`, dataclasses, entities, entity selections, data model classes) to access data;
-- forms with [**list box**](../FormObjects/listbox_overview.md) bound to an entity selection.
+- la [**arquitectura proyecto**](../Project/architecture.md) (`.4DProject`);
+- la [tecnología **ORDA**](../ORDA/overview.md) (`ds`, clases de datos, entidades, selecciones de entidades, clases del modelo de datos) para acceder a los datos;
+- formularios con un [**list box**](../FormObjects/listbox_overview.md) vinculado a la selección de una entidad.
 
-You will create a server project directly from 4D Server, connect to it, define a table, enter and query data with ORDA, create a menu and a form, then work with several users and see how 4D Server handles concurrent access.
+Usted creará un proyecto de servidor directamente desde el servidor 4D, conectarse a él, definir una tabla, introducir y consultar datos con ORDA, crear un menú y un formulario, luego trabajar con varios usuarios y ver cómo el servidor 4D maneja el acceso simultáneo.
 
 ## Verificación de la instalación
 
-You need at least:
+Necesita al menos:
 
 - one machine with **4D Server**, **4D** and a web browser installed;
 - a second machine with **4D** installed and TCP/IP configured (optional for most of the tutorial, required for section "Working concurrently with several 4D clients").
@@ -51,7 +51,7 @@ A project opened by 4D Server can be accessed by a 4D client in three ways:
 | ---------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | **4D on the same machine as 4D Server**        | This tutorial, solo development in deployment context | Read/write (development mode is automatically activated)                                    |
 | **Remote 4D, standard**                        | Application testing                                   | Read-only (receives the `.4dz` version of the project)                                      |
-| **Remote 4D with "Activate development mode"** | Team development                                      | Read/write; the project folder must be shared on the network and reachable from the clients |
+| **Remote 4D with "Activate development mode"** | Desarrollo del equipo                                 | Read/write; the project folder must be shared on the network and reachable from the clients |
 
 For this tutorial, **connect 4D on the same machine as the server**:
 
@@ -61,7 +61,7 @@ For this tutorial, **connect 4D on the same machine as the server**:
 
 The project opens in the Design mode. Since [4D and 4D Server run on the same machine](./cs-connect.md#using-4d-and-4d-server-on-the-same-machine), you can modify the project files.
 
-### Server activity
+### Actividad del servidor
 
 In the 4D Server administration window, the number of connected users is now one (1), and new processes appear (the main process and the design process). You can filter the list with the **User processes**, **4D processes**, **Spare processes** buttons and the filter area.
 
@@ -214,7 +214,7 @@ Function add()
 	This.search()
 ```
 
-### The "List" form
+### El formulario "List"
 
 1. Create a project form named **List** (**File > New > Form...**), with no table.
 2. In the form properties, set **Form Class** to `EmployeeList`: 4D automatically instantiates the class when the form is opened and exposes its properties and functions through `Form`.
@@ -239,7 +239,7 @@ El formulario se ve así:
 
 Since `Form.employees` is an entity selection, the list box is refreshed as soon as a function assigns a new selection to this property.
 
-### The "Entry" form
+### El formulario "Entry"
 
 1. Create a project form named **Entry**.
 2. Add four input fields bound to `Form.employee.LastName`, `Form.employee.FirstName`, `Form.employee.Salary` and `Form.employee.Department` along with their labels.
