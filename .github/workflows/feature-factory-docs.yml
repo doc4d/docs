@@ -1,0 +1,196 @@
+name: Feature Factory docs
+run-name: "Feature Factory docs · ${{ inputs.feature }}"
+
+# A GitHub Actions docs session of the Feature Factory (4d/feature-factory, lrspecs §11.8.4, worker-specs.md W15):
+# the Feature Factory worker (ff-worker) runs in this job for one feature, and the Feature Factory server runs that
+# feature's doc runs, translations, screenshot placement and documentation site builds on it, instead of on the
+# server. The server hands the doc branch through feature-factory/docs/<branch> of this repository and takes the
+# commits back the same way; it checks them and opens the pull request itself. The job ends when the server says
+# the feature has nothing more to run (success), or when the server stays out of reach for 15 min.
+#
+# Started by the Feature Factory server only (workflow_dispatch, with its GitHub token): not by hand.
+# This file is kept in 4d/feature-factory (deploy/github-actions/feature-factory-docs.yml); add it to
+# .github/workflows of the docs repository (doc4d/docs). Settings → 4D documentation names it.
+#
+# What it needs:
+#   id-token: write   the job proves to the server which repository, workflow and run it is (GitHub OIDC): no
+#                     secret of the server is stored here, and the Claude Code key comes with each task.
+#   contents: write   the worker pushes the scratch branch feature-factory/docs/<branch> with this job's
+#                     GITHUB_TOKEN (outside the */* branches the docs CI builds).
+#   The runner reaches the server's URL over HTTPS (Settings → GitHub Actions → Server URL for the jobs).
+#   Windows or macOS: the worker has no Linux build.
+
+on:
+  workflow_dispatch:
+    inputs:
+      session:
+        description: 'Session id (from the Feature Factory server)'
+        required: true
+        type: string
+      server:
+        description: 'The Feature Factory server URL'
+        required: true
+        type: string
+      runs_on:
+        description: 'runs-on of the job (JSON: a label, a list of labels, or {group, labels})'
+        required: true
+        type: string
+      feature:
+        description: 'The feature (F-123)'
+        required: false
+        type: string
+      server_ca:
+        description: "The server's own root certificate (DER, base64), when its HTTPS certificate isn't from a public authority"
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+
+# One job per session.
+concurrency:
+  group: feature-factory-docs-${{ inputs.session }}
+
+jobs:
+  # The runner asked for is one this repository allows (as in the 4D repository's workflow, security review
+  # W10). The repository variable FF_ALLOWED_RUNS_ON lists the allowed values, one JSON value a line; without
+  # it, only "windows-latest" and "macos-latest".
+  check:
+    name: Check the runner
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: The runner asked for is allowed
+        env:
+          RUNS_ON: ${{ inputs.runs_on }}
+          ALLOWED: ${{ vars.FF_ALLOWED_RUNS_ON }}
+        run: |
+          set -euo pipefail
+          want=$(jq -cn --argjson v "$RUNS_ON" '$v' 2>/dev/null) || { echo "runs_on isn't JSON." >&2; exit 1; }
+          allowed="${ALLOWED:-}"
+          [[ -n "${allowed//[[:space:]]/}" ]] || allowed=$'"windows-latest"\n"macos-latest"'
+          while IFS= read -r line; do
+            [[ -z "${line//[[:space:]]/}" ]] && continue
+            if [[ "$(jq -cn --argjson v "$line" '$v' 2>/dev/null)" == "$want" ]]; then exit 0; fi
+          done <<< "$allowed"
+          echo "runs_on $want isn't allowed here: add it to the repository variable FF_ALLOWED_RUNS_ON (one JSON value a line)." >&2
+          exit 1
+
+  session:
+    name: Docs session
+    needs: check
+    runs-on: ${{ fromJSON(inputs.runs_on) }}
+    timeout-minutes: 360
+    env:
+      FF_SERVER: ${{ inputs.server }}
+      FF_SESSION: ${{ inputs.session }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check the inputs
+        run: |
+          [[ "$FF_SESSION" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::The session id isn't one"; exit 1; }
+          [[ "$FF_SERVER" =~ ^https://[A-Za-z0-9.:/_-]+$ ]] || { echo "::error::The server URL must be https"; exit 1; }
+          [[ "$RUNNER_OS" == Windows || "$RUNNER_OS" == macOS ]] || { echo "::error::The worker runs on Windows or macOS, not $RUNNER_OS"; exit 1; }
+
+      - name: Trust the server's certificate
+        if: inputs.server_ca != ''
+        env:
+          SERVER_CA: ${{ inputs.server_ca }}
+        run: |
+          set -euo pipefail
+          [[ "$SERVER_CA" =~ ^[A-Za-z0-9+/]+=*$ ]] || { echo "::error::The server certificate isn't base64"; exit 1; }
+          ca="$RUNNER_TEMP/ff-server-ca.pem"
+          { echo "-----BEGIN CERTIFICATE-----"; fold -w 64 <<< "$SERVER_CA"; echo "-----END CERTIFICATE-----"; } > "$ca"
+          echo "FF_SERVER_CA=$ca" >> "$GITHUB_ENV"
+          echo "NODE_EXTRA_CA_CERTS=$ca" >> "$GITHUB_ENV"
+
+      - name: Git settings
+        run: |
+          git config --global core.longpaths true
+          git config --global user.name "Feature Factory"
+          git config --global user.email "feature-factory@users.noreply.github.com"
+
+      # Full history: the worker fetches the scratch branch and builds any commit of it.
+      - name: Checkout the docs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ff-docs
+          fetch-depth: 0
+          # No token left in ff-docs/.git/config, which the session reads (security review W6).
+          persist-credentials: false
+
+      # Node.js 22, as the docs' own CI: the site builds use it (the worker finds `node` on the PATH).
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            powershell -NoProfile -Command "irm https://claude.ai/install.ps1 | iex"
+            cygpath -w "$USERPROFILE/.local/bin" >> "$GITHUB_PATH"
+          else
+            curl -fsSL https://claude.ai/install.sh | bash
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Claim the session
+        id: claim
+        run: |
+          set -euo pipefail
+          oidc=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$(jq -rn --arg a "$FF_SERVER" '$a|@uri')" | jq -r .value)
+          echo "::add-mask::$oidc"
+          ca=(); if [[ -n "${FF_SERVER_CA:-}" ]]; then ca=(--cacert "$FF_SERVER_CA" --ssl-revoke-best-effort); fi
+          answer=$(jq -n --arg s "$FF_SESSION" --arg t "$oidc" '{session: $s, token: $t}' \
+            | curl -fsS ${ca[@]+"${ca[@]}"} -X POST -H "Content-Type: application/json" --data-binary @- "$FF_SERVER/api/workers/actions/claim")
+          token=$(jq -r .token <<< "$answer")
+          worker=$(jq -r .workerId <<< "$answer")
+          name=$(jq -r .name <<< "$answer" | tr -d '\000-\037\177"$`\\')
+          [[ "$token" =~ ^[A-Za-z0-9_-]{20,200}$ ]] || { echo "The server's answer holds no valid token." >&2; exit 1; }
+          [[ "$worker" =~ ^gha-[0-9a-f]{10}$ ]] || { echo "The server's answer holds no valid worker id." >&2; exit 1; }
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+          echo "worker=$worker" >> "$GITHUB_OUTPUT"
+          echo "name=${name:0:200}" >> "$GITHUB_OUTPUT"
+
+      - name: Download the worker
+        env:
+          FF_WORKER_TOKEN: ${{ steps.claim.outputs.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Windows ]]; then os=windows-x64; exe=ff-worker.exe
+          elif [[ "$(uname -m)" == arm64 ]]; then os=macos-arm64; exe=ff-worker
+          else os=macos-x64; exe=ff-worker; fi
+          mkdir -p "$RUNNER_TEMP/ff-worker"
+          ca=(); if [[ -n "${FF_SERVER_CA:-}" ]]; then ca=(--cacert "$FF_SERVER_CA" --ssl-revoke-best-effort); fi
+          curl -fsS ${ca[@]+"${ca[@]}"} -H "Authorization: Worker $FF_WORKER_TOKEN" -o "$RUNNER_TEMP/ff-worker/$exe" "$FF_SERVER/api/workers/download/$os"
+          sum=$(curl -fsS ${ca[@]+"${ca[@]}"} -H "Authorization: Worker $FF_WORKER_TOKEN" "$FF_SERVER/api/workers/download/$os/sha256")
+          if command -v sha256sum >/dev/null; then check="sha256sum -c -"; else check="shasum -a 256 -c -"; fi
+          echo "$sum  $RUNNER_TEMP/ff-worker/$exe" | $check
+          chmod +x "$RUNNER_TEMP/ff-worker/$exe"
+          echo "FF_WORKER_EXE=$RUNNER_TEMP/ff-worker/$exe" >> "$GITHUB_ENV"
+
+      # Runs until the server ends the session (exit 0). The worker takes its token and the git credentials
+      # out of its environment at start: claude and the site build never see them (security review W6). Its
+      # own git calls use them: the scratch branch pushed to this repository with this job's token.
+      - name: Run the session
+        env:
+          FF_WORKER_TOKEN: ${{ steps.claim.outputs.token }}
+          FF_WORKER_ID: ${{ steps.claim.outputs.worker }}
+          FF_WORKER_NAME: ${{ steps.claim.outputs.name }}
+          FF_WORKER_HOME: ${{ runner.temp }}/ff-worker/home
+          FF_GIT_AUTH: |
+            https://github.com/${{ github.repository }} ${{ github.token }}
+        run: |
+          "$FF_WORKER_EXE" actions --server "$FF_SERVER" --worker-id "$FF_WORKER_ID" \
+            --name "$FF_WORKER_NAME" --docs "$GITHUB_WORKSPACE/ff-docs"
+
+      - name: Worker log
+        if: always()
+        run: cat "$RUNNER_TEMP/ff-worker/home/logs/worker.log" 2>/dev/null || true
