@@ -1,6 +1,6 @@
 ---
 id: quotas
-title: Quotas & Usage
+title: Cuotas y uso
 ---
 
 Las aplicaciones web pueden recibir solicitudes de muchos clientes diferentes, lo que genera distintos niveles de tráfico y consumo de recursos. Sin los límites adecuados, una actividad excesiva por parte de uno o varios clientes puede afectar al rendimiento y a la disponibilidad del servidor web.
@@ -133,7 +133,7 @@ Las cuotas configuradas para el servidor web de un componente solo se aplican a 
 
 El archivo de configuración [**HTTPQuotas.json**](#using-an-httpquotasjson-file) solo se aplica al servidor web anfitrión. Los servidores web de los componentes deben configurarse con la propiedad [`.quotas`](../API/WebServerClass.md#quotas) del servidor web y/o la propiedad [`.quotas`](../API/SessionClass.md#quotas) de la sesión.
 
-## Web usage
+## Uso web
 
 Usage measures are the basis for [defining your quotas](#defining-quotas-from-web-usage): they show the volumes and peaks actually reached by your web server, so that quotas can be set above normal activity and below the level that would overload the server.
 
@@ -164,7 +164,7 @@ Call the [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function to
 var $usage:=WEB Server.getUsage()
 ```
 
-### WebUsage object
+### Objeto WebUsage
 
 The `WebUsage` object covers the **last 30 days**. It contains a `serverUsage` collection of 30 *day* objects, each of them containing an `hours` collection of 24 *hour* objects.
 
@@ -313,7 +313,7 @@ Only 2 days out of 30 are represented.
 
 Usage measures over the last 30 days let you analyze traffic volumes and peaks (per hour, per minute, per session) and therefore set quotas more precisely. Each usage value helps you set a quota:
 
-| Web usage                   | Cuota relacionada                                                                                                                                                                |
+| Uso web                     | Cuota relacionada                                                                                                                                                                |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `in.bytes`                  | [`inBytesPerHour`](../API/QuotaManagerClass.md#inbytesperhour)                                                                                                                   |
 | `in.peakMinuteBytes`        | [`inBytesPerMin`](../API/QuotaManagerClass.md#inbytespermin)                                                                                                                     |
