@@ -31,7 +31,7 @@ Al validar el diálogo **Guardar**, 4D cierra el proyecto actual (si lo hay), cr
 
 A continuación, puede empezar a desarrollar su proyecto.
 
-## Saving changes
+## Guardar los cambios
 
 During a working session in the [development (Design) environment](../Project/overview.md#development), a project is automatically saved or reloaded when 4D detects that a source file has been added, modified, or deleted. It is the case when a file was directly edited from the 4D IDE, or after the 4D application window moves to the foreground or background.
 
