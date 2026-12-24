@@ -114,12 +114,15 @@ jobs:
           git config --global user.name "Feature Factory"
           git config --global user.email "feature-factory@users.noreply.github.com"
 
-      # Full history: the worker fetches the scratch branch and builds any commit of it.
+      # Every commit (the worker fetches the scratch branch and builds any commit of it), but file contents only
+      # for main's files: the repository's history is tens of GB. An older file's contents come when git needs
+      # them (the repository is public: no token needed).
       - name: Checkout the docs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ff-docs
           fetch-depth: 0
+          filter: blob:none
           # No token left in ff-docs/.git/config, which the session reads (security review W6).
           persist-credentials: false
 
