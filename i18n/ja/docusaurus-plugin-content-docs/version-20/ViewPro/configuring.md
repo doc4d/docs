@@ -122,11 +122,11 @@ title: 4D View Pro エリアの設定
 
 ## セルフォーマット
 
-フォーマットパターン (表示形式) を定義することで、4D View Pro ドキュメントのコンテンツを想定通りに表示することができます。 Formats can be set using the selected 4D View Pro [interface](#selecting-a-user-interface), or using the [VP SET VALUE](method-list.md#vp-set-value) or [VP SET NUM VALUE](method-list.md#vp-set-num-value) methods.
+フォーマットパターン (表示形式) を定義することで、4D View Pro ドキュメントのコンテンツを想定通りに表示することができます。フォーマットは、選択された 4D View Pro の [インターフェース](#ユーザーインターフェースの選択) を使用するか、[VP SET VALUE](method-list.md#vp-set-value) または [VP SET NUM VALUE](method-list.md#vp-set-num-value) メソッドを使用して設定します。
 
 4D View Pro には数値、日付、時間、そしてテキスト用のビルトインのフォーマットがありますが、カスタムパターンを作成することで、特殊文字やコードを使ったフォーマットでセルのコンテンツを表示することができます。
 
-For example, when using the [VP SET VALUE](method-list.md#vp-set-value) or [VP SET NUM VALUE](method-list.md#vp-set-num-value) methods to enter amounts in an invoice, you may want the currency symbols ($, €, ¥, etc.) (つまり金額が $5.00 だろうと $5,000.00 だろうと) 通貨記号 ($, €, ¥, など)を同じ位置に整列させたい場合があるかもしれません。この場合、フォーマット文字を使用してパターン *($\* #,##0.00)* を指定することで、以下のように表示させることができます:
+たとえば、請求書において [VP SET VALUE](method-list.md#vp-set-value) あるいは [VP SET NUM VALUE](method-list.md#vp-set-num-value) メソッドを使用して金額を入力している場合、数値の桁数とは関係なく(つまり金額が $5.00 だろうと $5,000.00 だろうと) 通貨記号 ($, €, ¥, など)を同じ位置に整列させたい場合があるかもしれません。この場合、フォーマット文字を使用してパターン *($\* #,##0.00)* を指定することで、以下のように表示させることができます:
 
 ![](../assets/en/ViewPro/apx_vpCellFormat1.PNG)
 
@@ -361,13 +361,7 @@ VP SET VALUE(VP Cell("ViewProArea";3;9);New object("value";!2024-12-18!);"time";
 
 - `kind` プロパティで用紙サイズを設定する場合、以下のいずれかを使用することができます:
   - [ SpreadJS のフォーマットリスト](https://www.grapecity.com/spreadjs/docs/latest/online/SpreadJS~GC.Spread.Sheets.Print.PaperKind.html) のフォーマット
-  - [`PRINT OPTION VALUES`](https://doc.4d.com/4dv19/help/command/ja/page785.html) コマンドで返されるフォーマット。
-    [`PRINT OPTION VALUES`](https://doc.4d.com/4dv19/help/command/ja/page785.html) コマンドで返されるフォーマット。
-    この場合、[`VP Get print info`](./commands/vp-get-print-info.md) は対応するフォーマットを高さと幅とともに返します。
-    [`PRINT OPTION VALUES`](https://doc.4d.com/4dv19/help/command/ja/page785.html) コマンドで返されるフォーマット。
-    この場合、[`VP Get print info`](./commands/vp-get-print-info.md) は対応するフォーマットを高さと幅とともに返します。
-    [`PRINT OPTION VALUES`](https://doc.4d.com/4dv19/help/command/ja/page785.html) コマンドで返されるフォーマット。
-    この場合、[`VP Get print info`](./commands/vp-get-print-info.md) は対応するフォーマットを高さと幅とともに返します。この場合、[`VP Get print info`](./method-list.md#vp-get-print-info) は対応するフォーマットを高さと幅とともに返します。
+  - [`PRINT OPTION VALUES`](https://doc.4d.com/4dv19/help/command/ja/page785.html) コマンドで返されるフォーマット。この場合、[`VP Get print info`](./method-list.md#vp-get-print-info) は対応するフォーマットを高さと幅とともに返します。
 
 ### スケール
 
@@ -490,7 +484,7 @@ VP SET DEFAULT STYLE("myDoc";$style)
 
 ## 4D View Pro オブジェクト
 
-4D View Pro [オブジェクト](Concepts/dt_object.md) はスプレッドシートの中身をすべて保存します。このオブジェクトは 4D View Pro によって自動的に管理されます。 You can set or get this object using the [VP IMPORT FROM OBJECT](method-list.md#vp-import-from-object) or [VP Export to object](method-list.md#vp-export-to-object) methods.
+4D View Pro [オブジェクト](Concepts/dt_object.md) はスプレッドシートの中身をすべて保存します。このオブジェクトは 4D View Pro によって自動的に管理されます。 [VP IMPORT FROM OBJECT](method-list.md#vp-import-from-object) および [VP Export to object](method-list.md#vp-export-to-object) メソッドによって、このオブジェクトを設定したり取得したりできます。
 
 このオブジェクトには次のプロパティが含まれます:
 
@@ -510,12 +504,12 @@ The 4D View Pro フォームオブジェクト変数は、4D View Pro フォー�
 
 このオブジェクトには次のプロパティが含まれます:
 
-| プロパティ                                  | 値の型        | 説明                                                                                                                                                                                                                                                                                                                         |
-| -------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ViewPro.area           | Text       | 4D View Pro エリア名                                                                                                                                                                                                                                                                                                           |
-| ViewPro.callbacks      | Object     | インポートやエクスポートなど、コールバックを必要とするコマンドが使用するための一時的な情報を保存します。                                                                                                                                                                                                                                                                       |
-| ViewPro.commandBuffers | Collection | Stores sequentially the commands called by the method and executes them as a batch (rather than individually) upon exiting the method, or if a command returns a value or the [VP FLUSH COMMANDS](method-list.md#vp-flush-commands) is called. この機構によって、送信されるリクエスト数が抑えられ、パフォーマンスが向上します。 |
-| ViewPro.events         | Object     | [イベント](Events/overview.md) リスト。                                                                                                                                                                                                                                                                                            |
-| ViewPro.formulaBar     | Boolean    | フォーミュラバーが表示されているかどうかを示します。 "toolbar" インターフェースにおいてのみ利用可能です。                                                                                                                                                                                                                                                                 |
-| ViewPro.inited         | Boolean    | 4D View Pro エリアが初期化されたかどうかを示します([On VP Ready](Events/onVpReady.md) 参照)。                                                                                                                                                                                                                                 |
-| ViewPro.interface      | Text       | ユーザーインターフェースのタイプを指定します: "ribbon"、"toolbar"、"none"。                                                                                                                                                                                                                                                         |
+| プロパティ                                  | 値の型        | 説明                                                                                                                                                                                                                 |
+| -------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ViewPro.area           | Text       | 4D View Pro エリア名                                                                                                                                                                                                   |
+| ViewPro.callbacks      | Object     | インポートやエクスポートなど、コールバックを必要とするコマンドが使用するための一時的な情報を保存します。                                                                                                                                                               |
+| ViewPro.commandBuffers | Collection | メソッドによって呼び出されるコマンドを順番に保存し、メソッド終了時、あるいはメソッドが値を返した時、あるいは [VP FLUSH COMMANDS](method-list.md#vp-flush-commands) が呼び出された時に、それらのメソッドを (個別にではなく) バッチとして実行します。この機構によって、送信されるリクエスト数が抑えられ、パフォーマンスが向上します。 |
+| ViewPro.events         | Object     | [イベント](Events/overview.md) リスト。                                                                                                                                                                                    |
+| ViewPro.formulaBar     | Boolean    | フォーミュラバーが表示されているかどうかを示します。 "toolbar" インターフェースにおいてのみ利用可能です。                                                                                                                                                         |
+| ViewPro.inited         | Boolean    | 4D View Pro エリアが初期化されたかどうかを示します([On VP Ready](Events/onVpReady.md) 参照)。                                                                                                                         |
+| ViewPro.interface      | Text       | ユーザーインターフェースのタイプを指定します: "ribbon"、"toolbar"、"none"。                                                                                                                                                 |
