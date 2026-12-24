@@ -12,6 +12,12 @@ esta funcionalidad le permite:
 - ejecutar pruebas
   automáticas para sus aplicaciones.
 
+:::tip Entrada de blog relacionada
+
+[A Tool for 4D Code Execution in CLI](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/)
+
+:::
+
 ## Información básica
 
 Puede ejecutar
@@ -39,7 +45,7 @@ Sintaxis:
 <applicationPath> [--version] [--help] [--project] [<projectPath | packagePath | 4dlinkPath> [--data <dataPath>]]
 [--opening-mode interpreted | compiled] [--create-data] [--user-param <user string>] [--headless] [--dataless]  
 [--webadmin-settings-file] [--webadmin-access-key] [--webadmin-auto-start] [--webadmin-store-settings]  
-[--utility] [--skip-onstartup] [--startup-method <methodName string>]
+[--utility] [--skip-onstartup] [--startup-method <methodName string>] [--rewrite-code withTokens | withoutTokens]
 ```
 
 | Argumento                   | Valor                                                                                        | Descripción                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -61,6 +67,7 @@ Sintaxis:
 | `--utility`                 |                                                                                              | \|&#xA;\|</code>--utility<code>\|                                                      \| Sólo disponible con 4D Server. Sólo disponible con 4D Server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `--skip-onstartup`          |                                                                                              | Lanza el proyecto sin ejecutar ningún método "automático", incluyendo los métodos base `On Startup` y `On Exit`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `--startup-method`          | Nombre del método proyecto (cadena)                                       | Método proyecto a ejecutar inmediatamente después del método base `On Startup` (si no se omite con `--skip-onstartup`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `--rewrite-code`            | withTokens &#124; withoutTokens                                          | Only available with 4D Server and [tool4d](#tool4d) (refused by single-user 4D). Sets the [writing format](../settings/general.md#format) of the project's source files and rewrites all of them in this format, then quits. Requires the `--project` argument. See [Rewriting project source files](#rewriting-project-source-files).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 (\*) Algunos diálogos se muestran antes de abrir la base de datos, por lo que es imposible escribir en el [archivo de registro de diagnóstico](Debugging/debugLogFiles.md#4ddiagnosticlogtxt) (alerta de licencia, diálogo de conversión, selección de bases de datos, selección de archivos de datos). En este caso, se
 lanza un mensaje de error tanto en el flujo stderr como en el registro de eventos sistema,
@@ -256,9 +263,33 @@ no se inician.
 
 :::
 
-:::tip Ver también
+## Rewriting project source files
 
-Ver [esta publicación de blog](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/) para ejemplos de cómo utilizar tool4d y 4D Server en modo utilitario.
+You can use the `--rewrite-code` argument with **4D Server** or **[tool4d](#tool4d)** to rewrite all the source files of an interpreted project with or without [tokens](../Concepts/methods.md#language-tokens), without opening the Structure Settings. This is the command line equivalent of the [**Rewrite all source files**](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation) option, and is particularly useful in scripted workflows (CI/CD, version upgrade...).
+
+When this argument is passed:
+
+- the application runs in headless mode: no window is displayed, and no 4D Client can connect. With 4D Server, the [utility mode](#4d-server-in-utility-mode) is implicitly enabled.
+- the project is opened in interpreted mode, without data file. No code is executed (`--skip-onstartup` is implied): neither `On Startup` nor `On Exit` database methods are called.
+- the application quits automatically with the following exit code:
+
+| Código de salida | Descripción                                                                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0                | All source files were processed without error                                                                                                                        |
+| 1                | At least one source file could not be processed                                                                                                                      |
+| 2                | Invalid arguments (missing `--project`, value other than `withTokens` or `withoutTokens`, project not found, binary database or compiled project) |
+
+Ejemplos:
+
+```bash
+"C:\Program Files\4D Server\4D Server.exe" --project "C:\Projects\MyProject\Project\MyProject.4DProject" --rewrite-code withoutTokens
+
+tool4d --project ~/Documents/MyProject/Project/MyProject.4DProject --rewrite-code withTokens
+```
+
+:::tip Entrada de blog relacionada
+
+[Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
 
 :::
 
