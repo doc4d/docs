@@ -29,7 +29,7 @@ title: 一般ページ
 
 このオプションをチェックすると、コンパイル時にシンタックスファイル (JSON形式) が自動作成されます。[コンパイル済みコンポーネントのコード補完](../Extensions/develop-components.md#コンパイル済みコンポーネントのコード補完) 参照。
 
-## Code writing
+## コードの書き方
 
 This area allows you to define the format used to write the [source files](../Project/architecture.md#sources) of your project (classes, project methods, form methods, object methods, database methods, triggers and formulas stored in the [form files](../FormEditor/form.md)); optionally, you can rewrite all the existing source files in this format.
 
@@ -50,7 +50,7 @@ The selected value is stored in the `tokenizedText` key of the [`.4DProject` fil
 
 Changing the format using this option only affects files that are saved afterwards: existing source files are left untouched until they are saved again, unless you ask for a rewrite by checking the **Rewrite all source files** option (see below).
 
-### Rewrite all source files at settings dialog validation
+### 設定ダイアログ確定時に全てのソースファイルを書き換える
 
 :::note
 
