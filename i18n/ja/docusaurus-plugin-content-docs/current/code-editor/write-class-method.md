@@ -390,7 +390,7 @@ Windows では、日本語や中国語を入力するために IME (Input Method
 
 > 使いやすさの観点から、**定数**、**変数 (ローカルあるいはインタープロセス) およびオブジェクト属性**、**テーブル**、**プロトタイプ** に関するリストの自動表示を無効にできます。これらのオプションは **環境設定** の **メソッド** ＞ **オプション** にあります。
 
-When a suggested class function or class constructor is documented with a [comment block above its declaration](../Concepts/comments.md#comments-for-syntax-description), its description and parameter comments are displayed with its signature in the suggestion details.
+サジェストされたクラス関数またはクラスコンストラクターの[宣言の上のコメントブロック](../Concepts/comments.md#シンタックス詳細のコメント) にドキュメントがあった場合、その詳細および引数コメントがサジェスチョンの詳細内に署名とともに表示されます。
 
 #### オブジェクトのプロパティ名
 
@@ -540,28 +540,28 @@ When a suggested class function or class constructor is documented with a [comme
 
 - また、 **専用のドキュメントファイル** を `<MethodName>.md` という名前で `<package>/documentation` フォルダーに作成することも可能です。[コードエディターでドキュメンテーションを表示する](../Project/documentation.md#コードエディターでドキュメンテーションを表示する) を参照ください。
 
-- **Class function and class constructor comments**: When you call a class function or a class constructor (`cs.MyClass.new()`), the help tip and the signature help display its signature along with the [comment block written right above its declaration](../Concepts/comments.md#comments-for-syntax-description). This applies to project classes, shared and singleton classes, and component classes, and works the same in VS Code.
+- **クラス関数およびクラスコンストラクターコメント**: クラス関数またはクラスコンストラクター(`cs.MyClass.new()`) を呼び出したとき、ヘルプTip と署名ヘルプは、その署名とともに[宣言のすぐ上に書かれたコメントブロック](../Concepts/comments.md#シンタックス詳細のコメント)を表示します。これはプロジェクトクラス、共有およびシングルトンクラス、およびコンポーネントクラスに対して適用され、VS Code でも同じように動作します。
 
-  - The text is displayed as plain text: Markdown markers are shown as written.
-  - Only the saved code is used: an edited comment is displayed once the class is saved.
-  - If there is no comment block right above the declaration (for example, if a blank line separates them), only the signature is displayed.
+  - このテキストは標準テキストとして表示されます: マークダウンマーカーは記入された通りに表示されます。
+  - 保存されたコードのみが使用されます: 編集されたコメントは、そのクラスが保存されれば表示されるようになります。
+  - 宣言のすぐ上にコメントブロックがない場合(例えばコメントとの間に空白行があるなど)には、署名のみが表示されます。
 
-  For example, with the following class function:
+  例えば、以下のようなクラス関数がある場合:
 
   ```4d
   // Class: Invoice
 
-  // Returns the price with taxes
-  // $rate: tax rate to apply (20 for 20%)
+  // 税込価格を返す
+  // $rate: 適用する税率 (20 は 20%を意味)
   Function priceWithTaxes($rate : Real) : Real
   	return This.price*(1+($rate/100))
   ```
 
-  typing `$invoice.priceWithTaxes(` displays "Returns the price with taxes" and "$rate: tax rate to apply (20 for 20%)" below the signature.
+  `$invoice.priceWithTaxes(` と入力すると、署名の下に"税込価格を返す" および "$rate: 適用する税率 (20 は 20%を意味)" と表示されます。
 
 ## コメント/アンコメント
 
-The 4D language supports [comments](../Concepts/comments.md), which are inactive lines of code. コードエディターは、コメントに特定のスタイルを適用しません。コメントの長さは、各行につき最大32,000文字までです。
+4Dランゲージは [コメント](../Concepts/comments.md) をサポートしています。コメントとは、コード内の実行されない行のことです。コードエディターは、コメントに特定のスタイルを適用しません。コメントの長さは、各行につき最大32,000文字までです。
 
 コメントの書き方は 2通りあります: `//コメント` (単一行のコメント) と `/*コメント*/` (インラインコメントや複数行のコメントブロック)。
 
