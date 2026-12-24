@@ -372,7 +372,7 @@ L'[action vide](../Desktop-legacy/standard-actions.md#-empty-string) laisse le c
 
 #### Actions standard de 4D Write Pro
 
-[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)
+[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)
 
 ## Propriétés prises en charge
 
