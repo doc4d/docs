@@ -112,7 +112,7 @@ BASICモードと同様に、ユーザーは接続時に自分の名前とパス
 
 ```
 
-Alternatively, you can use the [named parameters](Concepts/parameters.md) syntax:
+あるいは、[名前付き引数](Concepts/parameters.md) シンタックスを利用することもできます:
 
 ```4d
 // On Web Authentication データベースメソッド
