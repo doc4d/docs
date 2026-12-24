@@ -422,12 +422,13 @@ $emp2:=$employees.at(-3) //starting from the end, 3rd entity
 
 |Release|Changes|
 |---|---|
+|21 R6|Support of related paths, new *options* parameter|
 |18 R6|Returns undefined if empty entity selection|
 |17|Added|
 
 </details>
 
-<!-- REF #EntitySelectionClass.average().Syntax -->**.average**( *attributePath* : Text ) : Real<!-- END REF -->
+<!-- REF #EntitySelectionClass.average().Syntax -->**.average**( *attributePath* : Text { ; *options* : Integer } ) : Real<!-- END REF -->
 
 
 <!-- REF #EntitySelectionClass.average().Params -->
@@ -436,6 +437,7 @@ $emp2:=$employees.at(-3) //starting from the end, 3rd entity
 |Parameter|Type||Description|
 |---------|--- |:---:|------|
 |attributePath |Text|->|Attribute path to be used for calculation|
+|options |Integer|->|`dk keep duplicates`: count a related entity as many times as it is reached|
 |Result|Real|<-|Arithmetic mean (average) of entity attribute values (Undefined if empty entity selection)|
 </div>
 <!-- END REF -->
@@ -444,21 +446,27 @@ $emp2:=$employees.at(-3) //starting from the end, 3rd entity
 
 The `.average()` function <!-- REF #EntitySelectionClass.average().Summary -->returns the arithmetic mean (average) of all the non-null values of *attributePath* in the entity selection<!-- END REF -->.
 
-Pass in the *attributePath* parameter the attribute path to evaluate.
+Pass in the *attributePath* parameter the attribute path to evaluate. It can be a [related path](../ORDA/entities.md#calculations-on-related-attributes) such as "staff.salary": the average is then calculated on the related entities of all the entities of the entity selection.
 
 Only numerical values are taken into account for the calculation. Note however that, if the *attributePath* of the entity selection contains mixed value types, `.average()` takes all scalar elements into account to calculate the average value.
 
 >Date values are converted to numerical values (seconds) and used to calculate the average.
 
-`.average()` returns **undefined** if the entity selection is empty or *attributePath* does not contain numerical values.
+By default with a related path, each related entity counts once, even if the entity selection contains the same entity several times. In the *options* parameter, you can pass the following constant:
+
+|Constant|Value|Comment|
+|---|---|---|
+|`dk keep duplicates`|1|A related entity counts as many times as it is reached from the entity selection. This option has no effect if *attributePath* is an attribute of the entity selection dataclass.|
+
+`.average()` returns **undefined** if the entity selection is empty or *attributePath* does not contain numerical values. With a related path, it also returns **undefined** if there are no related entities.
 
 An error is returned if:
 
-*	*attributePath* is a related attribute,
-*	*attributePath* designates an attribute that does not exist in the entity selection dataclass.
+*	*attributePath* is a related attribute that is not a [supported path](../ORDA/entities.md#supported-paths),
+*	*attributePath* designates an attribute that does not exist in the entity selection dataclass or, for a related path, in the related dataclass.
 
 
-#### Example
+#### Example 1
 
 We want to obtain a list of employees whose salary is higher than the average salary:
 
@@ -467,6 +475,18 @@ We want to obtain a list of employees whose salary is higher than the average sa
  var $moreThanAv : cs.EmployeeSelection
  $averageSalary:=ds.Employee.all().average("salary")
  $moreThanAv:=ds.Employee.query("salary > :1";$averageSalary)
+```
+
+#### Example 2
+
+You want to get the average salary of the employees of several companies (*staff* is the `relatedEntities` attribute of the Company dataclass):
+
+```4d
+var $companies : cs.CompanySelection
+var $averageSalary : Real
+
+$companies:=ds.Company.query("name = :1"; "A@")
+$averageSalary:=$companies.average("staff.salary") //one value for all the companies
 ```
 
 <!-- END REF -->
@@ -589,11 +609,12 @@ If *entity* and the entity selection do not belong to the same dataclass, an err
 
 |Release|Changes|
 |---|---|
+|21 R6|Support of related paths and relation attributes, new *options* parameter|
 |17|Added|
 
 </details>
 
-<!-- REF #EntitySelectionClass.count().Syntax -->**.count**( *attributePath* : Text ) : Real<!-- END REF -->
+<!-- REF #EntitySelectionClass.count().Syntax -->**.count**( *attributePath* : Text { ; *options* : Integer } ) : Real<!-- END REF -->
 
 
 <!-- REF #EntitySelectionClass.count().Params -->
@@ -602,7 +623,8 @@ If *entity* and the entity selection do not belong to the same dataclass, an err
 |Parameter|Type||Description|
 |---------|--- |:---:|------|
 |attributePath |Text|->|Path of the attribute to be used for calculation|
-|Result|Real|<-|Number of non null *attributePath* values in the entity selection|
+|options |Integer|->|`dk keep duplicates`: count a related entity as many times as it is reached|
+|Result|Real|<-|Number of non null *attributePath* values in the entity selection, or number of related entities if *attributePath* is a relation attribute|
 </div>
 <!-- END REF -->
 
@@ -612,12 +634,25 @@ The `.count()` function <!-- REF #EntitySelectionClass.count().Summary -->return
 
 >Only scalar values are taken into account. Object or collection type values are considered as null values.
 
+In the *attributePath* parameter, you can also pass a path to [related entities](../ORDA/entities.md#calculations-on-related-attributes):
+
+*	a related path such as "staff.salary": `.count()` returns the number of related entities with a non-null value in the attribute,
+*	a `relatedEntities` attribute alone, such as "staff": `.count()` returns the number of related entities, whatever their values.
+
+By default, each related entity counts once, even if the entity selection contains the same entity several times. In the *options* parameter, you can pass the following constant:
+
+|Constant|Value|Comment|
+|---|---|---|
+|`dk keep duplicates`|1|A related entity counts as many times as it is reached from the entity selection. This option has no effect if *attributePath* is an attribute of the entity selection dataclass.|
+
+`.count()` returns 0 if the entity selection is empty or, with a path to related entities, if there are no related entities.
+
 An error is returned if:
 
-*	*attributePath* is a related attribute,
-*	*attributePath* is not found in the entity selection dataclass.
+*	*attributePath* is a related attribute that is not a [supported path](../ORDA/entities.md#supported-paths),
+*	*attributePath* is not found in the entity selection dataclass or, for a related path, in the related dataclass.
 
-#### Example   
+#### Example 1
 
 We want to find out the total number of employees for a company without counting any whose job title has not been specified:
 
@@ -627,6 +662,19 @@ We want to find out the total number of employees for a company without counting
 
  $sel:=ds.Employee.query("employer = :1";"Acme, Inc")
  $count:=$sel.count("jobtitle")
+```
+
+#### Example 2
+
+You want to count the employees of several companies (*staff* is the `relatedEntities` attribute of the Company dataclass):
+
+```4d
+var $companies : cs.CompanySelection
+var $employees; $paidEmployees : Real
+
+$companies:=ds.Company.query("name = :1"; "A@")
+$employees:=$companies.count("staff") //all the related employees
+$paidEmployees:=$companies.count("staff.salary") //related employees with a non-null salary
 ```
 
 <!-- END REF -->
@@ -1395,8 +1443,9 @@ Entity selections always have a `.length` property.
 
 |Release|Changes|
 |---|---|
-|17|Added|
+|21 R6|Support of related paths|
 |18 R6|Returns undefined if empty entity selection|
+|17|Added|
 
 </details>
 
@@ -1419,18 +1468,19 @@ The `.max()` function <!-- REF #EntitySelectionClass.max().Summary -->returns th
 
 If you pass in *attributePath* a path to an object property containing different [types of values](../Concepts/data-types.md), the `.max()` function will return the maximum value within the first scalar type according to the [4D ordering principles](../Concepts/ordering.md).
 
+*attributePath* can be a [related path](../ORDA/entities.md#calculations-on-related-attributes) such as "staff.salary": `.max()` then returns the highest value among the related entities of all the entities of the entity selection.
 
-`.max()` returns **undefined** if the entity selection is empty or *attributePath* is not found in the object attribute.
+`.max()` returns **undefined** if the entity selection is empty or *attributePath* is not found in the object attribute. With a related path, it also returns **undefined** if there are no related entities or if the attribute is null in all of them.
 
 
 An error is returned if:
 
-*	*attributePath* is a related attribute,
-*	*attributePath* designates an attribute that does not exist in the entity selection dataclass.
+*	*attributePath* is a related attribute that is not a [supported path](../ORDA/entities.md#supported-paths),
+*	*attributePath* designates an attribute that does not exist in the entity selection dataclass or, for a related path, in the related dataclass.
 
 
 
-#### Example   
+#### Example 1
 
 We want to find the highest salary among all the female employees:
 
@@ -1439,6 +1489,18 @@ We want to find the highest salary among all the female employees:
  var $maxSalary : Real
  $sel:=ds.Employee.query("gender = :1";"female")
  $maxSalary:=$sel.max("salary")
+```
+
+#### Example 2
+
+You want to find the highest salary among the employees of several companies (*staff* is the `relatedEntities` attribute of the Company dataclass):
+
+```4d
+var $companies : cs.CompanySelection
+var $maxSalary : Variant
+
+$companies:=ds.Company.query("name = :1"; "A@")
+$maxSalary:=$companies.max("staff.salary") //undefined if there is no salary
 ```
 
 <!-- END REF -->
@@ -1451,8 +1513,9 @@ We want to find the highest salary among all the female employees:
 
 |Release|Changes|
 |---|---|
-|17|Added|
+|21 R6|Support of related paths|
 |18 R6|Returns undefined if empty entity selection|
+|17|Added|
 
 
 </details>
@@ -1476,15 +1539,17 @@ The `.min()` function <!-- REF #EntitySelectionClass.min().Summary --> returns t
 
 If you pass in *attributePath* a path to an object property containing different [types of values](../Concepts/data-types.md), the `.min()` function will return the minimum value within the first scalar type according to the [4D ordering principles](../Concepts/ordering.md).
 
-`.min()` returns **undefined** if the entity selection is empty or *attributePath* is not found in the object attribute.
+*attributePath* can be a [related path](../ORDA/entities.md#calculations-on-related-attributes) such as "staff.salary": `.min()` then returns the lowest value among the related entities of all the entities of the entity selection.
+
+`.min()` returns **undefined** if the entity selection is empty or *attributePath* is not found in the object attribute. With a related path, it also returns **undefined** if there are no related entities or if the attribute is null in all of them.
 
 An error is returned if:
 
-*	*attributePath* is a related attribute,
-*	*attributePath* designates an attribute that does not exist in the entity selection dataclass.
+*	*attributePath* is a related attribute that is not a [supported path](../ORDA/entities.md#supported-paths),
+*	*attributePath* designates an attribute that does not exist in the entity selection dataclass or, for a related path, in the related dataclass.
 
 
-#### Example   
+#### Example 1
 
 In this example, we want to find the lowest salary among all the female employees:
 
@@ -1493,6 +1558,18 @@ In this example, we want to find the lowest salary among all the female employee
  var $minSalary : Real
  $sel:=ds.Employee.query("gender = :1";"female")
  $minSalary:=$sel.min("salary")
+```
+
+#### Example 2
+
+You want to find the lowest salary among the employees of several companies (*staff* is the `relatedEntities` attribute of the Company dataclass):
+
+```4d
+var $companies : cs.CompanySelection
+var $minSalary : Variant
+
+$companies:=ds.Company.query("name = :1"; "A@")
+$minSalary:=$companies.min("staff.salary") //null salaries are ignored
 ```
 
 <!-- END REF -->
@@ -2213,15 +2290,12 @@ $slice:=ds.Employee.all().slice(-1;-2) //tries to return entities from index 9 t
 
 |Release|Changes|
 |---|---|
+|21 R6|Support of related paths, new *options* parameter|
 |17|Added|
-
-
-
-
 
 </details>
 
-<!-- REF #EntitySelectionClass.sum().Syntax -->**.sum**( *attributePath* : Text ) : Real<!-- END REF -->
+<!-- REF #EntitySelectionClass.sum().Syntax -->**.sum**( *attributePath* : Text { ; *options* : Integer } ) : Real<!-- END REF -->
 
 
 <!-- REF #EntitySelectionClass.sum().Params -->
@@ -2230,6 +2304,7 @@ $slice:=ds.Employee.all().slice(-1;-2) //tries to return entities from index 9 t
 |Parameter|Type||Description|
 |---------|--- |:---:|------|
 |attributePath |Text|->|Path of the attribute to be used for calculation|
+|options |Integer|->|`dk keep duplicates`: count a related entity as many times as it is reached|
 |Result|Real|<-|Sum of entity selection values|
 </div>
 <!-- END REF -->
@@ -2239,19 +2314,27 @@ $slice:=ds.Employee.all().slice(-1;-2) //tries to return entities from index 9 t
 
 The `.sum()` function <!-- REF #EntitySelectionClass.sum().Summary -->returns the sum for all *attributePath* values in the entity selection<!-- END REF -->.
 
-`.sum()` returns 0 if the entity selection is empty.
+*attributePath* can be a [related path](../ORDA/entities.md#calculations-on-related-attributes) such as "staff.salary": the sum is then calculated on the related entities of all the entities of the entity selection.
+
+By default with a related path, each related entity counts once, even if the entity selection contains the same entity several times. In the *options* parameter, you can pass the following constant:
+
+|Constant|Value|Comment|
+|---|---|---|
+|`dk keep duplicates`|1|A related entity counts as many times as it is reached from the entity selection. This option has no effect if *attributePath* is an attribute of the entity selection dataclass.|
+
+`.sum()` returns 0 if the entity selection is empty. With a related path, it also returns 0 if there are no related entities or if the attribute is null in all of them.
 
 The sum can only be done on values of number type. If the *attributePath* is an object property, only numerical values are taken into account for the calculation (other value types are ignored). In this case, if *attributePath* leads to a property that does not exist in the object or does not contain any numeric values, `.sum()` returns 0.
 
 An error is returned if:
 
 *	*attributePath* is not a numerical or an object attribute,
-*	*attributePath* is a related attribute,
-*	*attributePath* is not found in the entity selection dataclass.
+*	*attributePath* is a related attribute that is not a [supported path](../ORDA/entities.md#supported-paths),
+*	*attributePath* is not found in the entity selection dataclass or, for a related path, in the related dataclass.
 
 
 
-#### Example
+#### Example 1
 
 ```4d
 var $sel : cs.EmployeeSelection
@@ -2259,6 +2342,34 @@ var $sum : Real
 
 $sel:=ds.Employee.query("salary < :1";20000)
 $sum:=$sel.sum("salary")
+```
+
+#### Example 2
+
+You want to get the total of the salaries paid by several companies (*staff* is the `relatedEntities` attribute of the Company dataclass):
+
+```4d
+var $companies : cs.CompanySelection
+var $payroll : Real
+
+$companies:=ds.Company.query("name = :1"; "A@")
+$payroll:=$companies.sum("staff.salary") //one value for all the companies
+```
+
+#### Example 3
+
+An ordered entity selection contains the same company twice. You want its employees to be counted twice:
+
+```4d
+var $companies : cs.CompanySelection
+var $payroll : Real
+
+$companies:=ds.Company.newSelection(dk keep ordered)
+$companies.add(ds.Company.get(1)) //the salaries of this company amount to 80000
+$companies.add(ds.Company.get(1))
+
+$payroll:=$companies.sum("staff.salary") //80000
+$payroll:=$companies.sum("staff.salary"; dk keep duplicates) //160000
 ```
 
 <!-- END REF -->

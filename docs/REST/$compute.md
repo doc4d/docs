@@ -30,6 +30,32 @@ You can use any of the following keywords:
 |max|	Get the maximum value on a numerical attribute or the highest value in an attribute of type String|
 |sum|	Get the sum on a numerical attribute|
 
+### Calculating on related entities
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+You can perform a calculation on an attribute of related entities. Pass a relation attribute of type `relatedEntities`, followed by a storage attribute of the related dataclass. For example, if *staff* is the relation attribute of the Company dataclass that returns its employees:
+
+ `GET  /rest/Company/staff.salary/?$compute=sum`
+
+To get the number of related entities, pass the relation attribute alone. Only the `count` and `$all` keywords are supported in this case:
+
+ `GET  /rest/Company/staff/?$compute=count`
+
+An [exposed alias attribute](../ORDA/ordaClasses.md#aliases-for-calculations-on-related-attributes) can replace the relation attribute or the whole path.
+
+The [supported paths](../ORDA/entities.md#supported-paths) and the [recommended indexes](../ORDA/entities.md#using-indexes) are the same as for the ORDA functions such as [`.sum()`](../API/EntitySelectionClass.md#sum). Other paths to related attributes return an error. Note that:
+
+- each related entity counts only once, even if the request is made on an entity set that contains the same entity several times,
+- [restrict filters](../ORDA/entities.md#restricting-entity-selections) of the related dataclass are applied,
+- the request is refused with an HTTP status 401 if the session does not have the `read` [permission](../ORDA/privileges.md) on the related dataclass or attribute.
+
 
 ## Example  
 
@@ -83,3 +109,35 @@ If you want to perform a calculation on an Object attribute, you can write the f
 Response:
 
 `45`  
+
+If you want to get all the computations for an attribute of related entities, you can write the following. The name of the returned property is the path used in the URL:
+
+ `GET  /rest/Company/staff.salary/?$compute=$all`
+
+**Response**:
+
+```json
+{
+    "staff.salary": {
+        "count": 4,
+        "sum": 335000,
+        "average": 83750,
+        "min": 70000,
+        "max": 99000
+    }
+}
+```
+
+With the relation attribute alone, `$all` only returns the number of related entities:
+
+ `GET  /rest/Company/staff/?$compute=$all`
+
+**Response**:
+
+```json
+{
+    "staff": {
+        "count": 5
+    }
+}
+```
