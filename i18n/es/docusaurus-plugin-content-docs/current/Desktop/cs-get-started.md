@@ -124,7 +124,7 @@ Function importSamples() : Integer
 	$sel:=This.fromCollection($rows)
 	return $sel.length
 ```
-6. Double-click **`EmployeeSelection`** and add the following code below the `Class extends EntitySelection` line:
+6. Haga doble clic en **`EmployeeSelection`** y añada el siguiente código debajo de la línea `Class extends EntitySelection`:
 
 ```4d title="Project\Sources\Classes\EmployeeSelection.4dm"
 Class extends EntitySelection
@@ -133,7 +133,7 @@ Function byDepartment($department : Text) : cs.EmployeeSelection
 	return This.query("Department = :1"; $department).orderBy("LastName")
 ```
 
-7. Double-click **`EmployeeEntity`** and add the following function below the `Class extends Entity` line. It creates a `fullName` [computed attribute](../ORDA/ordaClasses.md#computed-attributes):
+7. Haga doble clic en **`EmployeeEntity`** y añada la siguiente función debajo de la línea `Class extends Entity`. Crea un `fullName` [atributo calculado](../ORDA/ordaClasses.md#computed-attributes):
 
 ```4d title="Project\Sources\Classes\EmployeeEntity.4dm"
 Class extends Entity
@@ -142,11 +142,11 @@ Function get fullName() : Text
 	return This.FirstName+" "+This.LastName
 ```
 
-Once saved, `cs.EmployeeSelection` and `cs.EmployeeEntity` are available objects. The computed attribute `fullName` can be used like any other attribute: `$emp.fullName`.
+Una vez guardado, `cs.EmployeeSelection` y `cs.EmployeeeEntity` son objetos disponibles. El atributo calculado `fullName` se puede utilizar como cualquier otro atributo: `$emp.fullName`.
 
 ## Manipulación de datos con ORDA
 
-With ORDA, you handle data through objects. You can create as many entities and entity selections as you need, at the same time. An entity is modified in memory and explicitly saved with `save()`.
+Con ORDA, se gestionan los datos a través de objetos. You can create as many entities and entity selections as you need, at the same time. An entity is modified in memory and explicitly saved with `save()`.
 
 ### Entrada de entidades
 
