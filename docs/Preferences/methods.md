@@ -59,6 +59,8 @@ The **font** and **font size** menus allows you to select the font name and size
 
 The **Line height** menu allows you to select the space between lines of code, without changing the font size or the width of the lines. The following values are available: `1.0` (default), `1.15`, `1.5`, and `2.0`.
 
+![Line height menu in the Themes tab](../assets/en/Preferences/preferences-themes-line-height.png)
+
 The value is a multiplier of the standard line spacing for the current font and font size: `1.0` is the standard spacing, `2.0` doubles the distance between two lines. The spacing is therefore adjusted automatically when the font size changes.
 
 The line height is applied to the [editing area of the Code Editor](../code-editor/write-class-method.md#editing-area) and to the [Source Code Pane of the debugger](../Debugging/debugger.md#source-code-pane). Printed methods and the code preview in the Explorer always use the standard spacing.

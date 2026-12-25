@@ -64,11 +64,15 @@ You can customize the display of the editing area. Any customization is automati
 
 You can increase the space between lines to make your code easier to read, without adding blank lines or changing the font size. The [line height](../Preferences/methods.md#line-height) is a display setting of the current theme: it does not modify your code.
 
+![Method displayed with line height 1.0](../assets/en/code-editor/code-editor-line-height-1-0.png)
+
 When the line height is greater than `1.0`:
 
 - the extra space is added below the text of each line. Clicking in this space places the cursor on the line above it.
 - backgrounds, highlights (selection, found words, logical blocks, etc.) and [change bars](#change-bars) cover the full height of the line, including the extra space.
 - the spacing remains proportional to the font size when you select **Method > View** > **Bigger Font** or **Smaller Font**.
+
+![Same method with line height 1.5 and selected lines](../assets/en/code-editor/code-editor-line-height-1-5.png)
 
 #### Change bars  
 
