@@ -405,6 +405,8 @@ The Source Code Pane shows the source code of the method or function currently b
 
 This area also allows you to add or remove [**break points**](breakpoints.md).
 
+The code is displayed with the font, font size, and [line height](../Preferences/methods.md#line-height) of the current Code Editor theme.
+
 ### Prototype
 
 The prototype of the currently executed method or function in the Call chain is displayed on the top of the pane:
