@@ -113,7 +113,7 @@ macOS Sierra 以降、Mac のアプリケーションは、複数のウィンド
 :::note 注記
 
 - You can also change this setting for the current project only from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing)
-- この設定は、メソッドが保存されるときにのみ考慮されます。 Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation). 。
+- この設定は、メソッドが保存されるときにのみ考慮されます。プロジェクト内の既存のメソッドは、それらを再保存するか [全てのソースファイルを上書き](../settings/general.md#設定ダイアログ確定時に全てのソースファイルを書き換える) しない限り、そのままの状態で変更されません。。
 
 :::
 
