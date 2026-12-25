@@ -4,31 +4,31 @@ title: Prise en main
 slug: /Desktop/clent-server-getting-started
 ---
 
-This tutorial quickly shows how to build and use a client/server desktop application with 4D Server, using:
+Ce tutoriel explique rapidement comment créer et utiliser une application de bureau client/serveur avec 4D Server, en utilisant :
 
-- the [**project** architecture](../Project/architecture.md) (`.4DProject`);
-- [**ORDA** technology](../ORDA/overview.md) (`ds`, dataclasses, entities, entity selections, data model classes) to access data;
-- forms with [**list box**](../FormObjects/listbox_overview.md) bound to an entity selection.
+- l'[**architecture projet**](../Project/architecture.md) (`.4DProject`) ;
+- la [technologie **ORDA**](../ORDA/overview.md) (`ds`, dataclasses, entités, entity selections, classes de modèle de données) pour accéder aux données ;
+- de formulaires avec [**list box**](../FormObjects/listbox_overview.md) liés à une entity selection.
 
-You will create a server project directly from 4D Server, connect to it, define a table, enter and query data with ORDA, create a menu and a form, then work with several users and see how 4D Server handles concurrent access.
+Vous allez créer un projet serveur directement à partir de 4D Server, vous y connecter, définir une table, saisir et interroger des données avec ORDA, créer un menu et un formulaire, puis travailler avec plusieurs utilisateurs et observer comment 4D Server gère les accès simultanés.
 
-## Checking your installation
+## Vérification de votre installation
 
-You need at least:
+Il vous faut au moins :
 
-- one machine with **4D Server**, **4D** and a web browser installed;
-- a second machine with **4D** installed and TCP/IP configured (optional for most of the tutorial, required for section "Working concurrently with several 4D clients").
-- a 4D developer license to be able to open a 4D structure.
+- une machine sur laquelle sont installés **4D Server**, **4D** et un navigateur Web ;
+- une seconde machine avec **4D** installé et TCP/IP configuré (optionnel pour la plupart du tutoriel, requis pour la section "Travailler simultanément avec plusieurs clients 4D").
+- une licence développeur 4D pour pouvoir ouvrir une structure 4D.
 
-## Creating a blank project on the server
+## Création d'un projet vierge sur le serveur
 
-> Your 4D Server license must be activated. Using 4D in remote mode does not require a license on the client machine: licenses are managed on the 4D Server machine.
+> Votre licence 4D Server doit être activée. L'utilisation de 4D en mode distant ne nécessite pas de licence sur la machine cliente : les licences sont gérées sur la machine 4D Server.
 
-1. Launch **4D Server**. At the very first launch, the activation dialog box is displayed. Afterwards, a blank window is displayed at each startup ([configurable in the application Preferences](../Preferences/general.md#at-startup)).
-2. Choose **File > New > Project...** in 4D Server. A standard save dialog box appears.
-3. Choose a location, type **Employees** as the name, and click **Save**.
+1. Lancez **4D Server**. Lors du tout premier démarrage, la boîte de dialogue d'activation s'affiche. Par la suite, une fenêtre vide s'affiche à chaque démarrage ([paramétrable dans les Préférences de l'application](../Preferences/general.md#at-startup)).
+2. Dans 4D Server, sélectionnez **Fichier > Nouveau > Projet...**. Une boîte de dialogue standard d’ouverture de fichiers apparaît.
+3. Choisissez un emplacement, saisissez **Employees** comme nom, puis cliquez sur **Enregistrer**.
 
-4D Server creates the project folder at the selected location, which contains in particular:
+4D Server crée le dossier du projet à l'emplacement sélectionné, qui contient notamment :
 
 ```
 Employees/
@@ -39,42 +39,42 @@ Employees/
 └── Logs/
 ```
 
-The [4D Server administration window](../ServerWindow/monitor.md) then appears on the **Monitor** page which displays dynamic information about the server. The **Sessions** and **Processes** pages indicate, respectively, the number of connected users (zero for now) and the processes currently running; they are created by the engine and the built-in servers (application, HTTP, SOAP, SQL).
+La [fenêtre d'administration de 4D Server](../ServerWindow/monitor.md) s'affiche alors sur la page **Moniteur**, qui présente des informations dynamiques sur le serveur. Les pages **Sessions** et **Processes** indiquent respectivement le nombre d'utilisateurs connectés (zéro pour l'instant) et les process actuellement en cours d'exécution ; ceux-ci sont créés par le moteur et les serveurs intégrés (application, HTTP, SOAP, SQL).
 
-The project is now available for remote 4D connections. HTTP/REST connections are not enabled by default.
+Le projet est désormais accessible pour des 4D distants. Les connexions HTTP/REST ne sont pas activées par défaut.
 
-## Connecting to the server project with a 4D client
+## Connexion au projet serveur à l'aide d'un client 4D
 
-A project opened by 4D Server can be accessed by a 4D client in three ways:
+Un client 4D peut se connecter à un projet ouvert par 4D Server dans trois modes différents :
 
-| Mode                                           | Utilisation                                           | Access to project files                                                                     |
-| ---------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **4D on the same machine as 4D Server**        | This tutorial, solo development in deployment context | Read/write (development mode is automatically activated)                                    |
-| **Remote 4D, standard**                        | Application testing                                   | Read-only (receives the `.4dz` version of the project)                                      |
-| **Remote 4D with "Activate development mode"** | Team development                                      | Read/write; the project folder must be shared on the network and reachable from the clients |
+| Mode                                                   | Utilisation                                                                 | Accès aux fichiers du projet                                                                             |
+| ------------------------------------------------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **4D sur la même machine que 4D Server**               | Ce tutoriel, développement en solo dans le même contexte que le déploiement | Lecture/écriture (le mode développement est activé automatiquement)                                      |
+| **4D distant, standard**                               | Tests d'applications                                                        | Lecture seule (reçoit la version `.4dz` du projet)                                                       |
+| **4D distant, option "Activer le mode développement"** | Développement en équipe                                                     | Lecture/écriture ; le dossier du projet doit être partagé sur le réseau et accessible depuis les clients |
 
-For this tutorial, **connect 4D on the same machine as the server**:
+Pour ce tutoriel, **connectez 4D sur la même machine que le serveur** :
 
-1. Launch the **4D** application installed on the same machine as 4D Server.
-2. In the Welcome Wizard dialog, click **Connect to 4D Server**, or choose **File > Open > Remote Project...**.
-3. Open the **Available** tab: the **Employees** project should appear. Select it and click **OK**.
+1. Lancez l'application **4D** installée sur la même machine que 4D Server.
+2. Dans la boîte de dialogue de l'assistant de bienvenue, cliquez sur **Me connecter à 4D Server** ou sélectionnez **Fichier > Ouvrir > Projet distant...**.
+3. Ouvrez l'onglet **Disponible** : le projet **Employees** doit s'afficher. Sélectionnez-le puis cliquez sur **OK**.
 
-The project opens in the Design mode. Since [4D and 4D Server run on the same machine](./cs-connect.md#using-4d-and-4d-server-on-the-same-machine), you can modify the project files.
+Le projet s'ouvre en mode Développement. Comme [4D et 4D Server s'exécutent sur la même machine](./cs-connect.md#using-4d-and-4d-server-on-the-same-machine), vous pouvez modifier les fichiers du projet.
 
-### Server activity
+### Activité du serveur
 
-In the 4D Server administration window, the number of connected users is now one (1), and new processes appear (the main process and the design process). You can filter the list with the **User processes**, **4D processes**, **Spare processes** buttons and the filter area.
+Dans la fenêtre d'administration de 4D Server, le nombre d'utilisateurs connectés est désormais de un (1), et de nouveaux process apparaissent, comme le process principal.  Vous pouvez filtrer la liste à l'aide des boutons **Process utilisateurs**, **Process 4D**, **Process en attente** et de la zone de filtrage.
 
-### Saving and reloading
+### Enregistrement et rechargement
 
-Each time you perform **Save all** in the Design environment (from the **File** menu, or implicitly when switching to Application mode), 4D Server synchronously **reloads** the project files. Other connected remote 4D machines must disconnect and reconnect to get the updated version.
+Chaque fois que vous effectuez **Tout enregistrer** en mode Développement (à partir du menu **Fichier**, ou implicitement lors du passage en mode Application), 4D Server **recharge** de manière synchrone les fichiers du projet. Dans ce mode, les autres machines 4D distantes connectées doivent se déconnecter puis se reconnecter pour obtenir la version mise à jour des fichiers de développement.
 
-## Defining the structure
+## Définition de la structure
 
-1. In the 4D client, choose **Design > Database Structure**. The Structure window is empty.
-2. Create a table: click the **+** button of the Structure window and choose **Table**, or right-click and choose **Add table**.
-3. Rename it **Employee**.
-4. Add the following fields:
+1. Dans le client 4D, sélectionnez **Développement > Structure**. La fenêtre Structure s'affiche, vide.
+2. Créer une table : cliquez sur le bouton **+** de la fenêtre Structure et choisissez **Table**, ou cliquez avec le bouton droit et choisissez **Ajouter table**.
+3. Renommez-la **Employee**.
+4. Ajoutez les champs suivants :
 
     | Champ        | Type |
     | ------------ | ---- |
@@ -83,28 +83,28 @@ Each time you perform **Save all** in the Design environment (from the **File** 
     | `Salary`     | Real |
     | `Department` | Text |
 
-> **Naming**: with ORDA, table and field names become dataclass and attribute names (`ds.Employee`, `$emp.FirstName`) used in code, forms and REST requests. Use simple names without spaces or accented characters.
+> **Nommage** : avec ORDA, les noms de tables et de champs deviennent des noms de dataclasses et d'attributs (`ds.Employee`, `$emp.FirstName`) utilisés dans le code, les formulaires et les requêtes REST. Utilisez des noms simples, sans espaces ni caractères accentués.
 
-5. Notice that the table gets automatically a **primary key** (by default an `ID` field, Longint, auto-incremented). ORDA uses it to identify entities (`ds.Employee.get(1)`).
+5. Notez que la table se voit automatiquement attribuer une **clé primaire** (par défaut, un champ `ID` de type Longint à incrémentation automatique). ORDA s'en sert pour identifier des entités (`ds.Employee.get(1)`).
 
     ![](../assets/en/Desktop/getstart-server-table.png)
 
-6. Choose **File > Save all**: 4D Server reloads the project.
+6. Sélectionnez **Fichier > Tout enregistrer** : 4D Server recharge le projet.
 
-### Data model classes
+### Classes du modèle de données
 
-[Data model classes](../ORDA/ordaClasses.md) can be extended with user classes. 4D automatically pre-creates an empty class in memory for each object of the data model (the datastore, each dataclass, and its entity and entity selection). You create the actual `.4dm` class file from the Explorer.
+Les [classes du modèle de données](../ORDA/ordaClasses.md) peuvent être étendues à l'aide de classes définies par l'utilisateur. 4D pré-crée automatiquement une classe vide en mémoire pour chaque objet du modèle de données (le datastore, chaque dataclass, ainsi que son entité et son entity selection). C'est depuis l'Explorateur que vous créez le fichier de classe `.4dm` à proprement parler.
 
-For this tutorial, we'll create some basic dataclass functions that we'll use later:
+Dans ce tutoriel, nous allons créer quelques fonctions de base pour les dataclasses, que nous utiliserons plus tard :
 
-1. Open the **Explorer** and go to the **Methods** page.
-2. Click the options menu at the bottom of the Explorer window and select **Show all data classes**. By default, empty ORDA classes are not displayed.
-3. Expand the **Classes** category. The ORDA classes of the `Employee` table appear dimmed (empty classes), with a specific icon:
-   - `Employee`: the dataclass class;
-   - `EmployeeSelection`: the entity selection class;
-   - `EmployeeEntity`: the entity class.
-4. Double-click **`Employee`**. 4D creates the `Employee.4dm` file in `Project\Sources\Classes\`, adds the line `Class extends DataClass` and opens it in the Code Editor. The class name is no longer dimmed in the Explorer.
-5. Add the dataclass function `importSamples()` below the `Class extends DataClass` line (see the code below).
+1. Ouvrez l'**Explorateur** et accédez à la page **Méthodes**.
+2. Cliquez sur le menu des options situé en bas de la fenêtre de l'Explorateur, puis sélectionnez **Montrer toutes les data classes**. Par défaut, les classes ORDA vides ne s'affichent pas.
+3. Développez la catégorie **Classes**. Les classes ORDA de la table `Employee` apparaissent en gris (classes vides), accompagnées d'une icône spécifique :
+   - `Employee` : la classe de type "dataclass" ;
+   - `EmployeeSelection` : la class d'entity selection ;
+   - `EmployeeEntity` : la classe d'entité.
+4. Double-cliquez sur **`Employee`**. 4D crée le fichier `Employee.4dm` dans le dossier `Project\Sources\Classes\`, ajoute la ligne `Class extends DataClass` et l'ouvre dans l'éditeur de code. Le nom de la classe n'apparaît plus en grisé dans l'Explorateur.
+5. Ajoutez la fonction de dataclass `importSamples()` sous la ligne `Class extends DataClass` (voir le code ci-dessous).
 
 ```4d title="Project\Sources\Classes\Employee.4dm"
 Class extends DataClass
@@ -124,7 +124,7 @@ Function importSamples() : Integer
 	$sel:=This.fromCollection($rows)
 	return $sel.length
 ```
-6. Double-click **`EmployeeSelection`** and add the following code below the `Class extends EntitySelection` line:
+6. Double-cliquez sur **`EmployeeSelection`** et ajoutez le code suivant sous la ligne `Class extends EntitySelection` :
 
 ```4d title="Project\Sources\Classes\EmployeeSelection.4dm"
 Class extends EntitySelection
@@ -133,7 +133,7 @@ Function byDepartment($department : Text) : cs.EmployeeSelection
 	return This.query("Department = :1"; $department).orderBy("LastName")
 ```
 
-7. Double-click **`EmployeeEntity`** and add the following function below the `Class extends Entity` line. It creates a `fullName` [computed attribute](../ORDA/ordaClasses.md#computed-attributes):
+7. Double-cliquez sur **`EmployeeSelection`** et ajoutez le code suivant sous la ligne `Class extends EntitySelection`. Il crée un [attribut calculé](../ORDA/ordaClasses.md#computed-attributes) nommé `fullName` :
 
 ```4d title="Project\Sources\Classes\EmployeeEntity.4dm"
 Class extends Entity
@@ -142,51 +142,51 @@ Function get fullName() : Text
 	return This.FirstName+" "+This.LastName
 ```
 
-Once saved, `cs.EmployeeSelection` and `cs.EmployeeEntity` are available objects. The computed attribute `fullName` can be used like any other attribute: `$emp.fullName`.
+Une fois enregistrés, `cs.EmployeeSelection` et `cs.EmployeeEntity` sont des objets disponibles. L'attribut calculé `fullName` peut être utilisé comme n'importe quel autre attribut : `$emp.fullName`.
 
-## Data manipulation with ORDA
+## Manipulation des données avec ORDA
 
-With ORDA, you handle data through objects. You can create as many entities and entity selections as you need, at the same time. An entity is modified in memory and explicitly saved with `save()`.
+Avec ORDA, vous manipulez les données via des objets. Vous pouvez créer autant d'entités et d'entity selections que vous le souhaitez, simultanément. Une entité est modifiée en mémoire, puis enregistrée explicitement à l'aide de la fonction `save()`.
 
-### Entering entities
+### Saisie des entités
 
-1. Create a project method named **`Tutorial_Data`** (**File > New > Method...** or use the Explorer):
+1. Créez une méthode projet nommée **`Tutorial_Data`** (**Fichier > Nouveau > Méthode...** ou utilisez l'Explorateur) :
 
 ```4d title="Project\Sources\Methods\Tutorial_Data.4dm"
 var $count : Integer
 
-$count:=ds.Employee.importSamples() //our function
+$count:=ds.Employee.importSamples() //notre fonction
 ALERT(String($count)+" employees created.")
 ```
 
-2. Click the **Execute the method** button at the top left of the method editor. The six entities are created on the server.
+2. Cliquez sur le bouton **Exécuter la méthode** situé en haut à gauche de l'éditeur de méthode. Les six entités sont créées sur le serveur.
 
-### Viewing entities on the server
+### Visualisation des entités sur le serveur
 
-The **Data Explorer** is a web page that lets you browse, search and sort the entities of your datastore.
+L'**Explporateur de données** est une page Web qui vous permet de parcourir, de rechercher et de trier les entités de votre datastore.
 
-1. In 4D Server, choose **Data Explorer In Browser** in the **Window** menu. The Web Administration Server is started automatically if necessary, and your default browser opens the Data Explorer directly.
-2. Select the **Employee** dataclass in the left pane: the six entities are listed. Use the attribute list to choose the columns to display, and click a column header to sort.
+1. Dans 4D Server, sélectionnez **Explorateur de données dans le navigateur** dans le menu **Fenêtre**. Le serveur Web Admin démarre automatiquement si nécessaire, et votre navigateur par défaut ouvre directement l'Explorateur de données.
+2. Sélectionnez la dataclass **Employee** dans le volet de gauche : les six entités s'affichent. Utilisez la liste des attributs pour sélectionner les colonnes à afficher, et cliquez sur l'en-tête d'une colonne pour trier les données.
 
     ![](../assets/en/Desktop/getstart-server-data-explorer.png)
 
-3. To search, enter a query in the query area, for example `Department = "Engineering"` or `Salary > 33000`, then press **Enter**.
+3. Pour effectuer une recherche, entrez une requête dans la zone de recherche, par exemple `Department = "Engineering"` ou `Salary > 33000`, puis appuyez sur **Entrée**.
 
-After a change on the 4D side (new or modified entities), refresh the page in the browser (**F5**).
+Après une modification côté 4D (entités nouvelles ou modifiées), actualisez la page dans le navigateur (**F5**).
 
 :::note
 
-Opening the Data Explorer from 4D Server is only used here to keep this tutorial simple. In practice, the Data Explorer is used from a remote 4D (**Data Explorer** or **Data Explorer In Browser** in the **Records** menu). Since the connection uses HTTPS, this requires installing a custom TLS certificate beforehand (set its folder in the **Certificate folder path** of the Web Administration settings).
+L'ouverture de l'Explorateur de données à partir de 4D Server n'est utilisée ici que pour simplifier ce tutoriel. En pratique, l'Explorateur de données est utilisé à partir d'un 4D distant (**Explorateur de données** ou \*\*Explorateur de données dans le navigateur"" dans le menu **Enregistrements**). La connexion s'effectuant via HTTPS, il est nécessaire d'installer au préalable un certificat TLS personnalisé (indiquez son emplacement dans le champ **Chemin d'accès au dossier des certificats** des Propriétés de l'administration Web).
 
 :::
 
-## Adding a custom menu bar and a form
+## Ajouter une barre de menus personnalisée et un formulaire
 
-In this section you will create two forms, a form class, two methods and a custom menu bar. In short, you will build a complete 4D application.
+Dans cette section, vous allez créer deux formulaires, une classe de formulaire, deux méthodes et une barre de menu personnalisée. En résumé, vous allez développer une application 4D complète.
 
-### The list form class
+### La classe de formulaire liste
 
-Back to 4D, create the **`EmployeeList`** user class:
+De retour dans 4D, créez la classe utilisateur **`EmployeeList`** :
 
 ```4d title="Project\Sources\Classes\EmployeeList.4dm"
 property department : Text
@@ -214,36 +214,36 @@ Function add()
 	This.search()
 ```
 
-### The "List" form
+### Le formulaire "List"
 
-1. Create a project form named **List** (**File > New > Form...**), with no table.
-2. In the form properties, set **Form Class** to `EmployeeList`: 4D automatically instantiates the class when the form is opened and exposes its properties and functions through `Form`.
-3. In the Form Editor toolbar, click the **Builder for entity selection list box** tool and configure the list box:
-   - **Table**: `Employee`
-   - **Fields**: `LastName`, `FirstName`, `Salary`, `Department` -- order them by drag and drop and uncheck others
-   - **Expression**: `Form.employees`
+1. Créez un formulaire projet nommé **List** (**Fichier > Nouveau > Formulaire...**), sans table.
+2. Dans les propriétés du formulaire, saisissez `EmployeeList` comme valeur de **Form class** : 4D instancie automatiquement la classe à l'ouverture du formulaire et expose ses propriétés et fonctions via `Form`.
+3. Dans la barre d'outils de l'éditeur de formulaires, cliquez sur l'outil **Générateur de list box** et configurez la liste :
+   - **Table** : `Employee`
+   - **Champs** : `LastName`, `FirstName`, `Salary`, `Department` -- classez-les par glisser-déposer et décochez les autres
+   - **Expression** : `Form.employees`
 
-   Click **Build widget** to insert the list box, then set its **Current item** property to `Form.currentEmployee`.
-4. Add an input field **Department** bound to `Form.department` along with a label.
-5. Add three buttons. For each button, click on the **[...]** button in the "Method" area of the Property List to create an object method, and write calls to the corresponding function of the form class:
+   Cliquez sur **Générer** pour insérer la list box, puis définissez sa propriété **Élément courant** sur `Form.currentEmployee`.
+4. Ajoutez un champ de saisie **Department** lié à `Form.department`, ainsi qu'un libellé.
+5. Ajoutez trois boutons. Pour chaque bouton, cliquez sur le bouton **[...]** dans la zone "Méthode" de la Liste des propriétés afin de créer une méthode objet, puis écrivez les appels à la fonction correspondante de la classe du formulaire :
 
-| Bouton     | Object method code |
-| ---------- | ------------------ |
-| Rechercher | `Form.search()`    |
-| Show all   | `Form.showAll()`   |
-| Add...     | `Form.add()`       |
+| Bouton     | Code de méthode objet |
+| ---------- | --------------------- |
+| Rechercher | `Form.search()`       |
+| Show all   | `Form.showAll()`      |
+| Add...     | `Form.add()`          |
 
-The form looks like:
+Le formulaire se présente comme suit :
 
 ![](../assets/en/Desktop/getstart-server-listform.png)
 
-Since `Form.employees` is an entity selection, the list box is refreshed as soon as a function assigns a new selection to this property.
+Comme `Form.employees` est une entity selection, la liste déroulante est actualisée dès qu'une fonction attribue une nouvelle sélection à cette propriété.
 
-### The "Entry" form
+### Le formulaire "Entry"
 
-1. Create a project form named **Entry**.
-2. Add four input fields bound to `Form.employee.LastName`, `Form.employee.FirstName`, `Form.employee.Salary` and `Form.employee.Department` along with their labels.
-3. Add a **Save** button with the following object method code:
+1. Créez un formulaire projet nommé **Entry**.
+2. Ajoutez quatre champs de saisie liés à `Form.employee.LastName`, `Form.employee.FirstName`, `Form.employee.Salary` et `Form.employee.Department`, ainsi que leurs libellés.
+3. Ajoutez un bouton **Save** avec le code de méthode objet suivant :
 
 ```4d title="\Project\Sources\Forms\Entry\ObjectMethods\Button.4dm"
 var $status : Object
@@ -256,15 +256,15 @@ Else
 End if
 ```
 
-4. Add a **Cancel** button with standard action **Cancel**.
+4. Ajoutez un bouton **Cancel** avec l'action standard **Annuler**.
 
-The form looks like:
+Le formulaire se présente comme suit :
 
 ![](../assets/en/Desktop/getstart-server-entryform.png)
 
-### The two menu methods
+### Les deux méthodes menu
 
-In the Explorer, create the following project methods:
+Dans l'Explorateur, créez les méthodes projet suivantes :
 
 **`M_ADD_EMPLOYEE`**
 
@@ -288,69 +288,69 @@ DIALOG("List")
 CLOSE WINDOW($window)
 ```
 
-### The menu bar
+### La barre de menus
 
-1. Choose **Design > Toolbox > Menus**. The [Menu bar editor](../Menus/overview.md#menu-editor) contains a default menu bar.
-2. Select "Menu Bar #1" and click the add button.
-3. Name the menu **Tutorial**.
-4. Right-click "Tutorial" and add two lines: **Add employee...** and **Employee list...**.
-5. Associate **M_ADD_EMPLOYEE** and **M_LIST_EMPLOYEES** with these lines (use **Method Name** combo box).
-6. Close the Toolbox window, then choose **Run > Test Application**.
+1. Choisissez **Développement > Boîte à outils > Menus**. L'[éditeur de barre de menus](../Menus/overview.md#menu-editor) contient une barre de menus par défaut.
+2. Sélectionnez "Barre #1" et cliquez sur le bouton d'ajout.
+3. Nommez le menu **Tutoriel**.
+4. Cliquez avec le bouton droit sur "Tutoriel" et ajoutez deux lignes : **Add employee...** et **Employee list...**.
+5. Associez **M_ADD_EMPLOYEE** et **M_LIST_EMPLOYEES** à ces lignes (utilisez la combo box **Nom de la méthode**).
+6. Fermez la fenêtre de la Boîte à outils, puis choisissez **Exécuter > Tester l'application**.
 
-The **Tutorial** menu is operational. Forms, methods, the form class and menus are project files: they are shared by all clients, on Windows as well as on macOS.
+Le menu **Tutoriel** est opérationnel. Les formulaires, méthodes, la classe de formulaire et les menus sont des fichiers de projet : ils sont partagés par tous les clients, aussi bien sous Windows que sous macOS.
 
-## Working concurrently with several 4D clients
+## Travailler simultanément avec plusieurs clients 4D
 
-For this section, connect a **second 4D** (preferably on another machine, running another operating system) in **remote mode**, using **File > Open > Remote Project...**. The second user appears in the **Session** page of 4D Server (the first column shows the operating system of the remote machine).
+Pour cette section, connectez-vous en utilisant un **deuxième 4D** (de préférence sur une autre machine, équipée d'un autre système d'exploitation) en **mode distant**, via **Fichier > Ouvrir > Projet distant...**. Le deuxième utilisateur apparaît sur la page **Session** de 4D Server (la première colonne indique le système d'exploitation de la machine distante).
 
-> **Troubleshooting**: if the project does not appear, check that 4D Server is still running, that both machines are connected to the network, and that TCP/IP is configured correctly. You can also use the **Custom** tab with the server IP address (default publishing port: 19813).
+> **Dépannage** : si le projet n'apparaît pas, vérifiez que 4D Server est toujours en cours d'exécution, que les deux machines sont connectées au réseau et que le protocole TCP/IP est correctement configuré. Vous pouvez également utiliser l'onglet **Personnalisé** en indiquant l'adresse IP du serveur (port de publication par défaut : 19813).
 
-Each client receives the project from the server: the table, classes, forms, methods and menus are all there. The data (your employees) is stored on the server and shared by everyone.
+Chaque client reçoit le projet depuis le serveur : la table, les classes, les formulaires, les méthodes et les menus y figurent tous. Les données (vos employés) sont stockées sur le serveur et accessibles à tous.
 
-> In standard remote mode the project is received as read-only. To let **several developers** modify the project at the same time, connect with the **Activate development mode** option (the project folder must be accessible from the remote 4D).
+> En mode distant standard, le projet est reçu en lecture seule. Pour permettre à **plusieurs développeurs** de modifier le projet simultanément, activez l'option **Activer le mode développement** (le dossier du projet doit être accessible depuis le 4D distant).
 
-### Working concurrently with data: optimistic locking (default)
+### Travail simultané sur les données : verrouillage optimiste (par défaut)
 
-ORDA applies **no automatic lock**: each entity carries an internal *stamp*. A `save()` fails if the entity was modified by someone else in the meantime.
+ORDA n'applique **aucun verrouillage automatique** : chaque entité porte un marqueur (*stamp*) interne. La fonction `save()` échoue si l'entité a été modifiée par quelqu'un d'autre entre-temps.
 
-1. On both machines, in **Test Application** mode, choose **Tutorial > Employee list...** and search for the **Engineering** department (three employees).
-2. On both machines, select the employee "Parker, Arthur" (it fills `Form.currentEmployee`).
-3. On machine 1, change the first name to **Arthur Jr** and save; then on machine 2, change the salary and save the entity loaded before the change: the `save()` fails with the status `dk status stamp has changed` ("Stamp has changed").
+1. Sur les deux machines, en mode **Test Application**, sélectionnez **Tutoriel > Employee list...** et recherchez le département **Engineering** (trois employés).
+2. Sur les deux ordinateurs, sélectionnez l'employé "Parker, Arthur" (cela remplit la variable `Form.currentEmployee`).
+3. Sur la machine 1, modifiez le prénom en **Arthur Jr** et enregistrez ; puis, sur la machine 2, modifiez le salaire et enregistrez l'entité telle qu'elle était avant la modification : la fonction `save()` échoue avec le statut `dk status stamp has changed` ("Le marqueur a changé").
 
-To handle this case in code:
+Pour gérer ce cas dans le code :
 
 ```4d
 var $emp : cs.EmployeeEntity
 var $status : Object
 
-$emp:=ds.Employee.query("LastName = :1"; "Parker").first()
+$emp:= ds.Employee.query("LastName = :1"; "Parker").first()
 $emp.Salary:=41000
 
-$status:=$emp.save(dk auto merge)   // automatically merges when modified attributes differ
+$status:=$emp.save(dk auto merge)   // fusionne automatiquement lorsque les attributs modifiés ne sont pas les mêmes
 
 If (Not($status.success))
 	Case of
 		: ($status.status=dk status stamp has changed)
-			ALERT("Conflict: the employee was modified by another user.")
+			ALERT("Conflit : l'employé a été modifié par un autre utilisateur.")
 		: ($status.status=dk status entity does not exist anymore)
-			ALERT("The employee was deleted.")
+			ALERT("L'employé a été supprimé.")
 		Else
 			ALERT($status.statusText)
 	End case
 End if
 ```
 
-To refresh an outdated entity, use `$emp.reload()`.
+Pour actualiser une entité obsolète, utilisez `$emp.reload()`.
 
-### Pessimistic locking
+### Verrouillage pessimiste
 
-To explicitly reserve an entity, use `lock()` and `unlock()`:
+Pour réserver explicitement une entité, utilisez les fonctions `lock()` et `unlock()` :
 
 ```4d
 var $emp : cs.EmployeeEntity
 var $lock; $status : Object
 
-$emp:=ds.Employee.query("LastName = :1"; "Parker").first()
+$emp:= ds.Employee.query("LastName = :1"; "Parker").first()
 $lock:=$emp.lock()
 
 If ($lock.success)
@@ -358,33 +358,33 @@ If ($lock.success)
 	$status:=$emp.save()
 	$emp.unlock()
 Else
-	ALERT("Employee in use by "+String($lock.lockInfo.user_name)+" ("+String($lock.lockInfo.host_name)+")")
+	ALERT("Employé déjà utilisé par "+String($lock.lockInfo.user_name)+" ("+String($lock.lockInfo.host_name)+")")
 End if
 ```
 
-If machine 1 has locked the entity, machine 2 gets `success = False`, the status `dk status locked`, and information about the lock owner in `lockInfo`. The entity can still be read.
+Si la machine 1 a verrouillé l'entité, la machine 2 reçoit `success = False`, l'état `dk status locked` et des informations sur le propriétaire du verrou dans `lockInfo`. L'entité peut toutefois être lue.
 
-Lists are not automatically refreshed on other machines: click **Search** (`Form.search()`) to reload up-to-date values from the server.
+Les listes ne sont pas automatiquement actualisées sur les autres machines : cliquez sur **Search** (`Form.search()`) pour recharger les valeurs à jour depuis le serveur.
 
 :::info
 
-For more information, read the [Entity Locking](../ORDA/entities#entity-locking) section.
+Pour plus d'informations, consultez la section [Verrouillage d'entités](../ORDA/entities#entity-locking).
 
 :::
 
-### Quitting the server
+### Quitter le serveur
 
-While both clients are still connected, choose **Quit** on the server machine (**File** menu on Windows, **4D Server** menu on macOS). In the shutdown dialog box, click **OK**. Both clients are almost instantly informed that the server is about to quit, and have enough time to finish and validate any data entry in progress. You can also choose **Wait for all users to quit** (optionally with a message) or **Disconnect clients and quit**.
+Tant que les deux clients sont encore connectés, sélectionnez **Quitter** sur le serveur (menu **Fichier** sous Windows, menu **4D Server** sous macOS). Dans la boîte de dialogue d'arrêt, cliquez sur **OK**. Les deux clients sont informés presque instantanément que le serveur est sur le point de s'arrêter et disposent de suffisamment de temps pour terminer et valider toute saisie de données en cours. Vous pouvez également choisir **Attendre que tous les clients aient quitté** (avec un message, si vous le souhaitez) ou **Déconnecter les clients et quitter**.
 
 ## Conclusion
 
-In this tutorial you have:
+Dans ce tutoriel, vous avez :
 
-- created a server **project** directly from 4D Server and connected to it with 4D;
-- defined an `Employee` **dataclass** and its data model classes (`DataClass`, `EntitySelection`, `Entity`);
-- created, queried and modified data with **ORDA** (`ds`, `new()`, `save()`, `query()`, `orderBy()`...);
-- built **forms** based on an entity selection or entity and a **form class**, available through a custom menu bar;
-- observed **optimistic locking** (stamp, `dk auto merge`), **pessimistic locking** (`lock()`, `unlock()`);
-- quit the server cleanly.
+- créé un **projet** serveur directement à partir de 4D Server et vous y êtes connecté avec 4D ;
+- défini une **dataclass** `Employee` et ses classes de modèle de données (`DataClass`, `EntitySelection`, `Entity`) ;
+- créé, interrogé et modifié des données avec **ORDA** (`ds`, `new()`, `save()`, `query()`, `orderBy()`...) ;
+- créé des **formulaires** à partir d'une entity selection ou d'une entité et d'une **classe de formulaire**, accessibles via une barre de menu personnalisée ;
+- observé le **verrouillage optimiste** (stamp, `dk auto merge`), le **verrouillage pessimiste** (`lock()`, `unlock()`) ;
+- quitté le serveur proprement.
 
 

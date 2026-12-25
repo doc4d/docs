@@ -35,7 +35,7 @@ A continuación, introduzca el número de licencia del producto que desea activa
 
 ![](../assets/en/getStart/activ2.png)
 
-### Activación diferida
+### Activación diferida {#deferred-activation}
 
 Si no puede utilizar la [activación inmediata](#instant-activation) porque su ordenador no tiene acceso a Internet, proceda a la activación diferida siguiendo los siguientes pasos.
 

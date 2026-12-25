@@ -553,19 +553,19 @@ var $webServer : Object:=WEB Server
 $quotas:={}
 $quotas.inBytesPerMin:=20000000
 $quotas.outBytesPerMinPerSession:=10000000
-$quotas.nbSessions:=50
-$quotas.nbGuestSessions:=10
-$quotas.nbRequestsPerMin:=500
-$quotas.nbRequestsPerHour:=20000
+$quotas.nbSessions := 50
+$quotas.nbGuestSessions := 10
+$quotas.nbRequestsPerMin := 500
+$quotas.nbRequestsPerHour := 20000
 
-// Server global quotas
-$webServer.quotas.inBytesPerMin:=$quotas.inBytesPerMin
-$webServer.quotas.nbSessions:=$quotas.nbSessions
-$webServer.quotas.nbGuestSessions:=$quotas.nbGuestSessions
-$webServer.quotas.nbRequestsPerMin:=$quotas.nbRequestsPerMin
-$webServer.quotas.nbRequestsPerHour:=$quotas.nbRequestsPerHour
+// Cuotas globales del servidor
+$webServer.quotas.inBytesPerMin :=$quotas.inBytesPerMin
+$webServer.quotas.nbSessions :=$quotas.nbSessions
+$webServer.quotas.nbGuestSessions :=$quotas.nbGuestSessions
+$webServer.quotas.nbRequestsPerMin :=$quotas.nbRequestsPerMin
+$webServer.quotas.nbRequestsPerHour :=$quotas.nbRequestsPerHour
 
-// Session default quota
+// Cuota predeterminada por sesión
 $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 ```
 

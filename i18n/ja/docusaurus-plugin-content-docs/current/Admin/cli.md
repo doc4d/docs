@@ -8,6 +8,12 @@ macOS のターミナルまたは Windows のコンソールを使用して、�
 - リモートからのデータベース起動。これは特に Webサーバーとして動作する 4D の管理に便利です。
 - アプリケーションの自動テストの実行
 
+:::tip 関連したblog 記事
+
+[A Tool for 4D Code Execution in CLI](https://blog.4d.com/a-tool-for-4d-code-execution-in-cli/)
+
+:::
+
 ## 基本情報
 
 4Dアプリケーションのコマンドラインは、macOS のターミナルまたは Windows のコンソールで実行できます。
@@ -27,7 +33,7 @@ macOS のターミナルまたは Windows のコンソールを使用して、�
 <applicationPath> [--version] [--help] [--project] [<projectPath | packagePath | 4dlinkPath> [--data <dataPath>]]
 [--opening-mode interpreted | compiled] [--create-data] [--user-param <user string>] [--headless] [--dataless]  
 [--webadmin-settings-file] [--webadmin-access-key] [--webadmin-auto-start] [--webadmin-store-settings]  
-[--utility] [--skip-onstartup] [--startup-method <methodName string>]
+[--utility] [--skip-onstartup] [--startup-method <methodName string>] [--rewrite-code withTokens | withoutTokens]
 ```
 
 | 引数                          | 値                                                                                        | 説明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -49,6 +55,7 @@ macOS のターミナルまたは Windows のコンソールを使用して、�
 | `--utility`                 |                                                                                          | 4D Server の場合のみ利用可能です。 [4D Server をユーティリティモードで起動](#ユーティリティモードの-4d-server) します。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `--skip-onstartup`          |                                                                                          | `On Startup` および `On Exit` データベースメソッドを含む "自動" メソッドを一切実行せずにプロジェクトを起動します。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `--startup-method`          | プロジェクトメソッド名 (文字列)                                                     | (`--skip-onstartup` でスキップされていない場合) `On Startup` データベースメソッドの直後に実行するプロジェクトメソッドです。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `--rewrite-code`            | withTokens &#124; withoutTokens                                      | 4D Server および [tool4d](#tool4d) でのみ利用可能です(シングルユーザー版4D では使用できません)。プロジェクトのソースファイルの[書き方の形式](../settings/general.md#形式) を設定し、それらを全てそのフォーマットで上書きし、そして終了します。 `--project` 引数の指定が必要です。[プロジェクトのソースファイルを書き換える](#プロジェクトのソースファイルを書き換える) の章を参照してください。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 (\*) 一部のダイアログはデータベースを開く前に表示されるため、[診断ログファイル](Debugging/debugLogFiles.md#4ddiagnosticlogtxt) に記録することができません (ライセンス警告、変換ダイアログ、データベース選択、データファイル選択)。このような場合、エラーストリーム (stderr) とシステムのイベントログにエラーが投げられ、アプリケーションが終了します。
 
@@ -226,9 +233,33 @@ tool4d とは異なり、ユーティリティモードの 4D Server では、�
 
 :::
 
-:::tip 参照
+## プロジェクトのソースファイルを書き換える
 
-tool4d とユーティリティモードの 4D Server の使用例については、[このブログ記事](https://blog.4d.com/ja/a-tool-for-4d-code-execution-in-cli/) をご覧ください。
+**4D Server** または **[tool4d](#tool4d)** に対して `--rewrite-code` 引数を使用することで、ストラクチャー設定を開くことなく、インタープリタ版プロジェクトのソースファイルを[トークン](../Concepts/methods.md#ランゲージトークン) 付きまたは無しで全て書き換えることができます。これは[**全てのソースファイルを書き換える**](../settings/general.md#設定ダイアログ確定時に全てのソースファイルを書き換える) オプションと同等のコマンドラインであり、スクリプトで管理されたワークフロー(CI/CD、バージョンのアップグレードなど)において特に有用です。
+
+この引数が渡された場合、アプリケーションは以下のように振る舞います:
+
+- アプリケーションはヘッドレスモードで実行されます: ウィンドウはどれも表示されず、また4D クライアントが接続することはできません。 4D Server では、[ユーティリティモード](#ユーティリティモードの-4d-server) が暗示的に有効化されます。
+- プロジェクトはインタープリタモードで、データファイルなしで開かれます。コードは一切実行されません(`--skip-onstartup` が暗示的に適用されます):`On Startup` データベースメソッドも `On Exit` データベースメソッドも呼び出されません。
+- アプリケーションは以下の終了コードで自動的に終了します:
+
+| 終了コード | 説明                                                                                                                                |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | 全てのソースファイルはエラー無しに処理されました                                                                                                          |
+| 1     | 少なくとも一つのソースファイルを処理することができませんでした                                                                                                   |
+| 2     | 無効な引数(`--project` がない、`withTokens` または `withoutTokens` 以外の値、プロジェクトが見つからない、バイナリーデータベースまたはコンパイルモードのプロジェクトである、など) |
+
+例:
+
+```bash
+"C:\Program Files\4D Server\4D Server.exe" --project "C:\Projects\MyProject\Project\MyProject.4DProject" --rewrite-code withoutTokens
+
+tool4d --project ~/Documents/MyProject/Project/MyProject.4DProject --rewrite-code withTokens
+```
+
+:::tip 関連したblog 記事
+
+[Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
 
 :::
 

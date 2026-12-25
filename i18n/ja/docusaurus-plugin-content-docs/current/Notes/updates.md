@@ -14,6 +14,10 @@ title: リリースノート
   - 項目の属性は、例えば`selectable` あるいは `color` などは[プロパティを通してカスタマイズ可能](../FormObjects/dropdownList_Overview.md#オブジェクトエントリで項目をカスタマイズ) になり、Windows (*Fluent UI*) およびmacOS 上でレンダリングされるようになりました。また[`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) および [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties) コマンドにおいて新しい*selectable* 引数がサポートされるようになりました。
 - 自動オブジェクトインデックスは["オブジェクト標準"](../Develop/structure-indexes.md#オブジェクト標準インデックス) と名称変更されました。これはオブジェクトで利用できるベクトルインデックスとの区別を容易にするためです。新しい`Object standard index` 定数は[`CREATE INDEX`](../commands/create-index) および [`SET INDEX`](../commands/set-index) コマンドにおいて利用可能です。
 - 新しい[`Project dependencies`](../commands/project-dependencies) コマンドは、コンパイルに必要な順序でプロジェクトの依存関係を返します。
+- [ストラクチャー設定の新しい**コードの書き方** エリア](../settings/general.md#コードの書き方) または 4D Server とtool4D において新しい [`--rewrite-code`](../Admin/cli.md#プロジェクトのソースファイルを書き換える) 引数を使用することでプロジェクトのコードのトークナイズドまたはトークナイズド解除をすることができます。
+- [`FORM SCREENSHOT`](../commands/form-screenshot) はWindows において[Fluent UI rendering](../FormEditor/forms.md#fluent-ui-レンダリング) をサポートするようになりました。
+- [`RELOAD PROJECT`](../commands/reload-project) は[編集可能なコンポーネント](../Extensions/develop-components.md#コンポーネントの編集) もリロードするようになり、また新しい *sync* 引数をサポートすることでプロジェクトがリロードされるまで待つことができるようになりました。
+- 新しい[Web サーバー使用状況計測](../WebServer/quotas.md#web使用状況の記録): [開始時の `recordUsage` 設定](../API/WebServerClass.md#start) 、新しい[`WebServer.getUsage()`](../API/WebServerClass.md#getusage) 関数、および新しい[`WEB Quotas from usage`](../commands/web-quotas-from-usage) コマンドを使用して、推奨される[クォータ](../WebServer/quotas.md)を取得することができます。
 - [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R6): 4D 21 R6 で修正されたバグのリストです)。
 
 #### 動作の変更

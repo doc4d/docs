@@ -110,7 +110,12 @@ Puede configurar sus proyectos existentes para guardar código **sin tokens** in
 "tokenizedText": false
 ```
 
-> Este parámetro sólo se tiene en cuenta cuando se guardan los métodos. Los métodos existentes en sus proyectos no se modifican, a menos que los vuelva a guardar.
+:::note Notas
+
+- You can also change this setting for the current project only from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing)
+- Este parámetro sólo se tiene en cuenta cuando se guardan los métodos. Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation). .
+
+:::
 
 ### Crear el archivo `.gitignore`
 
