@@ -149,10 +149,13 @@ jobs:
           esac
           if ! command -v gpg >/dev/null && command -v brew >/dev/null; then brew install --quiet gnupg; fi
           command -v gpg >/dev/null || { echo "gpg is needed to check Claude Code's release signature: install GnuPG on this runner." >&2; exit 1; }
-          d="$RUNNER_TEMP/claude-code"; rm -rf "$d"; mkdir -p "$d/gnupg"; chmod 700 "$d/gnupg"
+          # Git Bash's gpg reads a Windows path (D:\a\_temp) as a relative one: give it the POSIX form.
+          tmp="$RUNNER_TEMP"; if command -v cygpath >/dev/null; then tmp=$(cygpath -u "$tmp"); fi
+          d="$tmp/claude-code"; rm -rf "$d"; mkdir -p "$d/gnupg"; chmod 700 "$d/gnupg"
           export GNUPGHOME="$d/gnupg"
           curl -fsSL https://downloads.claude.ai/keys/claude-code.asc -o "$d/key.asc"
-          gpg --batch --quiet --import "$d/key.asc" 2>/dev/null || true
+          gpg --batch --quiet --import "$d/key.asc" 2>&1 | grep -v "gpg-agent" || true
+          gpg --batch --list-keys "$key" >/dev/null || { echo "Anthropic's release key couldn't be imported: Claude Code not installed." >&2; exit 1; }
           version=$(curl -fsSL "$base/latest" | tr -d '[:space:]')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected Claude Code version: $version" >&2; exit 1; }
           curl -fsSL "$base/$version/manifest.json" -o "$d/manifest.json"
