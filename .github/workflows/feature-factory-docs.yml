@@ -126,11 +126,12 @@ jobs:
           # No token left in ff-docs/.git/config, which the session reads (security review W6).
           persist-credentials: false
 
-      # Node.js 22, as the docs' own CI: the site builds use it (the worker finds `node` on the PATH).
+      # Node.js 26: the site builds use it (the worker finds `node` on the PATH). Not 22, the docs' own CI:
+      # on Windows it fails writing the build's ~9,000 redirect files at once (EEXIST); 26 builds it (2026-12-25).
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Install Claude Code
         run: |
