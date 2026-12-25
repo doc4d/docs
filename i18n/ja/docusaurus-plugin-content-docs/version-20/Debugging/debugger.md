@@ -9,7 +9,7 @@ title: デバッガー
 
 :::note
 
-The debugger can only be called when your code **runs interpreted**. If you want to debug some code in a compiled application, you need to restart your project in interpreted mode beforehand.
+デバッガは、コードが**インタープリターモードで実行されている**場合にのみ呼び出すことができます。コンパイルされたアプリケーション内のコードをデバッグしたい場合、事前にプロジェクトをインタープリターモードで再起動する必要があります。
 
 :::
 
