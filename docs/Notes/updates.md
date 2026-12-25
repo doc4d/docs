@@ -19,6 +19,10 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
 - [`FORM SCREENSHOT`](../commands/form-screenshot) now supports [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering) under Windows. 
 - [`RELOAD PROJECT`](../commands/reload-project) now also reloads [editable components](../Extensions/develop-components.md#editing-components) and supports a new *sync* parameter to wait until the project is reloaded.
 - New [web server usage measurement](../WebServer/quotas.md#recording-web-usage): [`recordUsage` startup setting](../API/WebServerClass.md#start), new [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function and new [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended [quotas](../WebServer/quotas.md).
+- [Calculations on related attributes](../ORDA/entities.md#calculations-on-related-attributes) using indexes:
+    - [`.sum()`](../API/EntitySelectionClass.md#sum), [`.average()`](../API/EntitySelectionClass.md#average), [`.min()`](../API/EntitySelectionClass.md#min), [`.max()`](../API/EntitySelectionClass.md#max), and [`.count()`](../API/EntitySelectionClass.md#count) functions of entity selections now accept a related path such as "staff.salary", directly or through an [alias](../ORDA/ordaClasses.md#aliases-for-calculations-on-related-attributes). `.count()` also accepts a relation attribute alone.
+    - new *options* parameter for `.sum()`, `.average()`, and `.count()`, with the new `dk keep duplicates` constant.
+    - same paths supported by the [`$compute`](../REST/$compute.md#calculating-on-related-entities) REST parameter.
 - [**Fixed bug list**](https://developer.4d.com/FixedBugsList/versions/21_R6): list of all bugs that have been fixed in 4D 21 R6.  
 
 
@@ -26,6 +30,7 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
 
 - In a [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) or [hierarchical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) used as a [drop-down list](../FormObjects/dropdownList_Overview.md), item attributes (style, color...) are now rendered on Windows (*Fluent UI*) and macOS. It was only supported with [menus](../Menus/overview.md) in previous releases. 
 - [Permission inheritance](../ORDA/privileges.md#inherited-permissions): a function permission now inherits each action it does not list from its singleton or dataclass, then from the datastore, and a **promote** permission never grants **execute**. Previously, a singleton function permission that only defined **promote** fell back to the datastore **execute** permission, which could open a restricted function to every session allowed to execute on the datastore (for example through REST). To keep a privilege able to call a promoted function, list it in the function's **execute** permission.
+- The `.sum()`, `.average()`, `.min()`, `.max()`, and `.count()` functions of [entity selections](../API/EntitySelectionClass.md) and the [`$compute`](../REST/$compute.md) REST parameter now return a value for [supported related paths](../ORDA/entities.md#supported-paths). In previous releases, they returned an error. Code that relies on this error must be reviewed.
 
 
 ## 4D 21 R5
