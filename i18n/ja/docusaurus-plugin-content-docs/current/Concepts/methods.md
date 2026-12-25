@@ -40,9 +40,9 @@ title: メソッド
 "tokenizedText": false
 ```
 
-この設定は、メソッドが保存されるときにのみ考慮されます。 Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation).
+この設定は、メソッドが保存されるときにのみ考慮されます。プロジェクト内の既存のメソッドは、それらを再保存するか [全てのソースファイルを上書き](../settings/general.md#設定ダイアログ確定時に全てのソースファイルを書き換える) しない限り、そのままの状態で変更されません。
 
-You can also select the writing format and rewrite all the source files of an interpreted project from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing) or from the [command line](../Admin/cli.md#rewriting-project-source-files).
+[ストラクチャー設定の **コードの書き方** エリア](../settings/general.md#コードの書き方) または [コマンドライン](../Admin/cli.md#プロジェクトのソースファイルを書き換える) を使用することで、インタープリタ版のプロジェクトの全てのソースファイルの記述形式を選択し、その形式で上書きすることもできます。
 
 ### フォーミュラ内でのトークンの使用
 
