@@ -133,15 +133,41 @@ jobs:
         with:
           node-version: 26
 
+      # Claude Code's own release, checked before any of it runs (security review, CWE-494): the manifest must
+      # carry Anthropic's release signature (the key whose fingerprint Claude Code's documentation gives), and
+      # the binary the SHA-256 that manifest gives for this platform. No downloaded script is run.
       - name: Install Claude Code
         run: |
-          if [[ "$RUNNER_OS" == Windows ]]; then
-            powershell -NoProfile -Command "irm https://claude.ai/install.ps1 | iex"
-            cygpath -w "$USERPROFILE/.local/bin" >> "$GITHUB_PATH"
-          else
-            curl -fsSL https://claude.ai/install.sh | bash
-            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          fi
+          set -euo pipefail
+          key=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
+          base=https://downloads.claude.ai/claude-code-releases
+          case "$RUNNER_OS-$(uname -m)" in
+            Windows-*) platform=win32-x64; bin=claude.exe ;;
+            macOS-arm64) platform=darwin-arm64; bin=claude ;;
+            macOS-*) platform=darwin-x64; bin=claude ;;
+            *) platform=linux-x64; bin=claude ;;
+          esac
+          if ! command -v gpg >/dev/null && command -v brew >/dev/null; then brew install --quiet gnupg; fi
+          command -v gpg >/dev/null || { echo "gpg is needed to check Claude Code's release signature: install GnuPG on this runner." >&2; exit 1; }
+          d="$RUNNER_TEMP/claude-code"; rm -rf "$d"; mkdir -p "$d/gnupg"; chmod 700 "$d/gnupg"
+          export GNUPGHOME="$d/gnupg"
+          curl -fsSL https://downloads.claude.ai/keys/claude-code.asc -o "$d/key.asc"
+          gpg --batch --quiet --import "$d/key.asc" 2>/dev/null || true
+          version=$(curl -fsSL "$base/latest" | tr -d '[:space:]')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected Claude Code version: $version" >&2; exit 1; }
+          curl -fsSL "$base/$version/manifest.json" -o "$d/manifest.json"
+          curl -fsSL "$base/$version/manifest.json.sig" -o "$d/manifest.json.sig"
+          gpg --batch --status-fd 1 --verify "$d/manifest.json.sig" "$d/manifest.json" 2>/dev/null | grep -Eq "^\[GNUPG:\] VALIDSIG [0-9A-F]+ .* $key\$" \
+            || { echo "Claude Code $version's manifest isn't signed by Anthropic's release key: not installed." >&2; exit 1; }
+          sum=$(jq -r --arg p "$platform" '.platforms[$p].checksum // empty' "$d/manifest.json")
+          [[ "$sum" =~ ^[0-9a-f]{64}$ ]] || { echo "No $platform build in Claude Code $version's manifest." >&2; exit 1; }
+          curl -fsSL "$base/$version/$platform/$bin" -o "$d/$bin"
+          if command -v sha256sum >/dev/null; then got=$(sha256sum "$d/$bin" | cut -d' ' -f1); else got=$(shasum -a 256 "$d/$bin" | cut -d' ' -f1); fi
+          [[ "$got" == "$sum" ]] || { echo "The Claude Code $version download isn't the signed build (SHA-256 $got)." >&2; exit 1; }
+          chmod +x "$d/$bin"
+          "$d/$bin" install "$version"
+          rm -rf "$d"
+          if [[ "$RUNNER_OS" == Windows ]]; then cygpath -w "$USERPROFILE/.local/bin" >> "$GITHUB_PATH"; else echo "$HOME/.local/bin" >> "$GITHUB_PATH"; fi
 
       - name: Claim the session
         id: claim
