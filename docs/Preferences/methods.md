@@ -7,7 +7,7 @@ This page contains parameters defining the Code Editor interface and its default
 
 ## Themes
 
-This page allows selecting, creating, or configuring Code Editor themes. A theme defines the font, font size, colors and styles of items displayed in the code editor. 
+This page allows selecting, creating, or configuring Code Editor themes. A theme defines the font, font size, line height, colors and styles of items displayed in the code editor. 
 
 ![](../assets/en/Preferences/themes.png)
 
@@ -38,7 +38,7 @@ If key values are not defined in a custom theme, they default to the values from
 
 Defining a theme means:
 
-- setting a global font and font size for the whole code editor,
+- setting a global font, font size and line height for the whole code editor,
 - assigning specific styles and colors to each 4D language element (fields, tables, variables, parameters, SQL, etc.), SQL language element (keywords, functions, etc.), and color backgrounds. 
 
 Combining different colors and styles is particularly useful for code maintenance purposes. 
@@ -46,6 +46,34 @@ Combining different colors and styles is particularly useful for code maintenanc
 ### Font and Font size
 
 The **font** and **font size** menus allows you to select the font name and size used in the Code Editor entry area for all categories. 
+
+### Line height
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+The **Line height** menu allows you to select the space between lines of code, without changing the font size or the width of the lines. The following values are available: `1.0` (default), `1.15`, `1.5`, and `2.0`.
+
+The value is a multiplier of the standard line spacing for the current font and font size: `1.0` is the standard spacing, `2.0` doubles the distance between two lines. The spacing is therefore adjusted automatically when the font size changes.
+
+The line height is applied to the [editing area of the Code Editor](../code-editor/write-class-method.md#editing-area) and to the [Source Code Pane of the debugger](../Debugging/debugger.md#source-code-pane). Printed methods and the code preview in the Explorer always use the standard spacing.
+
+A new custom theme has the line height of the theme that was selected when you created it. The line height of the default themes is `1.0` and cannot be modified.
+
+In a [custom theme file](#custom-theme-files), the line height is stored in the `lineHeight` key, as a number:
+
+```json
+{
+    "lineHeight": 1.15
+}
+```
+
+If the `lineHeight` value is not one of the available values, it is ignored: no error is generated, the standard spacing is used, and the other settings of the theme are applied. The **Line height** menu then displays `1.0`, and the value in the file is replaced when you validate the Preferences dialog box.
 
 ### 4D Language and SQL Language
 

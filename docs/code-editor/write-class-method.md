@@ -46,10 +46,29 @@ You can customize the display of the editing area. Any customization is automati
 | Option | Description | Set in... |
 |---|---|---|
 |**font** and **font size**| Sets the character font and size to be used in the editing area| **Preferences** > [**Methods**](../Preferences/methods.md) or **Method > View** > **Bigger Font** or **Smaller Font**
+|**line height**| Sets the space between lines of code (see [Line height](#line-height))| **Preferences** > [**Methods**](../Preferences/methods.md#line-height)
 |**style and color of syntax elements**| assign a specific color and/or style to each type of element of the 4D language.  You can also change the different colors used in the interface of the editing area (highlighting, background, and so on).| Right-click on a language element (variable, keyword, etc.) > **Style** submenu. Or **Preferences** > [**Methods**](../Preferences/methods.md)|
 |**spaces**| You can display the spaces between words using dots (.) instead of blank spaces. This option applies to all the code elements (command names, variables, comments, etc.). | **Method > View > White Spaces**
 |**themes**| You can select the Dark or Light theme, or set a custom one | **Preferences** > [**Methods**](../Preferences/methods.md)
 |**width of code indentations**| Set the width of code indentations| **Preferences** > [**Methods**](../Preferences/methods.md)
+
+#### Line height
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+You can increase the space between lines to make your code easier to read, without adding blank lines or changing the font size. The [line height](../Preferences/methods.md#line-height) is a display setting of the current theme: it does not modify your code.
+
+When the line height is greater than `1.0`:
+
+- the extra space is added below the text of each line. Clicking in this space places the cursor on the line above it.
+- backgrounds, highlights (selection, found words, logical blocks, etc.) and [change bars](#change-bars) cover the full height of the line, including the extra space.
+- the spacing remains proportional to the font size when you select **Method > View** > **Bigger Font** or **Smaller Font**.
 
 #### Change bars  
 
