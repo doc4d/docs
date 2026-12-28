@@ -7,13 +7,9 @@ title: OpenAIChatCompletionsStreamResult
 
 ## Inherits
 
-- [OpenAIResult](OpenAIResult.md)
- 
-## Properties
+- [OpenAIStreamResult](OpenAIStreamResult.md): `data`, `success`, `terminated`, `usage` and `errors`
 
-| Property  | Type                         | Description                                      |
-|-----------|------------------------------|--------------------------------------------------|
-| `data`      | Object                     | Contains the stream data sent by the server.    |
+A chunk of a streamed chat completion, received by `onData`: its choices hold `delta` messages.
 
 ## Computed Properties
 
@@ -21,14 +17,6 @@ title: OpenAIChatCompletionsStreamResult
 |------------|----------------------------------------|---------------------------------------------------------------------|
 | `choice`   | [OpenAIChoice](OpenAIChoice.md) | Returns a choice data, with a `delta` message.                             |
 | `choices`  | Collection  | Returns a collection of [OpenAIChoice](OpenAIChoice.md) data, with `delta` messages.           |
-
-### Overridden properties
-
-| Property     | Type                                   | Description                                                         |
-|--------------|----------------------------------------|---------------------------------------------------------------------|
-| `success`    | Boolean | Returns `True` if the streaming data was successfully decoded as an object. |
-| `terminated` | Boolean  | A Boolean indicating whether the HTTP request was terminated. ie `onTerminate` called.          |
-| `usage`      | Object   | Returns token usage information from the stream data (only available in the final chunk when `stream_options.include_usage` is set to `True`). |
 
 ### usage
 
