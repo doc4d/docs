@@ -76,6 +76,8 @@ In this context, you can open, edit, and save your component code in the Code ed
 - from the Component Methods section of the Explorer (shared code only)
 - in a dedicated component tab (all code)
 
+Quando os arquivos de um componente editável são modificados fora do 4D (por exemplo, após um *pull* de um repositório de controle de versão), eles são recarregados junto com o projeto host, seja pelo comando [`RELOAD PROJECT`](../commands/reload-project) ou quando a janela do aplicativo 4D volta para o primeiro plano.
+
 #### Editing shared component code
 
 [Exposed component classes](#sharing-of-classes) and [shared methods](#sharing-of-project-methods) of your component can be edited from the **Component Methods** tab of the Explorer.
