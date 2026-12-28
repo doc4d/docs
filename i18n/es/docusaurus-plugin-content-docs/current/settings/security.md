@@ -47,7 +47,7 @@ Cuando esta opción está marcada, se muestra el botón **Cambiar** en el cuadro
 
 #### Filtrado de comandos y métodos de proyecto en el editor de fórmulas y en los documentos de 4D View Pro y 4D Write Pro
 
-For security reasons, by default 4D restricts access to the commands, functions and project methods in the [Formula editor](https://doc.4d.com/4Dv20/4D/20.2/Formula-editor.200-6750079.en.html) in Application mode or added to multistyle areas (using [`ST INSERT EXPRESSION`](../commands/st-insert-expression)), 4D Write Pro and 4D View Pro documents: only certain 4D functions and project methods that have been explicitly declared using the [`SET ALLOWED METHODS`](../commands/set-allowed-methods) command can be used. Puede eliminar total o parcialmente este filtrado mediante las siguientes opciones.
+Por motivos de seguridad, de forma predeterminada, 4D restringe el acceso a los comandos, funciones y métodos proyecto en el [Editor de fórmulas](https://doc.4d.com/4Dv20/4D/20.2/Formula-editor.200-6750079.en.html) en modo Aplicación o añadidos a áreas multiestilo (mediante [`ST INSERT EXPRESSION`](../commands/st-insert-expression)), documentos 4D Write Pro y 4D View Pro: solo se pueden utilizar determinadas funciones de 4D y métodos proyecto que se hayan declarado explícitamente mediante el comando [`SET ALLOWED METHODS`](../commands/set-allowed-methods). Puede eliminar total o parcialmente este filtrado mediante las siguientes opciones.
 
 - **Activado para todos** (opción por defecto): el acceso a los comandos, funciones y métodos proyecto está restringido para todos los usuarios, incluidos el Diseñador y el Administrador.
 

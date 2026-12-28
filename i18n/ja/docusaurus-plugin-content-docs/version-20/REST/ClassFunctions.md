@@ -51,7 +51,7 @@ ORDAユーザークラスに定義された関数には、引数を渡すこと�
 - JSON コレクションがサポートしているスカラーなデータ型はすべて引数として渡せます。
 - エンティティやエンティティセレクションも引数として受け渡せます。この際、対応する ORDAオブジェクトにデータを割り当てるために RESTサーバーが使用する専用の属性 (__DATACLASS, __ENTITY, __ENTITIES, __DATASET) を JSONオブジェクトに含めなくてはなりません。
 
-See [this example](#receiving-an-entity-selection-as-parameter).
+詳細は[こちらの例題](#エンティティセレクションを引数として受け取る) を参照してください。
 
 ### スカラー値の引数
 
@@ -307,7 +307,7 @@ exposed Function pushData
 
 	$entity:=$1
 
-	$status:=checkData($entity) // $status is an object with a success boolean property
+	$status:=checkData($entity) // $status は success というブール型プロパティを持ったオブジェクト
 
 	$0:=$status
 
@@ -452,9 +452,9 @@ exposed Function putToSchool($school : Object) -> $status : Object
 	$status:=This.save()
 ```
 
-You run this request, called on a Students entity :
+Studentsエンティティを対象に次のリクエストを実行します:
 **POST** `http://127.0.0.1:8044/rest/Students(1)/putToSchool`
-Body of the request:
+リクエストの本文:
 
 ```
 [{
@@ -490,14 +490,14 @@ exposed Function setFinalExam()
 
     var $keys, $0 : Collection
 
-      //Entity selection
+      //エンティティセレクション
     $es:=$1
 
     $examResult:=$2
 
     $keys:=New collection()
 
-      //Loop on the entity selection
+      //エンティティセレクション内をループ
     For each ($student;$es)
         $student.finalExam:=$examResult
         $status:=$student.save()
@@ -553,13 +553,13 @@ var $ageAverage : Integer
 
 $remoteDS:=Open datastore(New object("hostname";"127.0.0.1:8044");"students")
 
-// $newStudent is a student entity to procees
+// $newStudent はこれから処理する student エンティティ
 $newStudent:=...
 $students:=$remoteDS.Students.query("school.name = :1";"Math school")
-// We add an entity to the $students entity selection on the client
+// クライアント上の$students エンティティセレクションにエンティティを追加する
 $students.add($newStudent) 
 
-// We call a function on the StudentsSelection class returning the age average of the students in the entity selection
-// The function is executed on the server on the updated $students entity selection which included the student added from the client
+// エンティティセレクション内の学生の平均年齢を返すStudentsSelection クラスの関数を呼び出す
+// この関数はサーバー上で実行され、クライアントから追加された学生を含む更新された$students エンティティセレクション上で実行されます
 $ageAverage:=$students.getAgeAverage()
 ```

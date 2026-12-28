@@ -76,6 +76,8 @@ Dans ce contexte, vous pouvez ouvrir, modifier et sauvegarder le code de vos com
 - dans la section Méthodes composants de l'Explorateur (code partagé uniquement)
 - dans un onglet dédié au composant (tout le code)
 
+When the files of an editable component are modified outside 4D (for example after a *pull* from a source control repository), they are reloaded along with the host project, either by the [`RELOAD PROJECT`](../commands/reload-project) command or when the 4D application window comes back to the foreground.
+
 #### Modification du code partagé des composants
 
 Les [classes exposées](#sharing-of-classes) et les [méthodes partagées](#sharing-of-project-methods) de vos composants peuvent être modifiées à partir de l'onglet **Méthodes composant** de l'Explorateur.
@@ -260,7 +262,7 @@ Un fichier de syntaxe (format JSON) est alors automatiquement créé lors de la 
 
 Si vous ne saisissez pas de [namespace](#declaring-the-component-namespace), les ressources des classes et des méthodes 'exposed' ne sont pas générées, même si l'option de fichier de syntaxe est cochée.
 
-Lorsque les fonctions et les constructeurs de vos classes sont documentés à l'aide d'un [bloc de commentaires situé au-dessus de leur déclaration](../Concepts/comments.md#comments-for-syntax-description, le fichier de syntaxe contient également leur description et les commentaires relatifs à leurs paramètres. Les projets hôtes les affichent ensuite sous forme de texte brut dans l'aide à la saisie et dans l'aide du composant compilé. Par exemple, avec la fonction suivante dans une classe de composant :
+Lorsque les fonctions et les constructeurs de vos classes sont documentés à l'aide d'un [bloc de commentaires situé au-dessus de leur déclaration](../Concepts/comments.md#syntax-description), le fichier de syntaxe contient également leur description et les commentaires relatifs à leurs paramètres. Les projets hôtes les affichent ensuite sous forme de texte brut dans l'aide à la saisie et dans l'aide du composant compilé. Par exemple, avec la fonction suivante dans une classe de composant :
 
 ```4d
 // Classe : Tools

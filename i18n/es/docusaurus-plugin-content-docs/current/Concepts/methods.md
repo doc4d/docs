@@ -40,7 +40,9 @@ Puede configurar sus **proyectos existentes** para guardar código sin tokens in
 "tokenizedText": false
 ```
 
-Este parámetro sólo se tiene en cuenta cuando se guardan los métodos. Los métodos existentes en sus proyectos no se modifican, a menos que los vuelva a guardar.
+Este parámetro sólo se tiene en cuenta cuando se guardan los métodos. Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation).
+
+You can also select the writing format and rewrite all the source files of an interpreted project from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing) or from the [command line](../Admin/cli.md#rewriting-project-source-files).
 
 ### Uso de tokens en fórmulas
 

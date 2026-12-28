@@ -350,7 +350,7 @@ The [empty action](../Desktop-legacy/standard-actions.md#-empty-string) leaves t
 
 [clear](../Desktop-legacy/standard-actions.md#clear) - [copy](../Desktop-legacy/standard-actions.md#copy) - [cut](../Desktop-legacy/standard-actions.md#cut) - [paste](../Desktop-legacy/standard-actions.md#paste) - [redo](../Desktop-legacy/standard-actions.md#redo) - [undo](../Desktop-legacy/standard-actions.md#undo) - [selectAll](../Desktop-legacy/standard-actions.md#selectall) - [computeExpressions](../Desktop-legacy/standard-actions.md#computeexpressions) - [freezeExpressions](../Desktop-legacy/standard-actions.md#freezeexpressions) - [visibleReferences](../Desktop-legacy/standard-actions.md#visiblereferences)
 
-#### Formatting
+#### Formato
 
 [backgroundColor/showDialog](../Desktop-legacy/standard-actions.md#backgroundcolorshowdialog) - [backgroundColor?value=\<color\>](../Desktop-legacy/standard-actions.md#backgroundcolorvaluecolor) - [color/showDialog](../Desktop-legacy/standard-actions.md#colorshowdialog) - [color?value=\<color\>](../Desktop-legacy/standard-actions.md#colorvaluecolor) - [font/showDialog](../Desktop-legacy/standard-actions.md#fontshowdialog) - [fontBold](../Desktop-legacy/standard-actions.md#fontbold) - [fontItalic](../Desktop-legacy/standard-actions.md#fontitalic) - [fontLinethrough](../Desktop-legacy/standard-actions.md#fontlinethrough) - [fontSize?value=\<size\>](../Desktop-legacy/standard-actions.md#fontsizevaluesize) - [fontUnderline](../Desktop-legacy/standard-actions.md#fontunderline)
 
@@ -372,7 +372,7 @@ The [empty action](../Desktop-legacy/standard-actions.md#-empty-string) leaves t
 
 #### 4D Write Pro standard actions
 
-[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)
+[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)
 
 ## Propiedades soportadas
 
@@ -387,7 +387,7 @@ Todos los botones comparten el mismo conjunto de propiedades básicas:
 
 Las propiedades específicas adicionales están disponibles para los botones de estilo [personalizado](#custom):
 
-[Background pathname](properties_TextAndPicture.md#background-pathname) - [Border color](./properties_BackgroundAndBorder.md#border-color) - [Border width](./properties_BackgroundAndBorder.md#border-width) - [Corner radius](./properties_BackgroundAndBorder.md#corner-radius) - [Default Button](properties_Appearance.md#default-button) - [Fill color](./properties_BackgroundAndBorder.md#background-color--fill-color) - [Horizontal Margin](properties_TextAndPicture.md#horizontal-margin) - [Icon Offset](properties_TextAndPicture.md#icon-offset) - [Vertical Margin](properties_TextAndPicture.md#vertical-margin)
+[Ruta de fondo](properties_TextAndPicture.md#background-pathname) - [Color del borde](./properties_BackgroundAndBorder.md#border-color) - [Ancho del borde](./properties_BackgroundAndBorder.md#border-width) - [Radio de las esquinas](./properties_BackgroundAndBorder.md#corner-radius) - [Botón por defecto](properties_Appearance.md#default-button) - [Color de relleno](./properties_BackgroundAndBorder.md#background-color--fill-color) - [Margen horizontal](properties_TextAndPicture.md#horizontal-margin) - [Desplazamiento del icono](properties_TextAndPicture.md#icon-offset) - [Margen vertical](properties_TextAndPicture.md#vertical-margin)
 
 ### Propiedades adicionales para botones planos y clásicos
 

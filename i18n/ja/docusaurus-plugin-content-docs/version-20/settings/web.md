@@ -35,7 +35,7 @@ TLS (HTTPSプロトコル) を使用したセキュアな HTTP接続に対して
 
 #### "4DSYNC" URLを使用したデータベースアクセスを許可
 
-*Compatibility Note*: This option is [deprecated](../WebServer/webServerConfig.md#deprecated-settings). 今後、HTTP を介したデータベースアクセスには ORDA のリモートデータストア機能と RESTリクエストの使用が推奨されます。
+*互換性に関する注記*: このオプションは [廃止予定](../WebServer/webServerConfig.md#廃止予定の設定) です。今後、HTTP を介したデータベースアクセスには ORDA のリモートデータストア機能と RESTリクエストの使用が推奨されます。
 
 ### パス
 
@@ -87,7 +87,7 @@ Webページキャッシュを有効化します。[キャッシュ](../WebServe
 
 #### 旧式セッション (シングルプロセスセッション)
 
-*Compatibility Note:* This option is only available in databases/projects created with a 4D version prior to 4D v18 R6.
+*互換性に関する注記*: このオプションは 4D v18 R6 以前のバージョンで作成されたデータベース/プロジェクトでのみ利用可能です。
 
 このオプションは 4D HTTP サーバーの旧式ユーザーセッションの管理を有効化します。この機構は [Webセッション管理(旧式)](https://doc.4d.com/4Dv19/4D/19/Web-Sessions-Management-Legacy.300-5391806.ja.html) にて詳細に説明されています。[旧式セッション (自動セッション管理)](../WebServer/webServerConfig.md#旧式セッション-自動セッション管理) 参照。
 
@@ -127,7 +127,7 @@ Webサーバーに対して適用する認証システムを設定します。 3
 BASIC認証のパスワード<br/>
 DIGEST認証のパスワード
 
-**カスタムの認証** を使用することが推奨されています。 See [**Authentication**](../WebServer/authentication.md) chapter in the *Web Development* documentation.
+**カスタムの認証** を使用することが推奨されています。 *Web 開発* ドキュメンテーションの[**認証**](../WebServer/authentication.md) の章を参照ください。
 
 ## オプション (II)
 
@@ -159,7 +159,7 @@ CORSサービスで許可されたホストとメソッドの一覧。 [CORS設�
 
 ### ログフォーマット
 
-Starts or stops the recording of requests received by the 4D web server in the *logweb.txt* file and sets its format. [ログの記録](../WebServer/webServerConfig.md#ログの記録) 参照。
+4D Web サーバーが受け取るリクエストのログを開始/停止します。ログは、*logweb.txt* ファイルに記録され、そのフォーマットを指定することができます。[ログの記録](../WebServer/webServerConfig.md#ログの記録) 参照。
 
 > リクエストのログファイルの有効/無効は [WEB SET OPTION](https://doc.4d.com/4dv19R/help/command/ja/page1210.html) コマンドを使用したプログラミングでも切り替えられます。
 
@@ -255,7 +255,7 @@ ELF (Extended Log Format) または WLF (WebStar Log Format) を選択すると�
 
 このエリアでは 4D を Webサービスサーバーとして使用する (つまり、Webサービスの形でプロジェクトメソッドを公開する) ための設定をおこないます。
 
-- **Webサービスリクエストを許可する**: このオプションを使用して Webサービスクライアントからのリクエストを受け付けるかどうかを設定します。 If this option has not been checked, 4D refuses SOAP requests and does not generate a WSDL - even if methods have the *Published in WSDL* attribute. このオプションが選択されていない場合、4D は SOAPリクエストを拒否し、メソッドが<em x-id="4">WSDLを公開</em> 属性を設定されていても WSDL を生成しません。
+- **Webサービスリクエストを許可する**: このオプションを使用して Webサービスクライアントからのリクエストを受け付けるかどうかを設定します。このオプションが選択されていない場合、4D は SOAPリクエストを拒否し、メソッドが *WSDLを公開* 属性を設定されていても WSDL を生成しません。このオプションが選択されていない場合、4D は SOAPリクエストを拒否し、メソッドが<em x-id="4">WSDLを公開</em> 属性を設定されていても WSDL を生成しません。
 - **Webサービス名:** このエリアでは Webサービスの "包括的な名称" を変更できます。この名前は、SOAPサーバーレベルでサービスを識別するために使用されます。デフォルトで 4D は "A_WebService" を使用します。
 - **Webサービス名:** このエリアでは Webサービスの "包括的な名称" を変更できます。 この名前は、SOAPサーバーレベルでサービスを識別するために使用されます。 デフォルトで 4D は "A_WebService" を使用します。インターネットに公開される各 Webサービスはユニークでなければなりません。 Webサービス名をユニークにするために XML名前空間が使用されます。名前空間は任意の文字列で、XMLタグをユニークに識別するために使用されます。典型的には、名前空間は会社の URL で始まります (http://mycompany.com/mynamespace)。指定された文字列がユニークである限り、指定した URL に何か付け加える必要はありません。デフォルトで 4D は以下の名前空間を使用します: http://www.4d.com/namespace/default。
 

@@ -53,7 +53,7 @@ Los índices compuestos almacenan los valores combinados de dos o más campos pa
 
 En el editor de estructuras, los índices compuestos solo se pueden crear usando el cuadro de diálogo de creación de índices. Para una descripción detallada de este cuadro de diálogo, consulte la sección "Crear un índice" a continuación.
 
-### Keywords indexes
+### Índice de palabras claves
 
 Puede utilizar un tipo específico de índice con los campos Alfa, Texto e Imagen: un índice de palabras claves.
 

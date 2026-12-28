@@ -164,7 +164,7 @@ Class オブジェクトそのものは [共有オブジェクト](shared.md) �
 
 クライアント/サーバーアプリケーションのコンテキストにおいては、 `local` または `server` キーワードを使用することで、どちらのマシン上で関数を実行すべきかを指定することができます。これらのキーワードはORDA データモデル関数と共有シングルトン/セッションシングルトン関数でのみ使用することができます。詳細については、後述の [local および server 関数](#local-および-server) の項目を参照ください。
 
-In ORDA data model classes and singleton classes, the [`exposed`](../ORDA/ordaClasses.md#exposed-vs-non-exposed-functions) keyword allows a function to be called by REST requests.
+ORDA データモデルクラスとシングルトンクラスにおいては、[`exposed`](../ORDA/ordaClasses.md#公開vs非公開関数) キーワードを使用すると、関数をREST リクエストから呼び出すことができるようにします。
 
 関数名は [プロパティ名の命名規則](Concepts/identifiers.md#オブジェクトプロパティ) に準拠している必要があります。
 

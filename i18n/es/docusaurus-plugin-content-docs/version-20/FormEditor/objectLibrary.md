@@ -12,7 +12,7 @@ Puede utilizar librerías de objetos en sus formularios. Una librería de objeto
 
 ## Utilización de la librería de objetos estándar
 
-The standard object library is available from the Form editor: click on the following button in the toolbar:  
+La librería de objetos estándar está disponible en el editor de formularios: haga clic en el siguiente botón de la barra de herramientas:  
 ![](../assets/en/FormEditor/library1.png)
 
 La librería se muestra en una ventana aparte:

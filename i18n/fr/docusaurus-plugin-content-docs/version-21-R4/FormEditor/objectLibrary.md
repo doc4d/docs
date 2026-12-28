@@ -12,7 +12,7 @@ Vous pouvez utiliser des bibliothèques d'objets dans vos formulaires. Une bibli
 
 ## Utilisation de la bibliothèque d'objets standard
 
-The standard object library is available from the Form editor: click on the following button in the toolbar:  
+La bibliothèque d'objets standard est accessible depuis l'éditeur de formulaires : cliquez sur le bouton suivant dans la barre d'outils :  
 ![](../assets/en/FormEditor/library1.png)
 
 La bibliothèque est affichée dans une fenêtre séparée :
@@ -36,7 +36,7 @@ La fenêtre présente les caractéristiques principales suivantes :
 
 Cette bibliothèque est en lecture seule. Si vous souhaitez modifier des objets par défaut ou créer votre propre bibliothèque d'objets préconfigurés ou vos formulaires projets, vous devez créer une bibliothèque d'objets personnalisée (voir ci-dessous).
 
-To get information about an object, simply hover your mouse over it to display its tooltip. All objects proposed in the standard object library are also described in [this section](https://doc.4d.com/4Dv21/4D/21/Library-objects.200-7676601.en.html).
+Pour obtenir des informations sur un élément, il suffit de passer la souris dessus pour afficher son info-bulle. Tous les objets proposés dans la bibliothèque d'objets standard sont également décrits dans [cette section](https://doc.4d.com/4Dv21/4D/21/Library-objects.200-7676601.en.html).
 
 ## Créer et utiliser des bibliothèques d'objets personnalisées
 

@@ -121,7 +121,7 @@ Class constructor($start : Integer; $name : Text)
 	This.name:=$name || "default name"
 ```
 
-You can display:
+Puede mostrar:
 
 ![tips](../assets/en/Concepts/comments-tips.png)
 

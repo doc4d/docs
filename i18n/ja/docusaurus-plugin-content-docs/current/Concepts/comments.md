@@ -5,12 +5,12 @@ title: コメント
 
 ## 基本
 
-コメントとは、コード内の実行されないテキストのことです。これらのテキストは、コード実行時にインタープリターによって無視されます。 Specific features rely on comments for documenting and tagging your code.
+コメントとは、コード内の実行されないテキストのことです。これらのテキストは、コード実行時にインタープリターによって無視されます。特定の機能では、コードのドキュメント化やタグ付けしたりするためのコメントに依存します。
 
 コメントの書き方は2通りあります:
 
 - `//` 記号の後はすべてコメントとして扱われるため、これを使って1行のコメントが書けます
-- `/* ... */` for inline or multiline comments.
+- `/* ... */` はインラインまたは複数行コメントに使用されます。
 
 これらの書き方は同時に使用できます。
 
@@ -39,7 +39,7 @@ For /* インラインコメント */ ($vCounter;1;100)
 End for
 ```
 
-- **Multiline comment blocks** allow commenting an unlimited number of lines. この形式のコメントは入れ子にすることができ、4D コードエディターではこれを展開したり折りたたんだりすることができます。例:
+- **マルチラインコメント** は複数行にわたるコメントのことです。この形式のコメントは入れ子にすることができ、4D コードエディターではこれを展開したり折りたたんだりすることができます。例:
 
 ```4d
 For ($vCounter;1;100)
@@ -55,58 +55,58 @@ End for
 
 ## シンタックス詳細のコメント
 
-Comments can describe the syntax of your methods, class functions, or constructors.
+コメントを使用して、メソッド、クラス関数、あるいはコンストラクターのシンタックスを記述することができます。
 
-- For a method, write the comment block in the first lines of the method. In the 4D code editor, comments are displayed in its [Help tips](../code-editor/write-class-method.md#help-tips) (the 5 first lines are displayed).
-- For a class function or constructor, write the comment block immediately above the `Function` or `Class constructor` declaration. Comments are displayed with the signature in 4D code assistance and in VS Code (completion details, help tips, and signature help). Add a dedicated comment for every parameter with the `// $paramName: <text>` syntax (see below).
+- メソッドにおいては、メソッドの最初の数行にコメントブロックを書きます。 4D コードエディターでは、コメントは[ヘルプ tips](../code-editor/write-class-method.md#ヘルプtips) 内に表示されます(最初の5行が表示されます)。
+- クラス関数またはクラスコンストラクターにおいては、`Function` あるいは `Class constructor` の宣言の直上にコメントブロックを書きます。コメントは、4D コードアシスタントおよびVS Code 内(補完詳細、ヘルプTips、および署名ヘルプ) に、署名とともに表示されます。 `// $paramName: <text>` シンタックスを使用することで、各引数に対して詳細なコメントを追加することができます(以下参照)。
 
 例:
 
 ```4d
 
-// Adds or updates a local dependency (as a file URL) in the "dependencies" object of the environment file
-// $folder: folder of the dependency to register
-// $optionalName: optional dependency name (defaults to the folder's full name)
+// 環境ファイル内の"dependencies" オブジェクト内のローカルの依存関係(ファイルURL) を追加または更新します
+// $folder: 登録する依存関係のフォルダ
+// $optionalName: オプションの依存関係の名前(デフォルトはフォルダの完全名)
 #DECLARE($folder : 4D.Folder; $optionalName : Text)
 
-//...code
+//...コード
 
 ```
 
-The comment block follows these rules:
+コメントブロックは以下のルールに従います:
 
-- It is made of `//` lines and/or a `/* */` block. Each line of a `/* */` block is handled like a `//` line, and the `/*` and `*/` markers are not displayed.
-- For a class function or constructor, it must be placed immediately above the declaration. A blank line between the comment block and the declaration breaks the association: only the signature is displayed.
-- Each comment block is associated only with the next declaration, even when it is written right after the code of the previous function.
-- Only the saved code is read: after you edit a comment, the code assistance shows the new text once the class is saved.
-- The text is displayed as plain text: Markdown markers such as `**` or `*` are shown as written.
+- コメントは `//` のコメント行か、 `/* */` のコメントブロックで構成されています。 `/* */` ブロック内の各行は、 `//` のコメント行のように扱われ、 `/*` および `*/` マーカーは表示されません。
+- クラス関数やクラスコンストラクターにおいては、コメントは宣言の直上に記述される必要があります。コメントブロックと宣言の間に空白行があった場合にはそのつながりは解除されます: その場合には署名のみが表示されます。
+- 各コメントブロックは次の宣言とのみ関連づけられています。これは前の関数のコードのすぐ後に書かれていた場合でも同様です。
+- 保存されたコードのみが読み込まれます: コメントを編集した後、その新しいテキストは、クラスが保存された後で初めてコードアシスタントによって表示されます。
+- このテキストは標準テキストとして表示されます: `**` または `*` などのマークダウンマーカーは記入された通りに表示されます。
 
 #### 例題 1
 
-You want to document a function and its parameter so that they are displayed in the code editor:
+関数に対して、その引数がコードエディターに表示されるようにドキュメントを記述したい場合を考えます:
 
 ```4d
 // Class: Invoice
 
-// Returns the price with taxes
-// The rate is a percentage
-// $rate: tax rate to apply (20 for 20%)
+// 税込価格を返す
+// 税率はパーセント単位
+// $rate: 適用する税率(20 は 20% の意味)
 Function priceWithTaxes($rate : Real) : Real
 	return This.price*(1+($rate/100))
 ```
 
-When you type `$invoice.priceWithTaxes(` in a method, the help displays the signature with:
+メソッド内で`$invoice.priceWithTaxes(` と入力すると、ヘルプは署名とともに以下を表示します:
 
 ```
-Returns the price with taxes
-The rate is a percentage
+税込価格を返す
+税率はパーセント単位
 
-$rate: tax rate to apply (20 for 20%)
+$rate: 適用する税率(20 は 20% の意味)
 ```
 
 #### 例題 2
 
-You want to document a class constructor with a `/* */` block:
+クラスコンストラクターのドキュメンテーションを `/* */` ブロックで記述したい場合を考えます:
 
 ```4d
 // Class: Counter
@@ -114,22 +114,22 @@ property value : Integer
 property name : Text
 
 /*
-Creates a counter starting at a value
-$start: initial value of the counter
-{$name}: name of the counter
+value から開始するカウンターを作成します
+$start: カウンターの初期値
+{$name}: カウンターの名前
 */
 Class constructor($start : Integer; $name : Text)
 	This.value:=$start
 	This.name:=$name || "default name"
 ```
 
-You can display:
+以下のように表示されます:
 
 ![tips](../assets/en/Concepts/comments-tips.png)
 
-## Comments for specific features
+## 特定の機能のためのコメント
 
-### Code navigation markers
+### コードナビゲーションマーカー
 
-Code navigation markers such as `MARK:`, `TODO:`, and `FIXME:` are inserted through comments. See [Manual tagging](../code-editor/write-class-method.md#manual-tagging).
+`MARK:`、 `TODO:`、 および `FIXME:` などのコードナビゲーションマーカーはコメントを通して挿入されます。[手動タグ](../code-editor/write-class-method.md#手動タグ) を参照してください。
 
