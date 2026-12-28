@@ -76,6 +76,8 @@ title: コンポーネントの開発
 - エクスプローラーのコンポーネントメソッドのセクションから(公開されたコードのみ)
 - 専用のコンポーネントタブで(全てのコード)
 
+When the files of an editable component are modified outside 4D (for example after a *pull* from a source control repository), they are reloaded along with the host project, either by the [`RELOAD PROJECT`](../commands/reload-project) command or when the 4D application window comes back to the foreground.
+
 #### 公開されたコンポーネントコードを編集する
 
 コンポーネントの[公開されたコンポーネントクラス](#クラスの共有) および [共有されたメソッド](#プロジェクトメソッドの共有) はエクスプローラーの**コンポーネントメソッド** タブから編集することができます。
@@ -260,7 +262,7 @@ $rect:=cs.eGeometry._Rectangle.new(10;20)
 
 [コンポーネント名前空間](#コンポーネント名前空間の宣言) を入力しない場合、シンタックスファイル生成のオプションがチェックされていても、クラスや公開メソッド用のリソースは生成されません。
 
-When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#comments-for-syntax-description, the syntax file also contains their description and parameter comments. ホストプロジェクトはそれらをコード保管の中に平文テキストとして表示し、またコンパイルされたコンポーネントのヘルプにも表示します。例えば、コンポーネントのクラスに以下のような関数があった場合:
+When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#syntax-description), the syntax file also contains their description and parameter comments. ホストプロジェクトはそれらをコード保管の中に平文テキストとして表示し、またコンパイルされたコンポーネントのヘルプにも表示します。例えば、コンポーネントのクラスに以下のような関数があった場合:
 
 ```4d
 // Class: Tools

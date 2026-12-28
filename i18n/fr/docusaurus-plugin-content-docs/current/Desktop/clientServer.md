@@ -3,11 +3,11 @@ id: clientServer
 title: Développement
 ---
 
-This section describes specificities and features related to the development of client/server 4D applications.
+Cette section décrit les spécificités et les caractéristiques liées au développement d'applications 4D de type client/serveur.
 
 :::info
 
-See also [ORDA client/server optimizations](../ORDA/client-server-optimization.md).
+Voir également [Optimisations client/serveur ORDA](../ORDA/client-server-optimization.md).
 
 :::
 
@@ -135,9 +135,9 @@ Voici la liste des commandes qui ne doivent PAS être utilisées dans les procé
 [`SET USER ALIAS`](../commands/set-user-alias)  
 [`SHOW MENU BAR`](../commands/show-menu-bar)
 
-### Commands with no effect on the server
+### Commandes sans effet sur le serveur
 
-The following commands have no effect when they are executed within a stored procedure on the server. Aucun code d'erreur spécifique n'est retourné.
+Les commandes suivantes n'ont aucun effet lorsqu'elles sont exécutées au sein d'une procédure stockée sur le serveur. Aucun code d'erreur spécifique n'est retourné.
 
 [`GRAPH`](../commands/graph)  
 [`MESSAGES OFF`](../commands/messages-off)  
@@ -202,7 +202,7 @@ Vous pouvez obtenir la liste et la distribution des tâches (nombre de méthodes
 
 Comme tous les process, chaque procédure stockée, méthode base et trigger a sa propre table de variables process. Ces variables process peuvent être créées et utilisées de manière dynamique pendant chaque phase de l'exécution.
 
-4D Server maintient une table de [variables interprocess] (../Concepts/variables.md#interprocess-variables) (*obsolète*). La portée de ces variables est le poste serveur. Lorsque 4D Server exécute une base compilée, la définition de la table des variables interprocess est commune entre le serveur et les machines clientes, chaque machine possédant sa propre instance.
+4D Server maintient une table de [variables interprocess](../Concepts/variables.md#interprocess-variables) (*obsolète*). La portée de ces variables est le poste serveur. Lorsque 4D Server exécute une base compilée, la définition de la table des variables interprocess est commune entre le serveur et les machines clientes, chaque machine possédant sa propre instance.
 
 ## Ensembles et sélections temporaires
 
@@ -289,7 +289,7 @@ Chaque client dispose en local d'une copie de ce dossier. Le contenu du dossier 
 En outre, les postes clients peuvent être "notifiés" dynamiquement en cours de session lorsque le contenu du dossier **Resources** sur le serveur a été modifié par un développeur. Cette notification peut être déclenchée :
 
 - automatiquement par le serveur, deux minutes après la dernière modification effectuée par un client (cette temporisation permet d’éviter les notifications intempestives en cas de copie de nombreux fichiers).
-- or manually via the **Notify clients** command in the action menu of the [**Resources explorer**](https://doc.4d.com/4Dv20/4D/20.2/Using-the-Resources-explorer.300-6750254.en.html) on the Toolbox of the client machine at the origin of the modification.
+- ou manuellement via la commande **Notifier les clients** dans le menu d'actions de l'[**Explorateur de ressources**](https://doc.4d.com/4Dv20/4D/20.2/Using-the-Resources-explorer.300-6750254.en.html) situé dans la Boîte à outils de la machine cliente à l'origine de la modification.
 - par programmation, via la commande [`NOTIFY RESOURCES FOLDER MODIFICATION`](../commands/notify-resources-folder-notification). Cette commande est utile en cas de modification du contenu du dossier **Resources** sur le poste serveur via une procédure stockée.
 
 Côté client, le mode de prise en compte de l’information de modification (la notification) dépend du paramétrage de la propriété [**Mise à jour du dossier "Resources" en cours de session**](../settings/client-server.md#update-resources-folder-during-a-session). Elle peut également être définie individuellement via le sélecteur [`Auto synchro resources folder` de la commande `SET DATABASE PARAMETER`](../commands/set-database-parameter#auto-synchro-resources-folder-48). Trois choix sont proposés : **pas de synchronisation**, **synchronisation automatique** ou **demander**. Pour plus d'informations, veuillez vous référer à la section [**Options Réseau et Client-Serveur** ](../settings/client-server.md#update-resources-folder-during-a-session).

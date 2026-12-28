@@ -3,7 +3,7 @@ id: getting-started
 title: はじめに
 ---
 
-4D View Pro is a [4D component](Concepts/components.md) that includes a [4D form area](FormObjects/viewProArea_overview.md) and specific [methods](method-list.md). これにより、先進的なスプレッドシート機能をプロジェクトに埋め込むことが可能です。
+4D View Pro は、[4D フォームエリア](FormObjects/viewProArea_overview.md) と専用の [メソッド](method-list.md) が含まれる [4Dコンポーネント](Concepts/components.md) です。これにより、先進的なスプレッドシート機能をプロジェクトに埋め込むことが可能です。
 
 ![](../assets/en/ViewPro/vpSpreadsheet.png)
 
@@ -12,7 +12,7 @@ title: はじめに
 
 :::note
 
-Go to the [Library table](../Notes/updates.md#library-table-4d-20-lts) to know the SpreadJS version integrated in your 4D release.
+お使いの4D リリースにおいてどのバージョンのSpreaJS が統合されているかを知るためには、[ライブラリの一覧](../Notes/updates.md#ライブラリの一覧-4d-20-lts) を参照してください。
 
 :::
 
@@ -36,7 +36,7 @@ Go to the [Library table](../Notes/updates.md#library-table-4d-20-lts) to know t
 
 > 4D View Pro エリアは、[オフスクリーンでも作成・使用する](method-list.md#vp-run-offscreen-area) ことができます。
 
-You can [configure the area](configuring.md) using the Property List and 4D View Pro methods.
+[エリアの設定](configuring.md) は、プロパティリストと 4D View Pro メソッドを使っておこないます。
 
 ## セレクション、入力、およびナビゲージョンの基本
 
@@ -85,7 +85,7 @@ You can [configure the area](configuring.md) using the Property List and 4D View
 
 - 列や行のヘッダーをクリックした場合: コンテンツの **挿入**、**削除**、**非表示**、**再表示**
 - セルあるいはセルレンジのクリック:
-  - **Filter**: allows hiding row through filters (see [Filtering rows](https://www.grapecity.com/spreadjs/docs/versions/v14/online/filter.html) in the SpreadJS documentation).
+  - **フィルター**: フィルターを使用して行を非表示にします(詳細についてはSpreadJS のドキュメンテーションの[Filtering rows](https://www.grapecity.com/spreadjs/docs/versions/v14/online/filter.html) の章を参照してください)。
   - **ソート**: 列のコンテンツを並べ替えます。
   - **コメントの挿入**: ユーザーコメントを入力できます。コメントが入力されているセルには、小さな赤い三角形が表示されます:  
     ![](../assets/en/ViewPro/vpContext2.PNG)
@@ -94,11 +94,11 @@ You can [configure the area](configuring.md) using the Property List and 4D View
 
 4D View Pro メソッドは、ほかの 4Dランゲージコマンドと同様に 4D のコードエディターにて使用することができます。
 
-Since 4D View Pro is a built-in 4D component, you can access its list of methods from the Explorer, in the **Component Methods** section:
+4D View Pro はビルトインの 4Dコンポーネントであるため、そのメソッドの一覧はエクスプローラーにおいて、メソッドページの **コンポーネントメソッド** 内に表示されます:
 
 ![component-methods](../assets/en/ViewPro/explorer-methods.png)
 
-For a detailed list of component methods, see [Method list](method-list.md).
+コンポーネントメソッドの詳細な一覧については [メソッドリスト](method-list.md) を参照ください。
 
 ### 4D View Proのエリアの操作
 
@@ -106,7 +106,7 @@ For a detailed list of component methods, see [Method list](method-list.md).
 
 ![](../assets/en/ViewPro/vpDocument.PNG)
 
-Most of 4D View Pro methods require a *vpAreaName* parameter, which is the [**4D View Pro form area name**](FormObjects/viewProArea_overview.md) (4D form object). このエリア名は、[オブジェクト名](FormObjects/properties_Object.md#オブジェクト名) プロパティの値のことです。
+ほとんどの 4D View Pro メソッドは、[4D View Pro のフォームエリア名](FormObjects/viewProArea_overview.md) (4Dフォームオブジェクト) を *vpAreaName* 引数として必要とします。このエリア名は、[オブジェクト名](FormObjects/properties_Object.md#オブジェクト名) プロパティの値のことです。
 
 たとえば、"myVpArea" という名前の 4D View Pro エリアの列数を設定するには、次のように書きます:
 
@@ -118,7 +118,7 @@ VP SET COLUMN COUNT("myVpArea";5)
 
 ### レンジオブジェクトの使い方
 
-Some 4D View Pro methods require a *rangeObj* parameter. 4D View Pro におけるレンジとは、スプレッドシート内の特定のエリアを参照するオブジェクトです。このエリアは、1つ以上のセルで構成されます。 4D View Pro メソッドを使って、作成したレンジを他のメソッドに受け渡し、ドキュメントの特定箇所に対して読み取りや書き込み操作をおこなうことができます。
+4D View Pro のメソッドの中には、*rangeObj* 引数を必要とするものがあります。 4D View Pro におけるレンジとは、スプレッドシート内の特定のエリアを参照するオブジェクトです。このエリアは、1つ以上のセルで構成されます。 4D View Pro メソッドを使って、作成したレンジを他のメソッドに受け渡し、ドキュメントの特定箇所に対して読み取りや書き込み操作をおこなうことができます。
 
 たとえば、次のセルに対応するレンジオブジェクトを作成したい場合:
 

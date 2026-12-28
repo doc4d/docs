@@ -391,7 +391,7 @@ Si les caractères saisis correspondent à différents types d'objets, la liste 
 
 > Pour des raisons pratiques, vous pouvez désactiver l'affichage automatique de la liste des suggestions pour les **constantes**, les **variables (locales ou interprocess) et attributs d'objets**, les **tables** et/ou les **prototypes**. Ces options se trouvent dans **Préférences** > **Méthodes** > **Options**
 
-Lorsqu'une fonction ou un constructeur de classe proposé est documenté par un [bloc de commentaires situé au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description, sa description et les commentaires relatifs à ses paramètres s'affichent avec sa signature dans les détails de la suggestion.
+Lorsqu'une fonction ou un constructeur de classe proposé est documenté par un [bloc de commentaires situé au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description), sa description et les commentaires relatifs à ses paramètres s'affichent avec sa signature dans les détails de la suggestion.
 
 #### Noms de propriétés d'objets
 
@@ -563,7 +563,7 @@ La [barre d'état](#status-bar) fournit également des informations contextuelle
 
 ## Commenter / Ne pas commenter
 
-Le langage 4D supporte les [commentaires](../Concepts/quick-tour.md#comments), qui sont des lignes de code inactives. L'éditeur de code n'applique pas de style particulier dans les commentaires. La longueur des commentaires est limitée à la taille maximale de 32 000 caractères par ligne.
+Le langage 4D supporte les [commentaires](../Concepts/comments.md), qui sont des lignes de code inactives. L'éditeur de code n'applique pas de style particulier dans les commentaires. La longueur des commentaires est limitée à la taille maximale de 32 000 caractères par ligne.
 
 Il existe deux types de commentaires : `//commentaire` (commentaire sur une seule ligne) et `/*commentaire*/` (commentaires en ligne ou blocs de commentaires multilignes).
 

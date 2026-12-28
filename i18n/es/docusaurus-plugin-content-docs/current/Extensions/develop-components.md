@@ -76,6 +76,8 @@ En este contexto, puede abrir, editar y guardar el código de su componente en e
 - de la sección Métodos del componente del Explorador (sólo código compartido)
 - en una pestaña de componente dedicado (todo el código)
 
+When the files of an editable component are modified outside 4D (for example after a *pull* from a source control repository), they are reloaded along with the host project, either by the [`RELOAD PROJECT`](../commands/reload-project) command or when the 4D application window comes back to the foreground.
+
 #### Edición del código de componentes compartidos
 
 Las [clases expuestas del componente](#sharing-of-classes) y los [métodos compartidos](#sharing-of-project-methods) de su componente pueden editarse desde la pestaña **Métodos del componente** del Explorador.
@@ -260,7 +262,7 @@ Un archivo de sintaxis (formato JSON) se crea automáticamente durante la fase d
 
 Si no ingresa un [namespace](#declaring-the-component-namespace), los recursos de las clases y de los métodos exposed no se generan incluso si la opción de archivo de sintaxis está marcada.
 
-When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#comments-for-syntax-description, the syntax file also contains their description and parameter comments. Host projects then display them as plain text in the code completion and help of the compiled component. For example, with the following function in a component class:
+When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#syntax-description), the syntax file also contains their description and parameter comments. Host projects then display them as plain text in the code completion and help of the compiled component. For example, with the following function in a component class:
 
 ```4d
 // Class: Tools

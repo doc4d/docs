@@ -45,7 +45,7 @@ title: デバッガー
 
 ### ランタイムエラー
 
-In compiled applications, you might obtain errors that you don't see in [interpreted mode](../Concepts/interpreted.md). 次に例を示します:
+コンパイルされたアプリケーション内では、 [インタープリターモード](../Concepts/interpreted.md) では見ないエラーに遭遇することがあるかもしれません。次に例を示します:
 
 ![runtime-error](../assets/en/Debugging/runtimeError.png)
 

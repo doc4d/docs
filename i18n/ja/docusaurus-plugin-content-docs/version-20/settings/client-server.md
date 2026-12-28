@@ -20,7 +20,7 @@ title: クライアント-サーバーページ
 
 #### 公開名
 
-This option lets you change the publication name of a 4D Server database, *i.e.*, the name displayed on the dynamic **Available** tab of the connection dialog box (see the [Connecting to a 4D Server Database](https://doc.4d.com/4Dv20/4D/20/Connecting-to-a-4D-Server-Database.300-6330563.en.html) section). デフォルトで 4D Server はプロジェクトファイル名を使用します。これを好きな名前に変更できます。
+このオプションを使用することで4D Server データベースの公開名を変更することができます。これはつまり、接続ダイアログボックスの動的な **利用可能** タブに表示される名前のことです(詳細は[4D Server データベースへの接続](https://doc.4d.com/4Dv20/4D/20/Connecting-to-a-4D-Server-Database.300-6330563.ja.html) の章を参照してください)。デフォルトで 4D Server はプロジェクトファイル名を使用します。これを好きな名前に変更できます。
 
 > このパラメーターはカスタムのクライアント-サーバーアプリケーションでは使用されません。クライアントアプリケーションは接続ダイアログを経由せずにサーバーに直接接続します。しかしエラーが発生すると、このダイアログが表示されます。 この場合、サーバーアプリケーションの公開名はコンパイルされたプロジェクトの名前です。
 
@@ -48,11 +48,11 @@ TCPプロトコルを使用して、1台のマシン上で複数の 4Dアプリ�
 
 #### ドメインサーバーによるユーザーの認証
 
-このオプションは Windows上の 4D Server データベースにおいて SSO (*Single Sign On*) 機能の実装を可能にします。このオプションを有効にすると、4D はバックグラウンドで Windows ドメインサーバーの Active Directory に接続し、提供されている認証トークンを取得します。 This option is described in the [Single Sign On (SSO) on Windows](https://doc.4d.com/4Dv19/4D/19/Single-Sign-On-SSO-on-Windows.300-5422467.en.html) section.
+このオプションは Windows上の 4D Server データベースにおいて SSO (*Single Sign On*) 機能の実装を可能にします。このオプションを有効にすると、4D はバックグラウンドで Windows ドメインサーバーの Active Directory に接続し、提供されている認証トークンを取得します。このオプションの詳細については[Windows でのシングルサインオン(SSO)](https://doc.4d.com/4Dv19/4D/19/Single-Sign-On-SSO-on-Windows.300-5422467.ja.html) のページをご参照ください。
 
 #### サービスプリンシパル名 (SPN)
 
-Single Sign On (SSO) が有効になっている場合 (上述参照)、認証プロトコルにケルベロスを使用するには、このフィールドを設定する必要があります。 This option is described in the [Single Sign On (SSO) on Windows](https://doc.4d.com/4Dv19/4D/19/Single-Sign-On-SSO-on-Windows.300-5422467.en.html) section.
+Single Sign On (SSO) が有効になっている場合 (上述参照)、認証プロトコルにケルベロスを使用するには、このフィールドを設定する必要があります。このオプションの詳細については[Windows でのシングルサインオン(SSO)](https://doc.4d.com/4Dv19/4D/19/Single-Sign-On-SSO-on-Windows.300-5422467.ja.html) のページをご参照ください。
 
 #### クライアント/サーバー接続タイムアウト
 

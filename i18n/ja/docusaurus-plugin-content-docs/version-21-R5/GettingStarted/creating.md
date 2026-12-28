@@ -31,6 +31,12 @@ OS によって許可されている名称であれば使用可能です。し�
 
 これで、プロジェクトの開発を始めることができます。
 
+## 変更の保存
+
+[開発セッション](../Project/overview.md#開発) の途中では、4D がソースファイルの追加、変更、削除を検知すると自動的にプロジェクトが保存されてリロードされます。 It is the case when a file was directly edited from the 4D IDE, or after the 4D application window moves to the foreground or background.
+
+You can trigger a manual update of the project files at any time using the [`RELOAD PROJECT`](../commands/reload-project) command.
+
 ## プロジェクトを開く
 
 既存のプロジェクトを 4D で開くには:

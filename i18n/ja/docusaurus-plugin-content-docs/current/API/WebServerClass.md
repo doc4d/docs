@@ -26,6 +26,7 @@ Webサーバーオブジェクトは [`WEB Server`](../commands/web-server) コ�
 | [<!-- INCLUDE #WebServerClass.CORSSettings.Syntax -->](#corssettings)<br/><!-- INCLUDE #WebServerClass.CORSSettings.Summary -->                                           |
 | [<!-- INCLUDE #WebServerClass.debugLog.Syntax -->](#debuglog)<br/><!-- INCLUDE #WebServerClass.debugLog.Summary -->                                                       |
 | [<!-- INCLUDE #WebServerClass.defaultHomepage.Syntax -->](#defaulthomepage)<br/><!-- INCLUDE #WebServerClass.defaultHomepage.Summary -->                                  |
+| [<!-- INCLUDE #WebServerClass.getUsage().Syntax -->](#getusage)<br/><!-- INCLUDE #WebServerClass.getUsage().Summary -->                                                   |
 | [<!-- INCLUDE #WebServerClass.handlers.Syntax -->](#handlers)<br/><!-- INCLUDE #WebServerClass.handlers.Summary -->                                                       |
 | [<!-- INCLUDE #WebServerClass.HSTSEnabled.Syntax -->](#hstsenabled)<br/><!-- INCLUDE #WebServerClass.HSTSEnabled.Summary -->                                              |
 | [<!-- INCLUDE #WebServerClass.HSTSMaxAge.Syntax -->](#hstsmaxage)<br/><!-- INCLUDE #WebServerClass.HSTSMaxAge.Summary -->                                                 |
@@ -50,6 +51,7 @@ Webサーバーオブジェクトは [`WEB Server`](../commands/web-server) コ�
 | [<!-- INCLUDE #WebServerClass.openSSLVersion.Syntax -->](#opensslversion)<br/><!-- INCLUDE #WebServerClass.openSSLVersion.Summary -->                                     |
 | [<!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Syntax -->](#perfectforwardsecrecy)<br/><!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Summary -->                |
 | [<!-- INCLUDE #WebServerClass.quotas.Syntax -->](#quotas)<br/><!-- INCLUDE #WebServerClass.quotas.Summary -->                                                             |
+| [<!-- INCLUDE #WebServerClass.recordUsage.Syntax -->](#recordusage)<br/><!-- INCLUDE #WebServerClass.recordUsage.Summary -->                                              |
 | [<!-- INCLUDE #WebServerClass.rootFolder.Syntax -->](#rootfolder)<br/><!-- INCLUDE #WebServerClass.rootFolder.Summary -->                                                 |
 | [<!-- INCLUDE #WebServerClass.rules.Syntax -->](#rules)<br/><!-- INCLUDE #WebServerClass.rules.Summary -->                                                                |
 | [<!-- INCLUDE #WebServerClass.scalableSession.Syntax -->](#scalablesession)<br/><!-- INCLUDE #WebServerClass.scalableSession.Summary -->                                  |
@@ -172,6 +174,55 @@ The <!-- REF #WebServerClass.debugLog.Summary -->HTTPリクエストログファ
 <!-- REF #WebServerClass.defaultHomepage.Syntax -->**.defaultHomepage** : Text<!-- END REF -->
 
 <!-- REF #WebServerClass.defaultHomepage.Summary -->デフォルトのホームページの名称<!-- END REF --> または、カスタムのホームページを送信しない場合は ""。
+
+<!-- END REF -->
+
+<!-- REF WebServerClass.getUsage().Desc -->
+
+## .getUsage()
+
+<details><summary>履歴</summary>
+
+| リリース  | 内容 |
+| ----- | -- |
+| 21 R6 | 追加 |
+
+</details>
+
+<!-- REF #WebServerClass.getUsage().Syntax -->**.getUsage**() : Object<!-- END REF -->
+
+<!-- REF #WebServerClass.getUsage().Params -->
+
+<div class="no-index">
+
+| 引数  | 型      |                             | 説明                |
+| --- | ------ | --------------------------- | ----------------- |
+| 戻り値 | Object | <- | `WebUsage` オブジェクト |
+
+</div>
+<!-- END REF -->
+
+#### 説明
+
+`.getUsage()` 関数は <!-- REF #WebServerClass.getUsage().Summary -->過去30日間に記録された[Web 使用状況](../WebServer/quotas.md#web使用状況の読み取り) を返します。これにはインバウンドとアウトバウンドのデータボリューム、リクエスト回数、アクティブなセッションのピーク、ゲストセッション、REST エンティティセットなどの情報が含まれます<!-- END REF -->。
+
+この関数はWeb サーバーが起動していない時を含め、いついかなる時でも呼び出すことができます。使用状況は、Web サーバーが、`recordUsage` 設定が`True` に設定されている状態で開始された場合にのみ記録されます([`.start()`](#start) を参照してください)。
+
+返されたオブジェクトは30日分の day オブジェクトを格納した[`WebUsage` オブジェクト](../WebServer/quotas.md#webusage-object) であり、各オブジェクトに24時間分の hour オブジェクトが古いものから新しい順で格納されています。アクティビティのない期間についてはゼロ値で返されます。
+
+#### 例題
+
+```4d
+var $usage:=WEB Server.getUsage()
+var $lastDay:=$usage.serverUsage[29]
+var $bytesIn:=$lastDay.in.bytes
+```
+
+#### 参照
+
+[Web server usage](../WebServer/quotas.md#recording-web-usage)  
+[`.recordUsage`](#recordusage)  
+[`WEB Quotas from usage`](../commands/web-quotas-from-usage)
 
 <!-- END REF -->
 
@@ -581,6 +632,35 @@ $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 
 <!-- END REF -->
 
+<!-- REF WebServerClass.recordUsage.Desc -->
+
+## .recordUsage
+
+<details><summary>履歴</summary>
+
+| リリース  | 内容 |
+| ----- | -- |
+| 21 R6 | 追加 |
+
+</details>
+
+<!-- REF #WebServerClass.recordUsage.Syntax -->**.recordUsage** : Boolean<!-- END REF -->
+
+#### 説明
+
+`.recordUsage` プロパティには、<!-- REF #WebServerClass.recordUsage.Summary -->[Web 使用状況](../WebServer/quotas.md#web使用状況の読み取り) が現在記録中の場合には`True` を、それ以外の場合には`False` (デフォルト)<!-- END REF --> が格納されています。
+
+*読み取り専用プロパティ*
+
+Web 使用状況は、Web サーバーが、`recordUsage` 設定が`True` に設定されている状態で開始された場合にのみ記録されます([`.start()`](#start) を参照してください)。
+
+#### 参照
+
+[`.getUsage()`](#getusage)  
+[Web使用状況の記録](../WebServer/quotas.md#web使用状況の記録)
+
+<!-- END REF -->
+
 <!-- REF WebServerClass.rootFolder.Desc -->
 
 ## .rootFolder
@@ -673,11 +753,11 @@ $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 
 <!-- REF #WebServerClass.sessionCookieSameSite.Summary -->セッションcookie の "SameSite" 属性の値<!-- END REF -->。とりうる値 (定数使用):
 
-| 定数                  | 値        | 説明                                                                                                                                                                                                                                                                        |
-| ------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Web SameSite Strict | "Strict" | *デフォルト値* - ファーストパーティのコンテキストでのみ cookie が送信されます。                                                                                                                                                                                                                            |
-| Web SameSite Lax    | "Lax"    | Cookies are not sent with requests coming from other websites (images, frames, forms, scripts), except when the user navigates to the site from another website with a GET request (following a link, redirection). |
-| Web SameSite None   | "None"   | ファーストパーティやオリジン間リクエストにかかわらず、すべてのコンテキストにおいて cookie が送信されます。                                                                                                                                                                                                                 |
+| 定数                  | 値        | 説明                                                                                                                                                             |
+| ------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web SameSite Strict | "Strict" | *デフォルト値* - ファーストパーティのコンテキストでのみ cookie が送信されます。                                                                                                                 |
+| Web SameSite Lax    | "Lax"    | Cookie は他のWeb サイトから来るリクエスト(画像、フレーム、フォーム、スクリプト)には送信されませんが、ユーザーがGET リクエストで他のWeb サイトから移動してきた(リンクを辿ってきた場合やリダイレクトなど) 場合を除きます。 |
+| Web SameSite None   | "None"   | ファーストパーティやオリジン間リクエストにかかわらず、すべてのコンテキストにおいて cookie が送信されます。                                                                                                      |
 
 詳細については [Session Cookie SameSite](WebServer/webServerConfig.md#session-cookie-samesite) の説明を参照ください。
 
@@ -701,10 +781,11 @@ $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 
 <details><summary>履歴</summary>
 
-| リリース  | 内容                        |
-| ----- | ------------------------- |
-| 21 R5 | `settings` 引数内でのクォータのサポート |
-| 18 R3 | 追加                        |
+| リリース  | 内容                                  |
+| ----- | ----------------------------------- |
+| 21 R6 | `settings` 引数内での`recordUsage` のサポート |
+| 21 R5 | `settings` 引数内でのクォータのサポート           |
+| 18 R3 | 追加                                  |
 
 </details>
 
@@ -726,7 +807,7 @@ $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 
 プロジェクトの設定ファイルに定義されているデフォルトの設定、または `WEB SET OPTION` コマンドで定義された設定 (ホストデータベースのみ) を使用して、Webサーバーは開始されます。しかし、*settings* 引数を渡せば、Webサーバーセッションにおいてカスタマイズされた設定を定義することができます。
 
-[Web Server オブジェクト](../commands/web-server) の設定は、読み取り専用プロパティ ([.isRunning](#isrunning), [.name](#name)、 [.openSSLVersion](#opensslversion)、 [.perfectForwardSecrecy](#perfectforwardsecrecy)、および [.sessionCookieName](#sessioncookiename)) を除いて、すべてカスタマイズ可能です。
+[Web Server オブジェクト](../commands/web-server) の設定は、読み取り専用プロパティ ([.isRunning](#isrunning)、 [.name](#name)、 [.openSSLVersion](#opensslversion)、 [.perfectForwardSecrecy](#perfectforwardsecrecy)、 [.recordUsage](#recordusage)、 および [.sessionCookieName](#sessioncookiename)) を除いて、すべてカスタマイズ可能です。
 
 :::note
 

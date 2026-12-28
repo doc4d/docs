@@ -39,7 +39,7 @@ displayed_sidebar: docs
 返されたフォーミュラは以下の方法で呼び出すことが可能です:
 
 - [`.call()`](../API/FunctionClass.md#call) あるいは [`.apply()`](../API/FunctionClass.md#apply) 関数
-- object notation syntax (see [Executing code in Function objects](../../API/FunctionClass.md#executing-code-in-function-objects)).
+- オブジェクト記法シンタックス([Function オブジェクト内のコードを実行する](../../API/FunctionClass.md#function-オブジェクト内のコードを実行する) を参照してください)。
 
 ```4d
  var $f : 4D.Function

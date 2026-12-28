@@ -371,7 +371,7 @@ Windows Classic UI テーマでは、このスタイルはサポートされま�
 
 #### 4D Write Pro標準アクション
 
-[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)
+[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)
 
 ## プロパティ一覧
 
