@@ -119,6 +119,100 @@ Customized date formats can be built using several patterns described in the [**
 
 ---
 
+## Tipo de exibição
+
+Utilizado para associar um formato de visualização aos dados da coluna. Os formatos fornecidos dependem do tipo de variável (caixa de listagem do tipo matriz) ou do tipo de dados/campo (caixas de listagem do tipo seleção e coleção).
+
+As colunas booleanas e numéricas (numéricas ou inteiras) podem ser exibidas como caixas de seleção. En este caso, se puede definir la propiedad [Título](#title).
+
+As colunas booleanas também podem ser apresentadas como menus pop-up. Nesse caso, as propriedades [Text when False e Text when True](#text-when-falsetext-when-true) devem ser definidas.
+
+#### Gramática JSON
+
+| Nome        | Tipo de dados | Valores possíveis                                                                                                                 |
+| ----------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| controlType | string        | <li>**colunas de números**: "automatic" (padrão) ou "checkbox"</li><li>**colunas booleanas**: "checkbox" (padrão) ou "popup"</li> |
+
+#### Objectos suportados
+
+[Coluna de list box](listbox-column.md)
+
+#### Comandos
+
+[OBJECT Get format](../commands/object-get-format) - [OBJECT SET FORMAT](../commands/object-set-format)
+
+---
+
+## Flyout mode
+
+Esta propriedade permite especificar como uma [Lista suspensa](./dropdownList_Overview.md) será exibida em tempo de execução.
+
+:::note
+
+No Windows, esta propriedade só é suportada com formulários renderizados em [**Fluent UI**](../FormEditor/forms.md#fluent-ui-rendering).
+
+:::
+
+Três opções de modo flyout estão disponíveis. Por exemplo, com este menu suspenso:
+
+![](../assets/en/FormObjects/dropdown-1.png)
+
+- **Pop-up** - A lista suspensa sobrepõe a área e se move para cima ou para baixo dependendo do valor selecionado.
+![](../assets/en/FormObjects/dropdown-2.png)
+
+- **Pull-down** - A lista suspensa sempre abre abaixo da área, qualquer que seja o valor selecionado. O valor atual permanece visível.
+![](../assets/en/FormObjects/dropdown-3.png)
+
+- **Automático (legado)** (padrão) - Quando esta opção é selecionada, o modo flyout depende do sistema operacional e do [tipo de fonte de dados](./dropdownList_Overview.md#drop-down-list-types) do menu suspenso:
+    - no Windows, listas hierárquicas sempre usam o modo pull-down e listas não hierárquicas ou outros tipos de fonte de dados sempre usam o modo pop-up;
+    - no macOS, listas de escolhas (hierárquicas ou não) sempre usam o modo pull-down, enquanto todos os outros tipos usam o modo pop-up.
+
+Quando definido explicitamente como `popup` ou `pulldown`, o modo flyout é independente do tipo de fonte de dados da lista suspensa.
+
+Se `flyoutMode` for omitido, aplica-se o comportamento "automático". Converter um projeto existente não adiciona esta propriedade, preservando o modo flyout legado.
+
+Você pode alterar o modo em tempo de execução usando [`OBJECT SET FLYOUT MODE`](../commands/object-set-flyout-mode).
+
+:::tip Post relacionado no blog
+
+[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item](https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+
+:::
+
+#### Gramática JSON
+
+| Nome      | Tipo de dados | Valores possíveis                       |
+| --------- | ------------- | --------------------------------------- |
+| flyoutMode| text          | "automatic" (padrão), "popup", "pulldown"|
+
+#### Objectos suportados
+
+[Lista desplegable](dropdownList_Overview.md)
+
+#### Comandos
+
+[OBJECT Get flyout mode](../commands/object-get-flyout-mode) - [OBJECT SET FLYOUT MODE](../commands/object-set-flyout-mode)
+
+---
+
+## Não renderizado
+
+Quando essa propriedade está ativada, o objeto não é desenhado no formulário, mas ainda pode ser ativado.
+
+Em particular, esta propriedade permite implementar botões "invisíveis". Os botões não renderizados podem ser colocados em cima de objetos gráficos. Eles permanecem invisíveis e não são realçados quando clicados, mas sua ação é acionada quando são clicados.
+
+#### Gramática JSON
+
+| Nome    | Tipo de dados | Valores possíveis |
+| ------- | ------------- | ----------------- |
+| display | boolean       | true, false       |
+
+#### Objectos suportados
+
+[Botón](button_overview.md) - [Lista desplegable](dropdownList_Overview.md)
+
+---
+
 ## Formato do número
 
 > Os campos de número incluem os tipos Integer, Long integer, Integer 64 bits, Real e Float.
@@ -348,6 +442,68 @@ Se o campo for reduzido para um tamanho inferior ao da imagem original, a imagem
 
 ---
 
+## Texto quando False/Texto quando True
+
+Cuando una [expresión booleana](properties_Object.md#expression-type) se muestra como:
+
+- un texto en un [objeto de entrada](input_overview.md)
+- un "popup" [](properties_Display.md#display-type) en una [columna del list box](listbox-column.md),
+
+... pode selecionar o texto a apresentar para cada valor:
+
+- **Text cuando True** - el texto que se mostrará cuando el valor sea "true"
+- **Text cuando False** - el texto que se mostrará cuando el valor sea "false"
+
+#### Gramática JSON
+
+| Nome          | Tipo de dados | Valores possíveis                                                                                                                 |
+| ------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| booleanFormat | string        | "\<*textWhenTrue*\>;\<*textWhenFalse*\>", por ejemplo "Assigned;Unassigned" |
+
+#### Objectos suportados
+
+[Columna List Box](listbox-column.md) - [Entrada](input_overview.md)
+
+#### Comandos
+
+[OBJECT Get format](../commands/object-get-format) - [OBJECT SET FORMAT](../commands/object-set-format)
+
+---
+
+## Três Estados
+
+Permite que um objeto de caixa de verificação aceite um terceiro estado. A variável associada à caixa de seleção devolve o valor 2 quando a caixa estiver no terceiro estado.
+
+#### Caixas de verificação de três estados em colunas list box
+
+Las columnas de list box con un [tipo de datos](properties_Object.md#expression-type) numérico pueden mostrarse como casillas de verificación de tres estados. Se for selecionado, são apresentados os seguintes valores:
+
+- 0 = caixa não assinalada,
+- 1 = caixa marcada,
+- 2 (o cualquier valor >0) = caja semi-marcada (tercer estado). Para a introdução de dados, este estado devolve o valor 2.
+- -1 = caixa de seleção invisível,
+- -2 = caixa desmarcada, não editável,
+- -3 = caixa marcada, não pode ser introduzida,
+- -4 = caixa semi-marcada, não editável
+
+También en este caso, la propiedad [Título](#title) está disponible para que se pueda introducir el título de la casilla de verificación.
+
+#### Gramática JSON
+
+| Nome       | Tipo de dados | Valores possíveis |
+| ---------- | ------------- | ----------------- |
+| threeState | boolean       | true, false       |
+
+#### Objectos suportados
+
+[Casilla de selección](checkbox_overview.md) - [Columna List Box](listbox-column.md)
+
+#### Comandos
+
+[OBJECT Get three states checkbox](../commands/object-get-three-states-checkbox) - [OBJECT SET THREE STATES CHECKBOX](../commands/object-set-three-states-checkbox)
+
+---
+
 ## Formato Hora
 
 Os formatos de hora controlam a forma como as horas aparecem quando são apresentadas ou impressas. Para a entrada de dados, você insere as horas no formato HH:MM:SS de 24 horas ou no formato AM/PM de 12 horas HH:MM:SS, independentemente do formato de exibição escolhido.
@@ -403,110 +559,6 @@ Por padrão, uma hora nula é exibida com zeros, por exemplo, "00:00:00". Com a 
 #### Comandos
 
 [OBJECT Get format](../commands/object-get-format) - [OBJECT SET FORMAT](../commands/object-set-format)
-
----
-
-## Texto quando False/Texto quando True
-
-Cuando una [expresión booleana](properties_Object.md#expression-type) se muestra como:
-
-- un texto en un [objeto de entrada](input_overview.md)
-- un "popup" [](properties_Display.md#display-type) en una [columna del list box](listbox-column.md),
-
-... pode selecionar o texto a apresentar para cada valor:
-
-- **Text cuando True** - el texto que se mostrará cuando el valor sea "true"
-- **Text cuando False** - el texto que se mostrará cuando el valor sea "false"
-
-#### Gramática JSON
-
-| Nome          | Tipo de dados | Valores possíveis                                                                                                                 |
-| ------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| booleanFormat | string        | "\<*textWhenTrue*\>;\<*textWhenFalse*\>", por ejemplo "Assigned;Unassigned" |
-
-#### Objectos suportados
-
-[Columna List Box](listbox-column.md) - [Entrada](input_overview.md)
-
-#### Comandos
-
-[OBJECT Get format](../commands/object-get-format) - [OBJECT SET FORMAT](../commands/object-set-format)
-
----
-
-## Tipo de exibição
-
-Utilizado para associar um formato de visualização aos dados da coluna. Os formatos fornecidos dependem do tipo de variável (caixa de listagem do tipo matriz) ou do tipo de dados/campo (caixas de listagem do tipo seleção e coleção).
-
-As colunas booleanas e numéricas (numéricas ou inteiras) podem ser exibidas como caixas de seleção. En este caso, se puede definir la propiedad [Título](#title).
-
-As colunas booleanas também podem ser apresentadas como menus pop-up. Nesse caso, as propriedades [Text when False e Text when True](#text-when-falsetext-when-true) devem ser definidas.
-
-#### Gramática JSON
-
-| Nome        | Tipo de dados | Valores possíveis                                                                                                                 |
-| ----------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| controlType | string        | <li>**colunas de números**: "automatic" (padrão) ou "checkbox"</li><li>**colunas booleanas**: "checkbox" (padrão) ou "popup"</li> |
-
-#### Objectos suportados
-
-[Coluna de list box](listbox-column.md)
-
-#### Comandos
-
-[OBJECT Get format](../commands/object-get-format) - [OBJECT SET FORMAT](../commands/object-set-format)
-
----
-
-## Não renderizado
-
-Quando essa propriedade está ativada, o objeto não é desenhado no formulário, mas ainda pode ser ativado.
-
-Em particular, esta propriedade permite implementar botões "invisíveis". Os botões não renderizados podem ser colocados em cima de objetos gráficos. Eles permanecem invisíveis e não são realçados quando clicados, mas sua ação é acionada quando são clicados.
-
-#### Gramática JSON
-
-| Nome    | Tipo de dados | Valores possíveis |
-| ------- | ------------- | ----------------- |
-| display | boolean       | true, false       |
-
-#### Objectos suportados
-
-[Botón](button_overview.md) - [Lista desplegable](dropdownList_Overview.md)
-
----
-
-## Três Estados
-
-Permite que um objeto de caixa de verificação aceite um terceiro estado. A variável associada à caixa de seleção devolve o valor 2 quando a caixa estiver no terceiro estado.
-
-#### Caixas de verificação de três estados em colunas list box
-
-Las columnas de list box con un [tipo de datos](properties_Object.md#expression-type) numérico pueden mostrarse como casillas de verificación de tres estados. Se for selecionado, são apresentados os seguintes valores:
-
-- 0 = caixa não assinalada,
-- 1 = caixa marcada,
-- 2 (o cualquier valor >0) = caja semi-marcada (tercer estado). Para a introdução de dados, este estado devolve o valor 2.
-- -1 = caixa de seleção invisível,
-- -2 = caixa desmarcada, não editável,
-- -3 = caixa marcada, não pode ser introduzida,
-- -4 = caixa semi-marcada, não editável
-
-También en este caso, la propiedad [Título](#title) está disponible para que se pueda introducir el título de la casilla de verificación.
-
-#### Gramática JSON
-
-| Nome       | Tipo de dados | Valores possíveis |
-| ---------- | ------------- | ----------------- |
-| threeState | boolean       | true, false       |
-
-#### Objectos suportados
-
-[Casilla de selección](checkbox_overview.md) - [Columna List Box](listbox-column.md)
-
-#### Comandos
-
-[OBJECT Get three states checkbox](../commands/object-get-three-states-checkbox) - [OBJECT SET THREE STATES CHECKBOX](../commands/object-set-three-states-checkbox)
 
 ---
 
