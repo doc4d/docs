@@ -53,7 +53,7 @@ Starting with nightly build **101734**, the Build application dialog box has a n
 
 - 4D 20.6 LTS está certificado en Windows Server 2025
 
-:::warning KNOWN ISSUE ON WINDOWS SERVER 2025
+:::warning PROBLEMA CONOCIDO EN WINDOWS SERVER 2025
 
 En Windows Server 2025, algunas opciones personalizadas de la nueva caja de diálogo Imprimir de Windows no están disponibles y aún se están investigando. La solución estará disponible en la próxima revisión.
 
