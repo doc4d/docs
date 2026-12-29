@@ -32,11 +32,11 @@ Lorsque vous validez la boîte de dialogue **Nouveau projet**, 4D ferme le proje
 
 Vous pouvez alors commencer à développer votre projet.
 
-## Saving changes
+## Enregistrer les modifications
 
-During a [development session](../Project/overview.md#development), a project is automatically saved or reloaded when 4D detects that a source file has been added, modified, or deleted. It is the case when a file was directly edited from the 4D IDE, or after the 4D application window moves to the foreground or background.
+During a [development session](../Project/overview.md#development), a project is automatically saved or reloaded when 4D detects that a source file has been added, modified, or deleted. C'est le cas lorsqu'un fichier a été modifié directement depuis l'IDE 4D, ou lorsque la fenêtre de l'application 4D passe au premier plan ou à l'arrière-plan.
 
-You can trigger a manual update of the project files at any time using the [`RELOAD PROJECT`](../commands/reload-project) command.
+Vous pouvez à tout moment lancer une mise à jour manuelle des fichiers du projet à l'aide de la commande [`RELOAD PROJECT`](../commands/reload-project).
 
 ## Ouvrir un projet
 
