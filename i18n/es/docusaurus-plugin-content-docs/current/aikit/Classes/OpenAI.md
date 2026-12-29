@@ -65,6 +65,7 @@ La API ofrece acceso a múltiples recursos que permiten una interacción perfect
 | `models`               | [OpenAIModelsAPI](OpenAIModelsAPI.md)           | Acceso a la API Models.          |
 | `chat`                 | [OpenAIChatAPI](OpenAIChatAPI.md)               | Acceso a la API Chat.            |
 | `images`               | [OpenAIImagesAPI](OpenAIImagesAPI.md)           | Acceso a la API Images.          |
+| `audio`                | [OpenAIAudioAPI](OpenAIAudioAPI.md)             | Access to the Audio API.         |
 | `moderations`          | [OpenAIModerationsAPI](OpenAIModerationsAPI.md) | Acceso a la API de moderaciones. |
 | `embeddings`           | [OpenAIEmbeddingsAPI](OpenAIEmbeddingsAPI.md)   | Acceso a la API Embeddings.      |
 | `files`                | [OpenAIFilesAPI](OpenAIFilesAPI.md)             | Acceso a la API Files.           |
@@ -74,6 +75,8 @@ La API ofrece acceso a múltiples recursos que permiten una interacción perfect
 ```4d
 $client.chat.completions.create(...)
 $client.images.generate(...)
+$client.audio.speech.create(...)
+$client.audio.transcriptions.create(...)
 $client.files.create(...)
 $client.model.lists(...)
 ```
