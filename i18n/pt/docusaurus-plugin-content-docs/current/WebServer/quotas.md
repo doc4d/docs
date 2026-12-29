@@ -332,32 +332,32 @@ O comando [`WEB Quotas from usage`](../commands/web-quotas-from-usage) analisa u
 
 ### Exemplos
 
-- Você deseja aplicar algumas quotas selecionadas:
-
-```4d
-var $webServer:=WEB Server
-var $usage:=$webServer.getUsage()
-
-// Quotas recomendadas com uma margem de segurança de 20%
-var $recommended:=WEB Quotas from usage($usage; 1.2)
-
-$webServer.quotas.inBytesPerHour:=$recommended.inBytesPerHour
-$webServer.quotas.nbSessions:=$recommended.nbSessions
-```
-
 - Você deseja aplicar automaticamente todas as quotas recomendadas:
 
 ```4d
 var $usage; $recommendedQuotas: Object
-var $prop: Text
 
 $usage:=WEB Server.getUsage()
-$recommendedQuotas:=WEB Quotas from usage($usage; 1.1)
+$recommendedQuotas:=WEB Quotas from usage($usage; 1.5)
 
-For each($prop; $recommendedQuotas)
-    WEB Server.quotas[$prop]:=$recommendedQuotas[$prop]
-End for each
+WEB Server.start({quotas: $recommendedQuotas})
+
 ```
+
+- Você deseja aplicar algumas quotas selecionadas:
+
+```4d
+var $usage; $recommendedQuotas: Object
+
+$usage:=WEB Server.getUsage()
+
+// Quotas recomendadas com uma margem de segurança de 20%
+var $recommendedQuotas:=WEB Quotas from usage($usage; 1.2)
+
+WEB Server.quotas.inBytesPerHour:=$recommendedQuotas.inBytesPerHour
+WEB Server.quotas.nbSessions:=$recommendedQuotas.nbSessions
+```
+
 
 :::note
 
