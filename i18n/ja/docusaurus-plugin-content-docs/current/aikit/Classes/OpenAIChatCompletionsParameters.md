@@ -134,6 +134,12 @@ $result := $client.chat.completions.create($messages; $params)
 - JSON フォーマットを使用している場合、無効なJSON レスポンスはエラーを起こします。
 - JSON スキーマ検証は、型の安全性と要求されたフィールドがきちんと存在することを保証します。
 
+## 関数
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## 参照
 
 - [OpenAIChatCompletionsAPI](OpenAIChatCompletionsAPI.md)
