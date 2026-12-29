@@ -51,7 +51,7 @@ Aquí están los operadores lógicos:
 | Operador  | Descripción                                                                                                                                                                                            |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | AND       | Devuelve las entidades comunes a ambos conjuntos de entidades                                                                                                                                          |
-| O         | Devuelve las entidades contenidas en ambos conjuntos de entidades                                                                                                                                      |
+| OR        | Devuelve las entidades contenidas en ambos conjuntos de entidades                                                                                                                                      |
 | EXCEPT    | Devuelve las entidades del conjunto de entidades #1 menos las del conjunto de entidades #2                                                                                                             |
 | INTERSECT | Devuelve true o false si hay una intersección de las entidades en ambos conjuntos de entidades (lo que significa que al menos una entidad es común en ambos conjuntos de entidades) |
 
