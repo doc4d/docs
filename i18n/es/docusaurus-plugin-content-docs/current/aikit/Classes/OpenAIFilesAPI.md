@@ -33,7 +33,7 @@ Cargar un archivo que pueda utilizarse en varios puntos de terminación.
 | `parámetros` | [OpenAIFileParameters](OpenAIFileParameters.md)                                                                                                 | Parámetros opcionales, incluida la política de expiración.                                 |
 | Resultado    | [OpenAIFileResult](OpenAIFileResult.md)                                                                                                         | El resultado del archivo                                                                                   |
 
-**Arroja:** un error si `file` no es un 4D.File o 4D.Blob, o si `purpose` está vacío.
+**Arroja:** un error si `file` no es un 4D.File o 4D.Blob, o si `purpose` está vacío. A `file` that does not exist on disk throws the 4D file error when it is read: no request is sent, and the callbacks are not called.
 
 #### Propósitos soportados
 
