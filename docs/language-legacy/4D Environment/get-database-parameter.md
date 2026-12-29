@@ -1073,10 +1073,10 @@ SET DATABASE PARAMETER(Log command list;"-1666;-323")
 
 **Possible values**: 0 = binary encoding (default), 1 = JSON encoding
 
-**Description**: Encoding of the [ORDA requests exchanged between 4D Server and 4D remote applications](../../ORDA/client-server-optimization.md#binary-encoding-of-orda-requests) through [`ds`](../commands/ds).
+**Description**: Current encoding of the [ORDA requests exchanged between 4D Server and 4D remote applications](../../ORDA/client-server-optimization.md#binary-encoding-of-orda-requests) through [`ds`](../commands/ds) and [**`Open datastore`**](../../commands/open-datastore).
 
-- On 4D Server, returns the current value: the value of the [**Use JSON for ORDA requests**](../../settings/client-server.md#use-json-for-orda-requests) setting read when 4D Server started (0 if unchecked, 1 if checked), or the last value set with [SET DATABASE PARAMETER](../commands/set-database-parameter) during the session. This value is used by the 4D remote applications that connect afterwards.
-- On a 4D remote application or a single-user 4D, always returns 0, whatever the encoding used by the connection. To know the encoding of a 4D remote application connection, use the `useORDABinaryEncoding` property returned by [`Application info`](../commands/application-info).
+- On 4D Server, returns the current value: the default value (0), or the last value set with [SET DATABASE PARAMETER](../commands/set-database-parameter) during the session. This value is used by the 4D remote applications that connect afterwards.
+- On a 4D remote application or a single-user 4D, always returns 0, whatever the encoding used by the connection. 
 
 
 
