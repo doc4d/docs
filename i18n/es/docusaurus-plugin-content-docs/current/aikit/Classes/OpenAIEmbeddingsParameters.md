@@ -18,6 +18,12 @@ La clase `OpenAIEmbeddingsParameters` está diseñada para configurar y gestiona
 | `encoding_format`      | Text    | El formato para devolver las integraciones. Puede ser `float` o `base64`. (por defecto: `float`)                  |
 | `dimensions`           | Integer | El número de dimensiones que deben tener las representaciones vectoriales resultantes. Sólo se admite en los modelos text-embedding-3 y posteriores. |
 
+## Funciones
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Ver también
 
 - [OpenAIEmbeddingsAPI](OpenAIEmbeddingsAPI.md)
