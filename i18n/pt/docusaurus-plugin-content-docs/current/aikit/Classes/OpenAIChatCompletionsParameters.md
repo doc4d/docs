@@ -134,6 +134,12 @@ When using `json_schema` type, you can specify:
 - Invalid JSON responses will result in an error when using JSON formats
 - JSON schema validation ensures type safety and required field presence
 
+## Funções
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Veja também
 
 - [OpenAIChatCompletionsAPI](OpenAIChatCompletionsAPI.md)

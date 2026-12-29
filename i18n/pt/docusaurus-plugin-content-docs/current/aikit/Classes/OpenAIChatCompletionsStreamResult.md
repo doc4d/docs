@@ -5,15 +5,11 @@ title: OpenAIChatCompletionsStreamResult
 
 # OpenAIChatCompletionsStreamResult
 
-## Inherits
+## Herda
 
-- [OpenAIResult](OpenAIResult.md)
+- [OpenAIStreamResult](OpenAIStreamResult.md): `data`, `success`, `terminated`, `usage` e `errors`
 
-## Propriedades
-
-| Propriedade | Tipo   | Descrição                                                    |
-| ----------- | ------ | ------------------------------------------------------------ |
-| `data`      | Object | Contains the stream data sent by the server. |
+Um chunk de uma conclusão de chat transmitida, recebido por `onData`: suas choices contêm mensagens `delta`.
 
 ## Propriedades calculadas
 
@@ -21,14 +17,6 @@ title: OpenAIChatCompletionsStreamResult
 | ----------- | ------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `choice`    | [OpenAIChoice](OpenAIChoice.md) | Returns a choice data, with a `delta` message.                                       |
 | `choices`   | Collection                      | Retorna uma coleção de dados [OpenAIChoice](OpenAIChoice.md), com mensagens `delta`. |
-
-### Overridden properties
-
-| Propriedade  | Tipo       | Descrição                                                                                                                                                                         |
-| ------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `success`    | Parâmetros | Retorna `True` se os dados de streaming foram decodificados como um objeto com sucesso.                                                                           |
-| `terminated` | Parâmetros | A Boolean indicating whether the HTTP request was terminated. ie `onTerminate` called.                                                            |
-| `utilização` | Object     | Returns token usage information from the stream data (only available in the final chunk when `stream_options.include_usage` is set to `True`). |
 
 ### utilização
 
