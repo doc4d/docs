@@ -2578,7 +2578,7 @@ Lorsque vous utilisez une valeur constante, les règles suivantes doivent être 
 | Conjonction | Symbole(s)                                                       |
 | ----------- | ----------------------------------------------------------------------------------- |
 | AND         | &, &&, and              |
-| OU          | &#124;,&#124;&#124;, or |
+| OR          | &#124;,&#124;&#124;, or |
 
 #### Utilisation de guillemets
 
