@@ -7,7 +7,7 @@ title: 非同期コード
 
 リクエストをAPI に送信する際にOpenAPI のレスポンスを待ちたくない場合には、非同期コードを使用する必要があります。
 
-非同期での呼び出しを行うためには、[OpenAIParameters](Classes/OpenAIParameters.md) オブジェクト引数に結果を受け取るためのコールバック `4D.Function`(`Formula`) を提供する必要があります。ストリーミングチャット補完については、[OpenAIChatCompletionsParameters](Classes/OpenAIChatCompletionsParameters.md) を参照してください。
+非同期での呼び出しを行うためには、[OpenAIParameters](Classes/OpenAIParameters.md) オブジェクト引数に結果を受け取るためのコールバック `4D.Function`(`Formula`) を提供する必要があります。 For streaming chat completion see [OpenAIChatCompletionsParameters](Classes/OpenAIChatCompletionsParameters.md), for streaming transcription see [transcriptions.create()](Classes/OpenAIAudioTranscriptionsAPI.md#create).
 
 コールバック関数は、同期コード内での関数によって返される結果のオブジェクト型([OpenAIResult](Classes/OpenAIResult.md) 子クラスのうちのいずれか)と同じものを受け取ります。以下の例を参照してください。
 
