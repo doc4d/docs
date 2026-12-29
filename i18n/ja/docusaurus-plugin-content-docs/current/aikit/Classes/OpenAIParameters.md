@@ -49,6 +49,14 @@ title: OpenAIParameters
 | ------- | ------- | --------------------------------------------------------- |
 | `throw` | Boolean | true の場合、エラーが発生した場合にエラーをスローします。コールバックフォーミュラが定義されていない場合のみ。 |
 
+## 関数
+
+### body()
+
+**body**() : Object
+
+Builds and returns the request body object sent to the OpenAI API from the parameter properties. Subclasses override this function to add their endpoint-specific fields to the body.
+
 ## 継承クラス
 
 特定の用途のためにこのクラスの機能を拡張するために、いくつかのクラスが`OpenAIParameters` クラスを継承します。以下は `OpenAIParameters` クラスを拡張するクラスの一部です:
