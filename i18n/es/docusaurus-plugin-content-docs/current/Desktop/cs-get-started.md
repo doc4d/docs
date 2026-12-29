@@ -100,10 +100,10 @@ Para este tutorial, crearemos algunas funciones básicas de base de datos que us
 1. Abra el **Explorador** y acceda a la página **Métodos**.
 2. Click the options menu at the bottom of the Explorer window and select **Show all data classes**. By default, empty ORDA classes are not displayed.
 3. Expand the **Classes** category. The ORDA classes of the `Employee` table appear dimmed (empty classes), with a specific icon:
-   - `Employee`: the dataclass class;
-   - `EmployeeSelection`: the entity selection class;
+   - `Employee`: la clase de tipo dataclass;
+   - `EmployeeSelection`: la clase de selección de entidades;
    - `EmployeeEntity`: the entity class.
-4. Double-click **`Employee`**. 4D creates the `Employee.4dm` file in `Project\Sources\Classes\`, adds the line `Class extends DataClass` and opens it in the Code Editor. The class name is no longer dimmed in the Explorer.
+4. Haga doble clic en **`Employee`**. 4D creates the `Employee.4dm` file in `Project\Sources\Classes\`, adds the line `Class extends DataClass` and opens it in the Code Editor. The class name is no longer dimmed in the Explorer.
 5. Add the dataclass function `importSamples()` below the `Class extends DataClass` line (see the code below).
 
 ```4d title="Project\Sources\Classes\Employee.4dm"
@@ -146,11 +146,11 @@ Una vez guardado, `cs.EmployeeSelection` y `cs.EmployeeeEntity` son objetos disp
 
 ## Manipulación de datos con ORDA
 
-Con ORDA, se gestionan los datos a través de objetos. You can create as many entities and entity selections as you need, at the same time. An entity is modified in memory and explicitly saved with `save()`.
+Con ORDA, se gestionan los datos a través de objetos. Puede crear tantas entidades y selecciones de entidades como necesite, simultáneamente. Una entidad se modifica en memoria y se guarda explícitamente con `save()`.
 
 ### Entrada de entidades
 
-1. Create a project method named **`Tutorial_Data`** (**File > New > Method...** or use the Explorer):
+1. Cree un método proyecto llamado **`Tutorial_Data`** (**Archivo > Nuevo > Método...** o utilice el Explorador):
 
 ```4d title="Project\Sources\Methods\Tutorial_Data.4dm"
 var $count : Integer
@@ -159,24 +159,24 @@ $count:= ds.Employee.importSamples() // nuestra función
 ALERT(String($count)+" employees created.")
 ```
 
-2. Click the **Execute the method** button at the top left of the method editor. The six entities are created on the server.
+2. Haga clic en el botón **Ejecutar el método** en la parte superior izquierda del editor de métodos. Las seis entidades se crean en el servidor.
 
-### Viewing entities on the server
+### Visualización de entidades en el servidor
 
-The **Data Explorer** is a web page that lets you browse, search and sort the entities of your datastore.
+El **Explorador de datos** es una página web que le permite navegar, buscar y ordenar las entidades de su datastore.
 
-1. In 4D Server, choose **Data Explorer In Browser** in the **Window** menu. The Web Administration Server is started automatically if necessary, and your default browser opens the Data Explorer directly.
-2. Select the **Employee** dataclass in the left pane: the six entities are listed. Use the attribute list to choose the columns to display, and click a column header to sort.
+1. En 4D Server, seleccione **Explorador de datos en el navegador** en el menú **Ventana**. El servidor Web Admin se inicia automáticamente si es necesario, y su navegador por defecto abre el explorador de datos directamente.
+2. Seleccione la dataclass **Employee** en el panel izquierdo: las seis entidades aparecen en la lista. Utilice la lista de atributos para seleccionar las columnas a mostrar, y haga clic en un encabezado de una columna para ordenar los datos.
 
     ![](../assets/en/Desktop/getstart-server-data-explorer.png)
 
-3. To search, enter a query in the query area, for example `Department = "Engineering"` or `Salary > 33000`, then press **Enter**.
+3. Para buscar, introduzca una consulta en el área de consulta, por ejemplo `Department = "Engineering"` o `Salary > 33000`, luego presione **Intro**.
 
-After a change on the 4D side (new or modified entities), refresh the page in the browser (**F5**).
+Después de una modificación del lado 4D (entidades nuevas o modificadas), actualice la página en el navegador (**F5**).
 
 :::note
 
-Opening the Data Explorer from 4D Server is only used here to keep this tutorial simple. In practice, the Data Explorer is used from a remote 4D (**Data Explorer** or **Data Explorer In Browser** in the **Records** menu). Since the connection uses HTTPS, this requires installing a custom TLS certificate beforehand (set its folder in the **Certificate folder path** of the Web Administration settings).
+La apertura del Explorador de datos desde 4D Server solo se utiliza aquí para simplificar este tutorial. En la práctica, el Explorador de datos se utiliza desde un 4D remoto (**Explorador de datos** o **Explorador de datos** en el menú **Registros**). Dado que la conexión utiliza HTTPS, es necesario instalar previamente un certificado TLS personalizado (indique su ubicación en la opción **Ruta de la carpeta de certificados** de las Propiedades de la administración web).
 
 :::
 
@@ -186,7 +186,7 @@ En esta sección se crearán dos formularios, una clase de formulario, dos méto
 
 ### La clase de formulario lista
 
-Back to 4D, create the **`EmployeeList`** user class:
+Al volver a 4D, cree la clase usuario **`EmployeeList`**:
 
 ```4d title="Project\Sources\Classes\EmployeeList.4dm"
 property department : Text
@@ -216,16 +216,16 @@ Function add()
 
 ### El formulario "List"
 
-1. Create a project form named **List** (**File > New > Form...**), with no table.
-2. In the form properties, set **Form Class** to `EmployeeList`: 4D automatically instantiates the class when the form is opened and exposes its properties and functions through `Form`.
-3. In the Form Editor toolbar, click the **Builder for entity selection list box** tool and configure the list box:
-   - **Table**: `Employee`
-   - **Fields**: `LastName`, `FirstName`, `Salary`, `Department` -- order them by drag and drop and uncheck others
-   - **Expression**: `Form.employees`
+1. Cree un formulario proyecto llamado **List** (**Archivo > Nuevo > Formulario...**), sin tabla.
+2. En las propiedades del formulario, configure `EmployeeList` como valor de **Form Class**: 4D instancia automáticamente la clase al abrir el formulario y expone sus propiedades y funciones a través de `Form`.
+3. En la barra de herramientas del editor de formularios, haga clic en la herramienta **Generador de list box** y configure el list box:
+   - **Tabla**: `Employee`
+   - **Campos**: `LastName`, `FirstName`, `Salary`, `Department` -- ordenarlos arrastrando y soltando y desmarcando otros
+   - **Expresión**: `Form.employees`
 
-   Click **Build widget** to insert the list box, then set its **Current item** property to `Form.currentEmployee`.
-4. Add an input field **Department** bound to `Form.department` along with a label.
-5. Add three buttons. For each button, click on the **[...]** button in the "Method" area of the Property List to create an object method, and write calls to the corresponding function of the form class:
+   Haz clic en **Crear widget** para insertar el list box y, a continuación, defina su propiedad **Elemento actual** en `Form.currentEmployee`.
+4. Añada un campo de entrada **Departament** vinculado a `Form.department`, junto con una etiqueta.
+5. Añada tres botones. Para cada botón, haga clic en el botón **[...]** en el área "Método" de la Lista de propiedades para crear un método objeto, y escribir llamadas a la función correspondiente de la clase del formulario:
 
 | Botón        | Código del método del objeto |
 | ------------ | ---------------------------- |
@@ -307,15 +307,15 @@ Para esta sección, conecte un **segundo 4D** (preferiblemente en otra máquina,
 
 Cada cliente recibe el proyecto desde el servidor: la tabla, las clases, los formularios, los métodos y los menús están todos ahí. Los datos (sus empleados) se almacenan en el servidor y todos tienen acceso a ellos.
 
-> In standard remote mode the project is received as read-only. To let **several developers** modify the project at the same time, connect with the **Activate development mode** option (the project folder must be accessible from the remote 4D).
+> En modo remoto estándar, el proyecto se recibe como de solo lectura. Para que **varios desarrolladores** puedan modificar el proyecto al mismo tiempo, active la opción **Activar modo desarrollo** (la carpeta del proyecto debe ser accesible desde el 4D remoto).
 
-### Working concurrently with data: optimistic locking (default)
+### Trabajo simultáneo con datos: bloqueo optimista (por defecto)
 
-ORDA applies **no automatic lock**: each entity carries an internal *stamp*. A `save()` fails if the entity was modified by someone else in the meantime.
+ORDA no aplica **ningún bloqueo automático**: cada entidad lleva un marcador *stamp* interno. Un `save()` falla si la entidad fue modificada por alguien mientras tanto.
 
-1. On both machines, in **Test Application** mode, choose **Tutorial > Employee list...** and search for the **Engineering** department (three employees).
-2. On both machines, select the employee "Parker, Arthur" (it fills `Form.currentEmployee`).
-3. On machine 1, change the first name to **Arthur Jr** and save; then on machine 2, change the salary and save the entity loaded before the change: the `save()` fails with the status `dk status stamp has changed` ("Stamp has changed").
+1. En ambas máquinas, en el modo **Test Application**, elija **Tutorial > Employee list...** y busque el departamento **Engineering** (tres empleados).
+2. En ambas máquinas, seleccione el empleado "Parker, Arthur" (llena la variable `Form.currentEmployee`).
+3. En la máquina 1, cambie el nombre a **Arthur Jr** y guárdelo; luego en la máquina 2, cambiar el salario y guardar la entidad cargada antes del cambio: `save()` falla con el estado `dk status stamp ha cambiado` ("Stamp ha cambiado").
 
 Para manejar este caso en código:
 
@@ -340,11 +340,11 @@ If (Not($status.success))
 End if
 ```
 
-To refresh an outdated entity, use `$emp.reload()`.
+Para refrescar una entidad obsoleta, utilice `$emp.reload()`.
 
 ### Bloqueo pesimista
 
-To explicitly reserve an entity, use `lock()` and `unlock()`:
+Para reservar explícitamente una entidad, utilice `lock()` y `unlock()`:
 
 ```4d
 var $emp : cs.EmployeeEntity
@@ -362,9 +362,9 @@ Else
 End if
 ```
 
-If machine 1 has locked the entity, machine 2 gets `success = False`, the status `dk status locked`, and information about the lock owner in `lockInfo`. The entity can still be read.
+Si la máquina 1 ha bloqueado la entidad, la máquina 2 obtiene `success = False`, el estado `dk status locked` e información sobre el propietario del bloqueo en `lockInfo`. La entidad sigue siendo legible.
 
-Lists are not automatically refreshed on other machines: click **Search** (`Form.search()`) to reload up-to-date values from the server.
+Las listas no se actualizan automáticamente en otras máquinas: haga clic en **Search** (`Form.search()`) para recargar los valores actualizados desde el servidor.
 
 :::info
 
@@ -372,19 +372,19 @@ Para obtener más información, consulte la sección [Bloqueo de entidades](../O
 
 :::
 
-### Quitting the server
+### Salir del servidor
 
-While both clients are still connected, choose **Quit** on the server machine (**File** menu on Windows, **4D Server** menu on macOS). In the shutdown dialog box, click **OK**. Both clients are almost instantly informed that the server is about to quit, and have enough time to finish and validate any data entry in progress. You can also choose **Wait for all users to quit** (optionally with a message) or **Disconnect clients and quit**.
+Mientras que ambos clientes siguen conectados, elija **Salir** en la máquina del servidor (menú **Archivo** en Windows, menú **4D Server** en macOS). En el cuadro de diálogo de apagado, haga clic en **OK**. Ambos clientes son informados casi al instante de que el servidor está a punto de salir, y tener tiempo suficiente para terminar y validar cualquier entrada de datos en curso. También puede elegir **Esperar a que todos los usuarios salgan** (opcionalmente con un mensaje) o **Desconectar clientes y salir**.
 
 ## Conclusión
 
 En este tutorial encontrará:
 
-- created a server **project** directly from 4D Server and connected to it with 4D;
-- defined an `Employee` **dataclass** and its data model classes (`DataClass`, `EntitySelection`, `Entity`);
-- created, queried and modified data with **ORDA** (`ds`, `new()`, `save()`, `query()`, `orderBy()`...);
-- built **forms** based on an entity selection or entity and a **form class**, available through a custom menu bar;
-- observed **optimistic locking** (stamp, `dk auto merge`), **pessimistic locking** (`lock()`, `unlock()`);
-- salir del servidor correctamente.
+- creación de un **proyecto** servidor directamente desde 4D Server y conectarse a él con 4D;
+- definición de una **dataclass** `Employee` y sus clases de modelo de datos (`DataClass`, `EntitySelection`, `Entity`);
+- creación, consulta y modificación de datos con **ORDA** (`ds`, `new()`, `save()`, `query()`, `orderBy()`...);
+- creación de **formularios** basados en una selección de entidades o en una entidad y una **clase de formulario**, a los que se puede acceder a través de una barra de menús personalizada;
+- **bloqueo optimista** (stamp `dk auto merge`), **bloqueo pesimista** (`lock()`, `unlock()`);
+- como salir del servidor correctamente.
 
 
