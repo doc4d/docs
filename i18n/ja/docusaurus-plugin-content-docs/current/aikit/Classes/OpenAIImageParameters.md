@@ -21,6 +21,12 @@ title: OpenAIImageParameters
 | `style`           | Text    | ""          | 生成される画像のスタイル(`vivid` または `natural`のどちらかでなければなりません)。                               |
 | `response_format` | Text    | "url"       | 返される画像のフォーマット。`url` または `b64_json` のいずれかです。                                                          |
 
+## 関数
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## 参照
 
 - [OpenAIImagesAPI](OpenAIImagesAPI.md)
