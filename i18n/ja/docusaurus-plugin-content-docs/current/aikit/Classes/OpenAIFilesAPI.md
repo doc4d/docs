@@ -33,7 +33,7 @@ API 参照: <https://developers.openai.com/api/reference/resources/files>
 | `parameters` | [OpenAIFileParameters](OpenAIFileParameters.md)                                                                                                    | 失効期限のポリシーを含めた、オブションの引数。                                    |
 | 戻り値          | [OpenAIFileResult](OpenAIFileResult.md)                                                                                                            | ファイルの結果                                                    |
 
-**エラーのスロー:** `file` が4D.File あるいは 4D.Blob ではない場合、あるいは`purpose` が空の場合にはエラーがスローされます。
+**エラーのスロー:** `file` が4D.File あるいは 4D.Blob ではない場合、あるいは`purpose` が空の場合にはエラーがスローされます。 A `file` that does not exist on disk throws the 4D file error when it is read: no request is sent, and the callbacks are not called.
 
 #### サポートされている目的
 
