@@ -12,7 +12,7 @@ La classe `OpenAIChatAPI` fournit une interface permettant d'interagir avec la f
 | Propriété     | Type                                                    | Description                                                                        |
 | ------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `completions` | [OpenAIChatCompletionsAPI](OpenAIChatCompletionsAPI.md) | Une instance qui gère les requêtes de complétion de la discussion. |
-| `vision`      | [OpenAIVision](OpenAIVision.md)                         | Un instance du helper qui traite les requêtes liées à la vision.   |
+| `vision`      | [OpenAIVision](OpenAIVision.md)                         | Une instance du helper qui traite les requêtes liées à la vision.  |
 
 ## Function
 
