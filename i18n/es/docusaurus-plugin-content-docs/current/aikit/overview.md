@@ -1,9 +1,9 @@
 ---
 id: overview
-title: 4D-AIKit
+title: 4D AIKit
 ---
 
-# 4D-AIKit
+# 4D AIKit
 
 ## Generalidades
 
@@ -87,6 +87,23 @@ https://developers.openai.com/api/reference/resources/images
 var $images:=$client.images.generate("A futuristic city skyline at sunset"; {size: "1024x1024"}).images
 ```
 
+#### Audio
+
+https://developers.openai.com/api/reference/resources/audio
+
+Transcribe an audio file
+
+```4d
+var $text:=$client.audio.transcriptions.create(File("/RESOURCES/audio/meeting.mp3"); "gpt-transcribe").text
+```
+
+Generate an audio file from text
+
+```4d
+var $result:=$client.audio.speech.create("Hello, welcome to 4D AIKit!"; "speech"; "alloy") // "speech": model alias
+$result.saveToDisk(Folder(fk desktop folder).file("welcome.mp3"))
+```
+
 #### Modelos
 
 https://developers.openai.com/api/reference/resources/models
@@ -153,9 +170,20 @@ Si no desea esperar la respuesta del OpenAPI al enviar una solicitud a su API, d
 
 Ver la [documentación detallada para ejemplos](asynchronous-call.md)
 
+## Licencia
+
+See the [LICENSE][license-url] file for details
+
 ## Derechos de autor
 
 - Esta biblioteca no está afiliada a OpenAI, ni aprobada por ella, ni oficialmente conectada a OpenAI de ninguna manera.
 - "OpenAI" y toda marca relacionada son marcas comerciales o marcas registradas de OpenAI, LLC. Todos los derechos relacionados con los servicios, API y tecnologías de OpenAI siguen siendo propiedad de OpenAI.
 - Este proyecto simplemente proporciona una interfaz a los servicios de OpenAI y no se responsabiliza de su tecnología, marca o propiedad intelectual.
 
+<!-- MARKDOWN LINKS & IMAGES -->
+
+<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
+
+[code-shield]: https://img.shields.io/static/v1?label=language&message=4d&color=blue
+[code-url]: https://developer.4d.com/
+[license-url]: LICENSE.md
