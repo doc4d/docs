@@ -681,14 +681,18 @@ SET DATABASE PARAMETER(Log command list;"-1666;-323")
 
 **Possible values**: 0 = binary encoding (default), 1 = JSON encoding
 
-**Description**: Encoding of the [ORDA requests exchanged between 4D Server and 4D remote applications](../../ORDA/client-server-optimization.md#binary-encoding-of-orda-requests) through [`ds`](../commands/ds) and [**`Open datastore`**](../../commands/open-datastore). By default, these requests use a binary encoding (CBOR). Pass 1 to make the 4D remote applications that connect afterwards use the JSON encoding, and 0 to go back to the binary encoding.
+**Description**: Encoding of the [ORDA requests exchanged between 4D Server and 4D client applications](../../ORDA/client-server-optimization.md#binary-encoding-of-orda-requests) through [`ds`](../commands/ds). By default, these requests use a binary encoding (CBOR). Pass 1 to make the 4D remote applications that connect afterwards use the JSON encoding, and 0 to go back to the binary encoding.
 
 - The new value applies to the connections opened after the call. Connections already open keep the encoding chosen when they opened.
 - On a 4D remote application or a single-user 4D, the selector is ignored and no error is raised. It is not sent to 4D Server: to change the encoding from a 4D remote application, call it in a [method executed on the server](../../Desktop/clientServer.md#code-execution-location).
 
 You can know which encoding a 4D remote application uses with the `useORDABinaryEncoding` property returned by [`Application info`](../../commands/application-info).
 
+:::note
 
+It is rarely necessary to use ORDA JSON encoding. Use this selector only if requested by 4D Technical Support. 
+
+:::
 
 
 ### Order by formula on server (47)
