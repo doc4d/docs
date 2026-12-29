@@ -1,9 +1,9 @@
 ---
 id: overview
-title: 4D-AIKit
+title: 4D AIKit
 ---
 
-# 4D-AIKit
+# 4D AIKit
 
 ## 概要
 
@@ -87,6 +87,23 @@ https://developers.openai.com/api/reference/resources/images
 var $images:=$client.images.generate("A futuristic city skyline at sunset"; {size: "1024x1024"}).images
 ```
 
+#### Audio
+
+https://developers.openai.com/api/reference/resources/audio
+
+Transcribe an audio file
+
+```4d
+var $text:=$client.audio.transcriptions.create(File("/RESOURCES/audio/meeting.mp3"); "gpt-transcribe").text
+```
+
+Generate an audio file from text
+
+```4d
+var $result:=$client.audio.speech.create("Hello, welcome to 4D AIKit!"; "speech"; "alloy") // "speech": model alias
+$result.saveToDisk(Folder(fk desktop folder).file("welcome.mp3"))
+```
+
 #### モデル
 
 https://developers.openai.com/api/reference/resources/models
@@ -153,9 +170,20 @@ var $moderation:=$client.moderations.create("This text contains inappropriate la
 
 詳細については[例題の詳細なドキュメント](asynchronous-call.md) を参照して下さい。
 
+## ライセンス
+
+See the [LICENSE][license-url] file for details
+
 ## 著作権
 
 - 本ライブラリは、いかなる方法においてもOpenAI と提携、支援、あるいは公式な連携をしていません。
 - 「OpenAI」および関連するマークは、OpenAI, LLC の商標または登録商標です。 OpenAI のサービス、API、技術に関するすべての権利は OpenAI に帰属します。
 - このプロジェクトはOpenAI のサービスへのインターフェースを提供するものにすぎず、OpenAIの技術、ブランド、知的財産の所有権を主張するものではありません。
 
+<!-- MARKDOWN LINKS & IMAGES -->
+
+<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
+
+[code-shield]: https://img.shields.io/static/v1?label=language&message=4d&color=blue
+[code-url]: https://developer.4d.com/
+[license-url]: LICENSE.md
