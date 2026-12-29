@@ -21,6 +21,12 @@ title: OpenAIChatCompletionsListParameters
 | `metadata` | Text    | -      | チャット補完をフィルターするメタデータキーのリスト。例: `metadata[key1]=value1&metadata[key2]=value2` |
 | `model`    | Text    | ""     | チャット補完を生成するのに使用されたモデル。                                                                     |
 
+## 関数
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## 参照
 
 - [OpenAIChatCompletionsAPI](OpenAIChatCompletionsAPI.md)
