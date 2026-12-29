@@ -7,13 +7,9 @@ title: OpenAIChatCompletionsStreamResult
 
 ## 継承元
 
-- [OpenAIResult](OpenAIResult.md)
+- [OpenAIStreamResult](OpenAIStreamResult.md): `data`, `success`, `terminated`, `usage` and `errors`
 
-## プロパティ
-
-| プロパティ  | 型      | 説明                           |
-| ------ | ------ | ---------------------------- |
-| `data` | Object | サーバーから送信されたストリームデータを格納しています。 |
+A chunk of a streamed chat completion, received by `onData`: its choices hold `delta` messages.
 
 ## 計算プロパティ
 
@@ -21,14 +17,6 @@ title: OpenAIChatCompletionsStreamResult
 | --------- | ------------------------------- | ---------------------------------------------------------------- |
 | `choice`  | [OpenAIChoice](OpenAIChoice.md) | `delta` メッセージ付きの選択データを返します。                                      |
 | `choices` | Collection                      | `delta` メッセージ付きの[OpenAIChoice](OpenAIChoice.md) データのコレクションを返します。 |
-
-### オーバーライドされたプロパティ
-
-| プロパティ        | 型       | 説明                                                                                                                  |
-| ------------ | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| `success`    | Boolean | ストリーミングデータがオブジェクトとして正常にデコードされた場合には `True` を返します。                                                                    |
-| `terminated` | Boolean | HTTP リクエストが終了したかどうかを示すブール値。言い換えると `onTerminate` が呼ばれたかどうかを表します。                                                     |
-| `usage`      | Object  | ストリームデータからのトークン使用状況を返します(`stream_options.include_usage` が`True` に設定されていた場合には最終チャンクにおいてのみ利用可能です)。 |
 
 ### usage
 
