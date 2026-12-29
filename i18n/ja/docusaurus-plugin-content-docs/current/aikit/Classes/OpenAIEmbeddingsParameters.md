@@ -18,6 +18,12 @@ title: OpenAIEmbeddingsParameters
 | `encoding_format` | Text    | 埋め込みを返すフォーマット。 `float` あるいは `base64` のいずれかを指定できます。(デフォルト: `float`) |
 | `dimensions`      | Integer | 出力結果の埋め込みが持つべき次元の数。 text-embedding-3 あるいはそれ以降のモデルでのみサポートされています。                                       |
 
+## 関数
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## 参照
 
 - [OpenAIEmbeddingsAPI](OpenAIEmbeddingsAPI.md)
