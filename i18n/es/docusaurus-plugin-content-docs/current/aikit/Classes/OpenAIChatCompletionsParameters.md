@@ -134,6 +134,12 @@ Cuando se utiliza el tipo `json_schema`, puede especificar:
 - Las respuestas JSON no válidas provocarán un error al utilizar formatos JSON
 - La validación del esquema JSON garantiza la seguridad de los tipos y la presencia de los campos obligatorios
 
+## Funciones
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Ver también
 
 - [OpenAIChatCompletionsAPI](OpenAIChatCompletionsAPI.md)
