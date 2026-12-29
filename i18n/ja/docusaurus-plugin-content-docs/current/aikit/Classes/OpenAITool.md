@@ -84,6 +84,14 @@ var $tool := cs.AIKit.OpenAITool.new({ \
 })
 ```
 
+## 関数
+
+### body()
+
+**body**() : Object
+
+Returns the tool definition formatted for the OpenAI API request body.
+
 ## チャット補完との統合
 
 ツールは通常`OpenAIChatCompletionsParameters.tools` プロパティで使用されます:
