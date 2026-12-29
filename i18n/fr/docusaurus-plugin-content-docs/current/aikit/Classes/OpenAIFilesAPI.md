@@ -33,7 +33,7 @@ Téléverser un fichier qui peut être utilisé par différents points de termin
 | `parameters`            | [OpenAIFileParameters](OpenAIFileParameters.md)                                                                                                  | Paramètres optionnels incluant la politique d'expiration.                        |
 | Résultat de la fonction | [OpenAIFileResult](OpenAIFileResult.md)                                                                                                          | Le résultat du fichier                                                                           |
 
-**Erreur:** Génère une erreur si `file` n'est pas un 4D.File ou un 4D.Blob, ou si `purpose` est vide.
+**Erreur:** Génère une erreur si `file` n'est pas un 4D.File ou un 4D.Blob, ou si `purpose` est vide. A `file` that does not exist on disk throws the 4D file error when it is read: no request is sent, and the callbacks are not called.
 
 #### Objectifs pris en charge
 
