@@ -52,7 +52,7 @@ The returned object contains the following properties:
 | portID | number  | 4D Server: port for active listening, 4D remote: port for remote connections. Not returned in standalone environment. Minimum: 1\. For more information, see [Port Number](../../settings/client-server.md#port-number). | 19814 |
 | remoteDebuggerSessionID     | text       | Session ID of the remote application to which the server debugger is attached. This ID is also returned by [Process activity](../commands/process-activity). | "A838A40BJN3NJKH..."  |
 | SDIMode | boolean    | True if the application is running in SDI mode on Windows (useless on macOS). Possible values: true, false. For more information, see [SDI mode](../../Menus/sdi.md) | true |
-| TLSEnabled  | boolean    | True if TLS enabled for client/server communications. Not returned in standalone environment. Possible values: true, false. For more information, see [Encrypt Client-Server Communications](../../settings/client-server.md#encrypt-client-server-communications). |
+| TLSEnabled  | boolean    | True if TLS enabled for client/server communications. Not returned in standalone environment. Possible values: true, false. For more information, see [Encrypt Client-Server Communications](../../settings/client-server.md#encrypt-client-server-communications). |true|
 | uptime  | number | Time elapsed (in seconds) since local 4D database was opened. For remote connections, returns the time elapsed since the connection was made.  | 143 |
 |useFluentUI|boolean|True if the application is [running in Fluent UI](../../FormEditor/forms.md#fluent-ui-rendering) on Windows (useless on macOS). Possible values: true, false.|true|
 | useORDABinaryEncoding | boolean | 4D remote application only. True if the ORDA requests of the connection to 4D Server use the [binary encoding](../../ORDA/client-server-optimization.md#binary-encoding-of-orda-requests), false if they use the JSON encoding. The encoding is chosen when the connection opens and is kept for the whole connection. Not returned on 4D Server or in standalone environment. Possible values: true, false. | true |
@@ -144,7 +144,7 @@ If the code is executed on 4D Server, the object contains (for example):
 
 ## Example 2
 
-On a 4D remote application, you want to know which encoding the ORDA requests of the connection use:
+On a 4D client application, you want to know which encoding the ORDA requests of the connection use:
 
 ```4d
  var $info : Object:=Application info
