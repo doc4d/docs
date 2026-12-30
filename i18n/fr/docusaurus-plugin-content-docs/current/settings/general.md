@@ -29,41 +29,41 @@ Utilisez cette zone pour déclarer un espace de nommage pour les classes et les 
 
 Lorsque vous cochez cette option, un fichier de syntaxe (format JSON) est automatiquement créé lors de la phase de compilation. Voir [Complétion de code pour les composants compilés](../Extensions/develop-components.md#code-completion-for-compiled-components).
 
-## Code writing
+## Écriture du code
 
-This area allows you to define the format used to write the [source files](../Project/architecture.md#sources) of your project (classes, project methods, form methods, object methods, database methods, triggers and formulas stored in the [form files](../FormEditor/form.md)); optionally, you can rewrite all the existing source files in this format.
+Cette section vous permet de définir le format utilisé pour écrire les [fichiers source](../Project/architecture.md#sources) de votre projet (classes, méthodes projet, méthodes formulaire, méthodes objet, méthodes base, triggers et formules stockées dans les [fichiers de formulaire](../FormEditor/form.md)) ; si vous le souhaitez, vous pouvez réécrire tous les fichiers source existants dans ce format.
 
 :::note
 
-This area is only displayed in **4D single-user** and **4D Server**, with a project running in **interpreted mode**. It is hidden in 4D remote, binary databases, or compiled projects.
+Cette zone n'apparaît que dans **4D mono-utilisateur** et **4D Server**, lorsque le projet s'exécute en **mode interprété**. Elle est masquée dans 4D client (distant), les bases de données binaires et les projets compilés.
 
 :::
 
 ### Format
 
-Use this menu to select the writing format of the source files:
+Utilisez ce menu pour sélectionner le format d'écriture des fichiers source :
 
-- **With tokens** (default): [tokens](../Concepts/methods.md#language-tokens) are stored with commands, constants, tables and fields (e.g. `ALERT:C41("Hello")`).
-- **Without tokens**: the code is written in plain text, which is more readable with VCS or external code editors (e.g. `ALERT("Hello")`).
+- **Avec tokenisation** (par défaut) : les [tokens](../Concepts/methods.md#language-tokens) sont stockés avec les commandes, les constantes, les tables et les champs (exemple : `ALERT:C41("Hello")`).
+- **Sans tokens** : le code est écrit en texte brut, ce qui le rend plus lisible avec un système de contrôle de version (VCS) ou des éditeurs de code externes (exemple : `ALERT("Hello")`).
 
-The selected value is stored in the `tokenizedText` key of the [`.4DProject` file](../Project/architecture.md#applicationname4dproject-file) (`true` for "With tokens", `false` for "Without tokens"; if the key is missing, the format is "With tokens"). The value is saved when you validate the Structure Settings dialog box by clicking **OK**.
+La valeur sélectionnée est enregistrée dans la clé `tokenizedText` du [fichier `.4DProject`](../Project/architecture.md#applicationname4dproject-file) (`true` pour "Avec tokenisation", `false` pour "Sans tokenisation" ; si la clé est absente, le format par défaut est "Avec tokenisation"). La valeur est enregistrée lorsque vous validez la boîte de dialogue des Propriétés de structure en cliquant sur **OK**.
 
-Changing the format using this option only affects files that are saved afterwards: existing source files are left untouched until they are saved again, unless you ask for a rewrite by checking the **Rewrite all source files** option (see below).
+La modification du format à l'aide de cette option n'affecte que les fichiers enregistrés par la suite : les fichiers source existants restent inchangés jusqu'à ce qu'ils soient enregistrés à nouveau, sauf si vous demandez leur réécriture en cochant l'option **Réécrire tous les fichiers source...** (voir ci-dessous).
 
-### Rewrite all source files at settings dialog validation
+### Réécrire tous les fichiers source lors de la validation des propriétés
 
 :::note
 
-This option is only displayed in **single-user 4D**. With 4D Server, you can rewrite the source files using the [`--rewrite-code`](../Admin/cli.md#rewriting-project-source-files) command line argument.
+Cette option n'est disponible que dans **4D mono-utilisateur**. Avec 4D Server, vous pouvez réécrire les fichiers source à l'aide de l'argument de ligne de commande [`--rewrite-code`](../Admin/cli.md#rewriting-project-source-files).
 
 :::
 
-When this option is checked, all the source files of your project are rewritten in the selected format after the Structure Settings dialog box is validated. An alert informs you that 4D will save and close opened code editor and form editor windows before starting the rewrite operation, and that the operation itself can take a while. The check box is never stored: it is unchecked each time the dialog box is opened.
+Lorsque cette option est cochée, tous les fichiers source de votre projet sont réécrits au format sélectionné une fois la boîte de dialogue "Propriétés de structure" validée. Une boîte de dialogue d'alerte vous informe que 4D va enregistrer et fermer les fenêtres ouvertes de l'éditeur de code et de l'éditeur de formulaires avant de lancer l'opération de réécriture, et que cette opération peut prendre un certain temps. La case à cocher n'est jamais stockée : elle est décochée à chaque fois que la boîte de dialogue s'ouvre.
 
-During the operation, you can click the **Stop** button to end the operation. Files that have already been rewritten are not rolled back, other files are left untouched. The operation is also stopped automatically if you quit 4D or close the project. If a file cannot be processed (missing, locked, read-only, code that cannot be converted...), it is left unchanged and the operation continues with the next file. If the [diagnostic log](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt) is enabled, the error (path of the file and reason) is recorded in it.
+Pendant l'opération, vous pouvez cliquer sur le bouton **Stop** pour y mettre fin. Les fichiers qui ont déjà été réécrits ne sont pas restaurés à leur version précédente ; les autres fichiers ne sont pas modifiés. L'opération s'arrête également automatiquement si vous quittez 4D ou fermez le projet. Si un fichier ne peut pas être traité (fichier manquant, verrouillé, en lecture seule, code non convertible, etc.), il reste inchangé et l'opération se poursuit avec le fichier suivant. Si le [journal de diagnostic](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt) est activé, l'erreur (chemin d'accès du fichier et cause) y est consignée.
 
 :::tip Article(s) de blog sur le sujet
 
-[Make Your 4D Code Readable in External Code Editors](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
+[Rendre votre code 4D lisible dans des éditeurs de code externes](https://blog.4d.com/make-your-4d-code-readable-in-external-code-editors)
 
 :::
