@@ -74,7 +74,7 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 
 Esto funciona de la misma manera para todos los comandos de consulta y ordenación: [`QUERY BY FORMULA`](../commands/query-by-formula), [`QUERY SELECTION`](../commands/query-selection), [`ORDER BY`](../commands/order-by), etc.
 
-### Object Standard index
+### Índice objeto estándar
 
 The Object standard index is available for any Object type field, regardless of whether that field has a defined class or not. When it is selected, all attribute paths are automatically indexed.
 
