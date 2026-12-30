@@ -366,7 +366,7 @@ The [empty action](../Desktop-legacy/standard-actions.md#-empty-string) leaves t
 
 [databaseSettings](../Desktop-legacy/standard-actions.md#databasesettings) - [designMode](../Desktop-legacy/standard-actions.md#designmode) - [msc](../Desktop-legacy/standard-actions.md#msc) - [quit](../Desktop-legacy/standard-actions.md#quit) - [showClipboard](../Desktop-legacy/standard-actions.md#showclipboard) - [writingTools](../Desktop-legacy/standard-actions.md#writingtools)
 
-#### Invisible buttons only
+#### Sólo botones invisibles
 
 [automaticSplitter](../Desktop-legacy/standard-actions.md#automaticsplitter)
 
