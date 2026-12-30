@@ -19,6 +19,7 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
 - [`FORM SCREENSHOT`](../commands/form-screenshot) now supports [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering) under Windows. 
 - [`RELOAD PROJECT`](../commands/reload-project) now also reloads [editable components](../Extensions/develop-components.md#editing-components) and supports a new *sync* parameter to wait until the project is reloaded.
 - New [web server usage measurement](../WebServer/quotas.md#recording-web-usage): [`recordUsage` startup setting](../API/WebServerClass.md#start), new [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function and new [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended [quotas](../WebServer/quotas.md).
+- New [**Line height** setting](../Preferences/methods.md#line-height) in Code Editor themes to increase the space between lines of code in the [Code Editor](../code-editor/write-class-method.md#line-height) and the [debugger](../Debugging/debugger.md#source-code-pane).
 - [**Fixed bug list**](https://developer.4d.com/FixedBugsList/versions/21_R6): list of all bugs that have been fixed in 4D 21 R6.  
 
 
