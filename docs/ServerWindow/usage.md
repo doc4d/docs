@@ -11,6 +11,8 @@ These figures help you check the real use of your licenses and the real web, RES
 
 To display the page, click the **Usage** button of the toolbar, next to the **Monitor** button.
 
+![Usage page of the 4D Server administration window, 4D clients category](../assets/en/ServerWindow/usage-4d-clients.png)
+
 ## Chart
 
 The page displays a chart whose horizontal axis has 25 slots, one per clock hour of the server's local time, the oldest on the left. The last slot is usually the current hour.
