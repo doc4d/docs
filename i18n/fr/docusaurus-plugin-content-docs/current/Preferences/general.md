@@ -112,8 +112,8 @@ Vous pouvez configurer vos projets existants pour qu'ils sauvegardent le code **
 
 :::note Notes
 
-- You can also change this setting for the current project only from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing)
-- Ce paramètre n'est pris en compte que lors de l'enregistrement des méthodes. Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation). .
+- Vous pouvez également modifier ce paramètre pour le projet courant uniquement depuis la section [**Écriture de code** des Propriétés de structure](../settings/general.md#code-writing)
+- Ce paramètre n'est pris en compte que lors de l'enregistrement des méthodes. Les méthodes existantes de vos projets ne sont pas modifiées, sauf si vous les enregistrez à nouveau ou si vous [réécrivez tous les fichiers source](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation). .
 
 :::
 
