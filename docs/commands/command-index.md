@@ -880,6 +880,7 @@ title: Commands by name
 [`Print settings to BLOB`](../commands/print-settings-to-blob)<br/>
 [`PRINTERS LIST`](../commands/printers-list)<br/>
 [`Printing page`](../commands/printing-page)<br/>
+[`Privileges`](../commands/privileges) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R6</span><br/>
 [`PROCESS 4D TAGS`](../commands/process-4d-tags)<br/>
 [`Process aborted`](../commands/process-aborted)<br/>
 [`Process activity`](../commands/process-activity) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 20 R7</span><br/>

@@ -283,6 +283,7 @@ $expiration:=Session.expirationDate //eg "2021-11-05T17:10:42Z"
 
 |Release|Changes|
 |---|---|
+|21 R6|Support of privileges and roles declared by code|
 |21|Support of remote and standalone sessions|
 |20 R6|Added|
 
@@ -302,7 +303,7 @@ $expiration:=Session.expirationDate //eg "2021-11-05T17:10:42Z"
 
 #### Description
 
-The `.getPrivileges()` function <!-- REF #SessionClass.getPrivileges().Summary -->returns a collection of all the privilege names associated to the session<!-- END REF -->.
+The `.getPrivileges()` function <!-- REF #SessionClass.getPrivileges().Summary -->returns a collection of all the privilege names associated to the session<!-- END REF -->. Privileges declared by code with [`Privileges.setDefinition()`](PrivilegesClass.md#setdefinition), including those of roles declared by code, are also returned.
 
 
 :::note
@@ -317,7 +318,7 @@ Keep in mind that privileges only apply to the code executed through web accesse
 :::
 
 
-#### Example
+#### Example 1
 
 The following [`roles.json`](../ORDA/privileges.md#rolesjson-file) has been defined:
 
@@ -372,6 +373,27 @@ $privileges := Session.getPrivileges()
 //$privileges: ["simple","medium"]
 ```
 
+#### Example 2
+
+You want to get the privileges of a role [declared by code](../ORDA/privileges.md#defining-permissions-by-code):
+
+```4d
+  //On Server Startup database method
+var $definition : Object:={}
+$definition.privileges:=[{privilege: "Sales"; includes: []}]
+$definition.roles:=[{role: "Clerk"; privileges: ["Sales"]}]
+Privileges.setDefinition($definition)
+```
+
+```4d
+  //Function called by the web session
+Session.clearPrivileges()
+Session.setPrivileges({roles: "Clerk"})
+
+var $privileges : Collection:=Session.getPrivileges()
+//$privileges: ["Sales"]
+```
+
 
 #### See also
 
@@ -391,6 +413,7 @@ $privileges := Session.getPrivileges()
 
 |Release|Changes|
 |---|---|
+|21 R6|Support of privileges declared by code|
 |21|Returns True for promoted privileges, Support of remote and standalone sessions|
 |18 R6|Added|
 
@@ -413,7 +436,7 @@ $privileges := Session.getPrivileges()
 #### Description
 
 
-The `.hasPrivilege()` function <!-- REF #SessionClass.hasPrivilege().Summary -->returns True if the *privilege* is associated to the session, and False otherwise<!-- END REF -->.
+The `.hasPrivilege()` function <!-- REF #SessionClass.hasPrivilege().Summary -->returns True if the *privilege* is associated to the session, and False otherwise<!-- END REF -->. The *privilege* can be declared in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file or by code with [`Privileges.setDefinition()`](PrivilegesClass.md#setdefinition).
 
 :::note
 
@@ -429,7 +452,7 @@ Keep in mind that privileges only apply to the code executed through web accesse
 :::
 
 
-#### Example
+#### Example 1
 
 You want to check if the "CreateInvoices" privilege is associated to the web user session:
 
@@ -440,6 +463,22 @@ Else
 	//No access to Invoice creation features 
 
 End if
+```
+
+#### Example 2
+
+You want to check a privilege [declared by code](../ORDA/privileges.md#defining-permissions-by-code):
+
+```4d
+  //On Server Startup database method
+Privileges.setDefinition({privileges: [{privilege: "Accounting"; includes: []}]})
+```
+
+```4d
+  //Function called by the web session
+Session.setPrivileges("Accounting")
+
+var $ok : Boolean:=Session.hasPrivilege("Accounting") //True
 ```
 
 #### See also
@@ -642,6 +681,7 @@ End if
 
 |Release|Changes|
 |---|---|
+|21 R6|Support of privileges declared by code|
 |20 R10|Added|
 
 </details>
@@ -667,8 +707,8 @@ The `.promote()` function <!-- REF #SessionClass.promote().Summary -->adds the p
 Dynamically adding privileges is useful when access rights depend on the execution context, which cannot be fully defined in the "roles.json" file. This is particularly relevant when the same function can be executed by users with different access levels. The use of `.promote()` ensures that only the current process is granted the necessary privileges, without affecting others.
 
 The function does nothing and returns 0 if:
-- the *privilege* does not exist in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file,
-- the *privilege* is already assigned to the current process (using `.promote()` or through a static [promote action](../ORDA/privileges.md#permission-actions) declared for the calling function in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file). 
+- the *privilege* is not declared in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file or by code with [`Privileges.setDefinition()`](PrivilegesClass.md#setdefinition),
+- the *privilege* is already assigned to the current process (using `.promote()` or through a static [promote action](../ORDA/privileges.md#permission-actions) declared for the calling function in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file or by code). 
 
 
 You can call the `promote()` function several times in the same process to add different privileges.
@@ -687,7 +727,7 @@ To remove a privilege dynamically, call the `demote()` function with the appropr
 :::
 
 
-#### Example
+#### Example 1
 
 Several users connect to a single endpoint that serves different applications. A user from application #1 does not need the "super_admin" privilege because they don't create "VerySensitiveInfo". A user from application #2 needs "super_admin" privilege.
 
@@ -712,6 +752,25 @@ If (Session.storage.role.name="userApp2")
 	$status:=$verySensitiveInfo.save()
 	Session.demote($promoteId)
 End if 
+```
+
+
+#### Example 2
+
+The "Approver" privilege is [declared by code](../ORDA/privileges.md#defining-permissions-by-code) and is the only one allowed to update the *Invoice* dataclass. You want the `close()` function of the dataclass to be able to update an invoice:
+
+```4d
+exposed Function close($id : Integer) : Object
+	
+	var $invoice : cs.InvoiceEntity:=ds.Invoice.get($id)
+	var $promoteId : Integer:=Session.promote("Approver")
+	var $status : Object
+	
+	$invoice.closed:=True
+	$status:=$invoice.save()
+	Session.demote($promoteId)
+	
+	return $status
 ```
 
 
@@ -856,6 +915,7 @@ Function callback($request : 4D.IncomingMessage) : 4D.OutgoingMessage
 
 |Release|Changes|
 |---|---|
+|21 R6|Support of privileges and roles declared by code|
 |21|Support of remote and standalone sessions|
 |19 R8|Support of "roles" Settings property|
 |18 R6|Added|
@@ -893,11 +953,11 @@ The `.setPrivileges()` function <!-- REF #SessionClass.setPrivileges().Summary -
 
 :::note
 
-Privileges and roles are defined in [`roles.json`](../ORDA/privileges.md#rolesjson-file) file of the project. For more information, please refer to the [**Privileges**](../ORDA/privileges.md) section.
+Privileges and roles are defined in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file of the project, or by code with [`Privileges.setDefinition()`](PrivilegesClass.md#setdefinition). For more information, please refer to the [**Privileges**](../ORDA/privileges.md) section.
 
 :::
 
-If the `privileges` or `roles` property contains a name that is not declared in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file, it is ignored.
+If the `privileges` or `roles` property contains a name that is not declared in the [`roles.json`](../ORDA/privileges.md#rolesjson-file) file or by code, it is ignored.
 
 By default when no privilege or role is associated to the session, the session is a [Guest session](#isguest).
 
@@ -911,7 +971,7 @@ The [`userName`](#username) property is available at session object level (read-
 :::
 
 
-#### Example
+#### Example 1
 
 In a custom authentication method, you set the "WebAdmin" privilege to the user:
 
@@ -929,9 +989,27 @@ End if
 
 ```
 
+#### Example 2
+
+You want to assign to the session a role [declared by code](../ORDA/privileges.md#defining-permissions-by-code):
+
+```4d
+  //On Server Startup database method
+var $definition : Object:={}
+$definition.privileges:=[{privilege: "Sales"; includes: []}]
+$definition.roles:=[{role: "Clerk"; privileges: ["Sales"]}]
+Privileges.setDefinition($definition)
+```
+
+```4d
+  //Authentication function called by the web session
+Session.setPrivileges({roles: "Clerk"})
+```
+
 #### See also
 
-[.getPrivileges()](#getprivileges)
+[.getPrivileges()](#getprivileges)<br/>
+[`Privileges.setDefinition()`](PrivilegesClass.md#setdefinition)
 
 <!-- END REF -->
 

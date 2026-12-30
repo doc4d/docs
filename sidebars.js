@@ -281,6 +281,7 @@ module.exports =
             "API/MethodClass",
             "API/OutgoingMessageClass",
             "API/POP3TransporterClass",
+            "API/PrivilegesClass",
             "API/QuotaManagerClass",
             "API/SessionClass",
             "API/SignalClass",
