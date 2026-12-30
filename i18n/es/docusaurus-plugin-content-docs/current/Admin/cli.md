@@ -267,7 +267,7 @@ no se inician.
 
 You can use the `--rewrite-code` argument with **4D Server** or **[tool4d](#tool4d)** to rewrite all the source files of an interpreted project with or without [tokens](../Concepts/methods.md#language-tokens), without opening the Structure Settings. This is the command line equivalent of the [**Rewrite all source files**](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation) option, and is particularly useful in scripted workflows (CI/CD, version upgrade...).
 
-When this argument is passed:
+Cuando se pasa este argumento:
 
 - the application runs in headless mode: no window is displayed, and no 4D Client can connect. With 4D Server, the [utility mode](#4d-server-in-utility-mode) is implicitly enabled.
 - the project is opened in interpreted mode, without data file. No code is executed (`--skip-onstartup` is implied): neither `On Startup` nor `On Exit` database methods are called.

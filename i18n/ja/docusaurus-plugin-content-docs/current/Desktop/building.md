@@ -14,7 +14,7 @@ title: アプリケーションビルダー
 - クライアントとサーバーの自動更新機能を備えたクライアント/サーバーアプリケーションのビルド
 - ビルド設定の保存 (*設定保存* ボタン)
 
-> コンパイル済みアプリケーションは、**読み取り専用** である [.4dz files](#コンパイル済みストラクチャーをビルド) ファイルに基づきます。コンパイル済みアプリケーションの場合、ソースファイルを変更するコマンドや関数 (`CREATE INDEX` や `CREATE TABLE` (SQL)) は、デフォルトでは使用できないことに留意が必要です。 However, you can build specific applications that support local modifications by using the [`PackProject`](../BuildApplication/general.md#packproject) XML key.
+> コンパイル済みアプリケーションは、**読み取り専用** である [.4dz files](#コンパイル済みストラクチャーをビルド) ファイルに基づきます。コンパイル済みアプリケーションの場合、ソースファイルを変更するコマンドや関数 (`CREATE INDEX` や `CREATE TABLE` (SQL)) は、デフォルトでは使用できないことに留意が必要です。しかしながら、[`PackProject`](../BuildApplication/general.md#packproject) XML キーを使用することで、ローカルな変更をサポートするアプリケーションをビルドすることも可能です。
 
 ## 概要
 
@@ -47,7 +47,7 @@ title: アプリケーションビルダー
 
 アプリケーションビルドダイアログが初めて表示されるときにはデフォルトパラメーターが使用されます。**ビルド** ボタンや **設定保存** ボタンをクリックすると、このプロジェクトファイルの内容が更新されます。同じプロジェクト内に他に複数のXML 設定を定義することができ、[`BUILD APPLICATION`](../commands/build-application) コマンドを使用してどれを使用するかを選択することができます。
 
-また、XML キーを使用すれば、アプリケーションビルドダイアログには表示されない追加の設定をおこなうことができます。 These keys are described in the [Build Application XML keys](../BuildApplication/overview.md) section.
+また、XML キーを使用すれば、アプリケーションビルドダイアログには表示されない追加の設定をおこなうことができます。これらのキーについては[Build Application XML キー](../BuildApplication/overview.md) の章で説明があります。
 
 ### ログファイル
 
@@ -87,7 +87,7 @@ macOS 上でアプリケーションを[公証](#ノータリゼーション_\(�
 
 .4dz ファイルは ZIP 圧縮されたプロジェクトフォルダーです (<strong>注:</strong> バイナリーデータベースの場合に生成される .4DC ファイルと同義ではないことに注意が必要です)。 .4dz ファイルは4D Server、4D Volume Desktop(組み込みアプリ)、および4D において使用できます。圧縮・最適化された .4dz ファイルによってプロジェクトパッケージの展開が容易になります。
 
-> .4dz ファイルを生成する際、4D はデフォルトで **標準的な** zip形式を使用します。このフォーマットの利点は、あらゆる解凍ツールで簡単に読み取ることができることです。 If you do not want to use this standard format, add the [`UseStandardZipFormat`](../BuildApplication/general.md#usestandardzipformat) XML key with value `False` in your [`buildApp.4DSettings`](#buildapp4dsettings) file.
+> .4dz ファイルを生成する際、4D はデフォルトで **標準的な** zip形式を使用します。このフォーマットの利点は、あらゆる解凍ツールで簡単に読み取ることができることです。この標準フォーマットを使用したくない場合、[`UseStandardZipFormat`](../BuildApplication/general.md#usestandardzipformat) XML キーの値を `False` に設定した[`buildApp.4DSettings`](#buildapp4dsettings) ファイルを追加してください。
 
 #### 関連するフォルダーを含む
 
@@ -126,12 +126,12 @@ macOS 上でアプリケーションを[公証](#ノータリゼーション_\(�
 
 この処理はコンパイル済みストラクチャーファイルと**4D Volume Desktop** (4D データベースエンジン)を統合します。 4D Volume Desktop が提供する機能はライセンスページで指定するライセンス情報に基づきます。この点についての詳細な情報は、4D の [オンラインストア](https://store.4d.com/jp/) と、セールスドキュメンテーションを参照してください。
 
-- You can define a default data file or allow users to [create and use their own data file](data-file-configuration.md).
+- デフォルトのデータファイルを定義することも、ユーザーに [独自のデータファイルを作成して使用](data-file-configuration.md) してもらうこともできます。
 - [運用ライセンス](../Admin/licenses.md#運用ライセンス) を埋め込むか、あるいはアプリケーションの初回起動時にエンドユーザーに自分の手でライセンスを入力させるようにすることができます(以下の[**ライセンス**](#ライセンス) 参照)。
 
 :::note
 
-It is possible to [automate the update of merged single-user applications](managing-updates.md) by means of a sequence of language commands.
+いくつかのランゲージコマンドを特定の順番で使用することによって、[シングルユーザー向け組み込みアプリケーションのアップデートを自動化](managing-updates.md) することが可能です。
 
 :::
 
@@ -156,7 +156,7 @@ It is possible to [automate the update of merged single-user applications](manag
 
 - **アプリケーションパス** - このモードでは、組み込み 4D アプリケーションは自身に紐づいている *lastDataPath.xml* ファイルを解析して、起動アプリのフルパスに合致する "executablePath" 属性を持つデータパスマップのエントリーを探し、同エントリー内で "dataFilePath" 属性で定義されているデータファイルを開きます。ない場合は、最後に開かれたデータファイルを開きます (デフォルトモード)。
 
-For more information about the data linking mode, refer to the [Last data file opened](data-file-configuration.md#last-data-file-opened) section.
+データリンクモードについての詳細は [最後に開かれたデータファイル](data-file-configuration.md#最後に開かれたデータファイル) を参照してください。
 
 ### 生成されるファイル
 
@@ -167,8 +167,7 @@ For more information about the data linking mode, refer to the [Last data file o
 - *Windows*
   - MyProject.exe - 実行可能ファイル、そして MyProject.rsr (アプリケーションリソースファイル)
   - 4D Extensions および Resources フォルダー、さまざまなライブラリ (DLL)、 Native Components フォルダー、SASL Plugins フォルダーなど、アプリケーション実行に必要なファイル
-  - Databaseフォルダー - Resources フォルダーと MyProject.4DZ ファイルが格納されています。これらはプロジェクトのコンパイル済みストラクチャーおよびプロジェクトの Resources フォルダーです。
-**Note**: This folder also contains the *Default Data* folder, if it has been defined (see [Data file management in final applications](data-file-configuration.md#defining-a-default-data-folder)).
+  - Databaseフォルダー - Resources フォルダーと MyProject.4DZ ファイルが格納されています。これらはプロジェクトのコンパイル済みストラクチャーおよびプロジェクトの Resources フォルダーです。**注意**: このフォルダーには、定義されていれば *Default Data* フォルダーも含まれています (see [最終アプリケーションでのデータファイルの管理](data-file-configuration.md#デフォルトのデータフォルダーを定義する) を参照してください)。
   - (オプション) データベースに含まれるコンポーネントやプラグインが配置された Components フォルダーおよび Plugins フォルダー。この点に関する詳細は [プラグイン＆コンポーネントページ](#プラグイン＆コンポーネントページ) を参照してください。
   - (オプション) Licenses フォルダー - アプリケーションに統合されたライセンス番号の XML ファイルが(あれば)含まれます。この点に関する詳細は [ライセンス＆証明書ページ](#ライセンス＆証明書ページ) を参照してください。
   - 4D Volume Desktop フォルダーに追加されたその他の項目 (あれば) ([4D Volume Desktop フォルダーのカスタマイズ](#4d-volume-desktop-フォルダーのカスタマイズ) 参照)
@@ -221,13 +220,13 @@ For more information about the data linking mode, refer to the [Last data file o
 ビルドされたクライアント/サーバーアプリケーションは起動や接続処理が簡易です:
 
 - サーバーを起動するには、サーバーアプリケーションをダブルクリックします。プロジェクトファイルを選択する必要はありません。
-- クライアントを起動するにも、同様にクライアントアプリケーションをダブルクリックします。すると、サーバーアプリケーションへの接続が直接おこなわれるため、接続ダイアログでサーバーを選択する必要はありません。クライアントは接続対象のサーバーを名称 (サーバーが同じサブネットワーク上にある場合)、あるいはIPアドレスによって認識します。IPアドレスの指定は buildapp.4DSettings ファイル内の `IPAddress` XMLキーを使用して設定されます。 If the connection fails, [specific alternative mechanisms can be implemented](merged-client-connections.md). また、**Option** (macOS) や **Alt** (Windows) キーを押しながらクライアントアプリケーション起動すると、標準の接続ダイアログを強制的に表示させることもできます。サーバーアプリケーションには、対応するクライアントアプリケーションのみが接続できます。標準の 4Dアプリケーションを使用してサーバーアプリケーションに接続を試みると、接続は拒否されエラーが返されます。
+- クライアントを起動するにも、同様にクライアントアプリケーションをダブルクリックします。すると、サーバーアプリケーションへの接続が直接おこなわれるため、接続ダイアログでサーバーを選択する必要はありません。クライアントは接続対象のサーバーを名称 (サーバーが同じサブネットワーク上にある場合)、あるいはIPアドレスによって認識します。IPアドレスの指定は buildapp.4DSettings ファイル内の `IPAddress` XMLキーを使用して設定されます。接続が失敗した場合のために、[特定の代替機構を実装することができます](merged-client-connections.md)。また、**Option** (macOS) や **Alt** (Windows) キーを押しながらクライアントアプリケーション起動すると、標準の接続ダイアログを強制的に表示させることもできます。サーバーアプリケーションには、対応するクライアントアプリケーションのみが接続できます。標準の 4Dアプリケーションを使用してサーバーアプリケーションに接続を試みると、接続は拒否されエラーが返されます。
 - クライアント側を [ネットワーク越しに自動更新](#サーバーアプリケーション内部のクライアントアプリケーションのコピー) するようにクライアント/サーバーアプリケーションを設定することも可能です。クライアントアプリケーションは最初のバージョンのみビルドして配布する必要があります。以降のアップデートは、自動アップデート機構を利用することで管理します。
 - また、ランゲージコマンド ([SET UPDATE FOLDER](../commands/set-update-folder) および [RESTART 4D](../commands/restart-4d)) を使用して、サーバーアプリケーションの更新を自動化することも可能です。
 
 :::note
 
-クライアント/サーバー接続を[TLS](../Admin/tls.md) で行いたい場合は、[適切な設定](../settings/client-server.md#クライアント-サーバー通信の暗号化) にチェックを入れるだけです。 If you wish to use a custom certificate, please consider using the [`CertificateAuthoritiesCertificates`](../BuildApplication/client-server.md#certificateauthoritiescertificates) XML key.
+クライアント/サーバー接続を[TLS](../Admin/tls.md) で行いたい場合は、[適切な設定](../settings/client-server.md#クライアント-サーバー通信の暗号化) にチェックを入れるだけです。カスタムの証明書を使用したい場合は、[`CertificateAuthoritiesCertificates`](../BuildApplication/client-server.md#certificateauthoritiescertificates) の使用を検討してください。
 
 :::
 
@@ -286,7 +285,7 @@ Windows用サーバーアプリケーションのビルドに使用される App
 
 - **アプリケーションパス** - このモードでは、組み込み 4D アプリケーションは自身に紐づいている *lastDataPath.xml* ファイルを解析して、起動アプリのフルパスに合致する "executablePath" 属性を持つデータパスマップのエントリーを探し、同エントリー内で "dataFilePath" 属性で定義されているデータファイルを開きます。ない場合は、最後に開かれたデータファイルを開きます (デフォルトモード)。
 
-For more information about the data linking mode, refer to the [Last data file opened](data-file-configuration.md#last-data-file-opened) section.
+データリンクモードについての詳細は [最後に開かれたデータファイル](data-file-configuration.md#最後に開かれたデータファイル) を参照してください。
 
 ### クライアントアプリケーションをビルド
 
@@ -305,7 +304,7 @@ For more information about the data linking mode, refer to the [Last data file o
 
 この 4D Volume Desktop はビルドをおこなうプラットフォームに対応していなければなりません。異なるプラットフォーム用のクライアントアプリケーションをビルドするには、そのプラットフォームで 4D アプリケーションを実行し、追加のビルド処理をしなければなりません。
 
-クライアントアプリから特定のアドレスを使用して (サブネットワーク上にサーバー名が公開されていない) サーバーに接続したい場合、buildapp.4DSettings ファイル内の `IPAddress` XML キーを使用する必要があります。詳細は [`BUILD APPLICATION`](../commands/build-application) コマンドの説明を参照してください。接続失敗時の特定の機構を実装することもできます。 The different scenarios proposed are described in the [Merged client connections](merged-client-connections.md) page.
+クライアントアプリから特定のアドレスを使用して (サブネットワーク上にサーバー名が公開されていない) サーバーに接続したい場合、buildapp.4DSettings ファイル内の `IPAddress` XML キーを使用する必要があります。詳細は [`BUILD APPLICATION`](../commands/build-application) コマンドの説明を参照してください。接続失敗時の特定の機構を実装することもできます。提案されているさまざまなシナリオについては、[組み込みクライアントの接続](merged-client-connections.md) のページにて説明されています。
 
 #### サーバーアプリケーション内部のクライアントアプリケーションのコピー
 
@@ -491,7 +490,7 @@ For more information about the data linking mode, refer to the [Last data file o
 
 - **CEF**: Chromium Embedded Framework ライブラリ。埋め込みWebレンダリングエンジンを使用する [Webエリア](../FormObjects/webArea_overview.md) や、[4D View Pro エリア](../FormObjects/viewProArea_overview.md) を実行する際に必要です。 CEF が選択されていない状態でこれらのエリアを呼び出すと、空白が表示されたり、エラーが発生したりします。
 - **SpellChecker**: 入力エリアと 4D Write Proエリアで利用可能なビルトインの [スペルチェック機能](../FormObjects/properties_Entry.md#自動スペルチェック) とコマンドに使用されます。
-- **4D Updater**: Controls the [automatic update](#what-is-a-clientserver-application) of client parts and is used by the `SET UPDATE FOLDER` command for [automated server updates](managing-updates.md).
+- **4D Updater**: クライアントの [自動更新](#クライアントサーバーアプリケーションとは) をコントロールし、[サーバーの自動更新](managing-updates.md) のための `SET UPDATE FOLDER` コマンドで使用されます。
 - **4D Qodly Pro とデータエクスプローラー**: [Qodly Studio とWeb レンダリング機能](https://developer.4d.com/qodly/) に加えて[データエクスプローラー](../Admin/dataExplorer.md) が含まれます。
 - **Windows App ランタイム**: Windows 上で [Fluent UI レンダリング](../FormEditor/forms.md#fluent-ui-レンダリング) を使用するために必要です。
 
@@ -531,14 +530,14 @@ For more information about the data linking mode, refer to the [Last data file o
 :::note 注記
 
 - [`License info`](../commands/license-info) コマンドを使用するとアプリケーションライセンスのタイプ (*.attributes* コレクション) およびそれらの有効期限 (*.expirationDate* オブジェクト) を知ることができます。
-- The BuildApplication [`EvaluationMode`](../BuildApplication/licenses-signature.md#licenses) xml key allows you to manage evaluation versions.
+- BuildApplication の [`EvaluationMode`](../BuildApplication/licenses-signature.md#licenses) XML キーを使用すると、評価版を管理することができるようになります。
 - [`CHANGE LICENSES`](../commands/change-licenses) コマンドは、評価版から呼び出された場合には何もしません。
 
 :::
 
 #### 利用可能なライセンスを自動的に埋め込むアプリケーション
 
-このオプションを使用すると、利用可能な[運用ライセンス](../Admin/licenses.md#運用ライセンス) を自動的に埋め込んだ、すぐに使用できるアプリケーション(スタンドアロンまたはクライアントサーバー)をビルドすることができます。 This option corresponds to the [`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#licenses) XML key.
+このオプションを使用すると、利用可能な[運用ライセンス](../Admin/licenses.md#運用ライセンス) を自動的に埋め込んだ、すぐに使用できるアプリケーション(スタンドアロンまたはクライアントサーバー)をビルドすることができます。このオプションは、[`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#licenses) XML キーに対応します。
 
 アプリケーションをビルドする際、4D は、マシンの [Licenses フォルダー](../commands/get-4d-folder#licenses-folder) 内にある必要なライセンスを自動的に統合します。もし有効なライセンスが複数見つかった場合、4D は以下の順番に基づいて、最も適切なものを使用します:
 

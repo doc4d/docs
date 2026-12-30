@@ -7,13 +7,9 @@ title: OpenAIChatCompletionsStreamResult
 
 ## Hérite de
 
-- [OpenAIResult](OpenAIResult.md)
+- [OpenAIStreamResult](OpenAIStreamResult.md): `data`, `success`, `terminated`, `usage` and `errors`
 
-## Propriétés
-
-| Propriété | Type   | Description                                                          |
-| --------- | ------ | -------------------------------------------------------------------- |
-| `data`    | Object | Contient le flux de données envoyées par le serveur. |
+A chunk of a streamed chat completion, received by `onData`: its choices hold `delta` messages.
 
 ## Propriétés calculées
 
@@ -21,14 +17,6 @@ title: OpenAIChatCompletionsStreamResult
 | --------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `choice`  | [OpenAIChoice](OpenAIChoice.md) | Renvoie une donnée `choice`, avec un message `delta`.                                         |
 | `choices` | Collection                      | Renvoie une collection de données [OpenAIChoice](OpenAIChoice.md), avec des messages `delta`. |
-
-### Propriétés surchargées
-
-| Propriété    | Type    | Description                                                                                                                                                                                                       |
-| ------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `success`    | Boolean | Retourne `True` si le flux de données a été décodé avec succès en tant qu'objet.                                                                                                                  |
-| `terminated` | Boolean | Un booléen indiquant si la requête HTTP a été close. c'est-à-dire si `onTerminate` a été appelé.                                                                                  |
-| `usage`      | Object  | Retourne les informations d'utilisation des tokens depuis les données du flux (uniquement disponibles dans le bloc final lorsque `stream_options.include_usage` est à `True`). |
 
 ### usage
 

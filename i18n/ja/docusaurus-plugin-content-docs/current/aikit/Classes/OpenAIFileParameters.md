@@ -37,6 +37,12 @@ $params.expires_after.anchor:="created_at"
 $params.expires_after.seconds:=604800  // 7 日相当
 ```
 
+## 関数
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## 参照
 
 - [OpenAIFilesAPI](OpenAIFilesAPI.md)

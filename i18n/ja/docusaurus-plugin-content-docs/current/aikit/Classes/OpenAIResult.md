@@ -65,7 +65,7 @@ title: OpenAIResult
 特定の用途のためにこのクラスの機能を拡張するために、いくつかのクラスが`OpenAIResult` クラスを継承します。以下は `OpenAIResult` クラスを拡張するクラスの一部です:
 
 - [OpenAIChatCompletionsResult](OpenAIChatCompletionsResult.md)
-- [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md)
+- [OpenAIStreamResult](OpenAIStreamResult.md), and its subclasses [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md) and [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md)
 - [OpenAIImagesResult](OpenAIImagesResult.md)
 - [OpenAIModelResult](OpenAIModelResult.md)
 - [OpenAIModelListResult](OpenAIModelListResult.md)

@@ -49,6 +49,14 @@ Ver la [documentación sobre código asíncrono para ejemplos](../asynchronous-c
 | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `throw`   | Boolean | Si es true, lanza un error si se produce uno. Sólo si no se ha definido ninguna retrollamada de fórmula. |
 
+## Funciones
+
+### body()
+
+**body**() : Object
+
+Builds and returns the request body object sent to the OpenAI API from the parameter properties. Subclasses override this function to add their endpoint-specific fields to the body.
+
 ## Clases heredadas
 
 Varias clases heredan de `OpenAIParameters` para ampliar su funcionalidad en casos de uso específicos. A continuación se muestran algunas de las clases que extienden `OpenAIParameters`:

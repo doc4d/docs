@@ -17,6 +17,12 @@ title: OpenAIChatCompletionsMessagesParameters
 | `limit`   | Integer | 0                 | Número de mensajes a recuperar.                                                                                                                                   |
 | `order`   | Text    | "asc"             | Ordenar los mensajes por fecha y hora. Utilice `asc` para el orden ascendente o `desc` para el descendente. Por defecto es `asc`. |
 
+## Funciones
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Ver también
 
 - [OpenAIChatCompletionsMessagesAPI](OpenAIChatCompletionsMessagesAPI.md)

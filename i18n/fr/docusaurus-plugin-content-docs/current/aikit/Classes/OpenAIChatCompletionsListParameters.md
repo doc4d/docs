@@ -21,6 +21,12 @@ Cette classe est utilisée pour définir les paramètres de récupération d'une
 | `metadata` | Text    | -                 | Une liste de clés de métadonnées pour filtrer les réponses conversationnelles. Exemple : `metadata[key1]=valeur1&metadata[key2]=valeur2` |
 | `model`    | Text    | ""                | Le modèle utilisé pour générer les réponses conversationnelles.                                                                                          |
 
+## Fonctions
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Voir également
 
 - [OpenAIChatCompletionsAPI](OpenAIChatCompletionsAPI.md)

@@ -65,7 +65,7 @@ Por razones de seguridad, todas las operaciones de mantenimiento del cifrado req
 En este paso, tiene dos opciones:
 
 - introduzca la frase secreta actual(2) y haga clic en **OK**.
-O
+OR
 - conecte un dispositivo como una llave USB y haga clic en el botón **Escanear dispositivos**.
 
 (1) El llavero 4D almacena todas las llaves de cifrado de datos válidas introducidas durante la sesión de aplicación.  

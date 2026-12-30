@@ -7,7 +7,7 @@ title: Asynchronous Call
 
 Si no desea esperar la respuesta del OpenAPI al hacer una petición a su API, debe utilizar un código asíncrono.
 
-Para efectuar llamadas asíncronas, debe proporcionar una `4D.Function`(`Formula`) de retrollamda en el parámetro objeto [OpenAIParameters](Classes/OpenAIParameters.md) para recibir el resultado. Para la finalización de chat en tiempo real, consulte [OpenAIChatCompletionsParameters](Classes/OpenAIChatCompletionsParameters.md).
+Para efectuar llamadas asíncronas, debe proporcionar una `4D.Function`(`Formula`) de retrollamda en el parámetro objeto [OpenAIParameters](Classes/OpenAIParameters.md) para recibir el resultado. For streaming chat completion see [OpenAIChatCompletionsParameters](Classes/OpenAIChatCompletionsParameters.md), for streaming transcription see [transcriptions.create()](Classes/OpenAIAudioTranscriptionsAPI.md#create).
 
 La función de retrollamada recibirá el mismo tipo de objeto de resultado (una de las clases hijas de [OpenAIResult](Classes/OpenAIResult.md)) que devolvería la función en un código síncrono. Ver ejemplos más abajo.
 

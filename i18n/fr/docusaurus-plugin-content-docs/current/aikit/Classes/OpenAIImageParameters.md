@@ -21,6 +21,12 @@ La classe `OpenAIImageParameters` permet de configurer et gérer les paramètres
 | `style`           | Text    | ""                | Le style des images générées (doit être soit `vivid` soit `natural`).                                                                                      |
 | `response_format` | Text    | "url"             | Le format des images retournées. Doit être `url` ou `b64_json`.                                                                                               |
 
+## Fonctions
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Voir également
 
 - [OpenAIImagesAPI](OpenAIImagesAPI.md)

@@ -21,7 +21,7 @@ Lorsque cette propriété est activée, les commandes [OPEN FONT PICKER](https:/
 
 ---
 
-## Souligné
+## Gras
 
 Le texte sélectionné est plus foncé et plus épais.
 
@@ -200,9 +200,9 @@ Foreground color;Dark shadow color)
 
 #### Grammaire JSON
 
-| Nom             | Type de données | Valeurs possibles         |
-| --------------- | --------------- | ------------------------- |
-| rowStrokeSource | string          | Expression couleur police |
+| Nom             | Type de données | Valeurs possibles               |
+| --------------- | --------------- | ------------------------------- |
+| rowStrokeSource | string          | Expression de couleur de police |
 
 #### Objets pris en charge
 

@@ -26,7 +26,7 @@ Cuando crea un diseño de etiqueta satisfactorio, puede guardarlo en disco para 
 Para abrir el editor de etiquetas:
 
 - En el entorno Diseño, elija **Etiquetas...** en el menú **Herramientas** o en el menú asociado al botón "Herramientas" en la barra de herramientas de 4D.
-O
+OR
 - En una aplicación, llame al comando [`PRINT LABEL`](../commands-legacy/print-label.md).
 
 ![](../assets/en/Desktop/label-wizard.png)

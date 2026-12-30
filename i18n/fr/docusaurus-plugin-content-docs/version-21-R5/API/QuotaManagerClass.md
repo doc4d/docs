@@ -283,7 +283,7 @@ La propriété `.nbGuestSessions` contient <!-- REF #QuotaManagerClass.nbGuestSe
 Étant donné que toute nouvelle session Web [commence par une session "Guest"](./SessionClass.md#isguest), gardez à l'esprit qu'une fois le quota de sessions "Guest" atteint, aucune nouvelle session ne peut être créée, même si le quota `.nbSessions` n'est pas lui-même atteint.
 
 :::
-Scope: [server global level](./WebServerClass.md#scope-levels)
+Portée : [serveur global](./WebServerClass.md#scope-levels)
 
 <!-- END REF -->
 

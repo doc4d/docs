@@ -26,6 +26,7 @@ Ofrecen las siguientes propiedades y funciones:
 | [<!-- INCLUDE #WebServerClass.CORSSettings.Syntax -->](#corssettings)<br/><!-- INCLUDE #WebServerClass.CORSSettings.Summary -->                                           |
 | [<!-- INCLUDE #WebServerClass.debugLog.Syntax -->](#debuglog)<br/><!-- INCLUDE #WebServerClass.debugLog.Summary -->                                                       |
 | [<!-- INCLUDE #WebServerClass.defaultHomepage.Syntax -->](#defaulthomepage)<br/><!-- INCLUDE #WebServerClass.defaultHomepage.Summary -->                                  |
+| [<!-- INCLUDE #WebServerClass.getUsage().Syntax -->](#getusage)<br/><!-- INCLUDE #WebServerClass.getUsage().Summary -->                                                   |
 | [<!-- INCLUDE #WebServerClass.handlers.Syntax -->](#handlers)<br/><!-- INCLUDE #WebServerClass.handlers.Summary -->                                                       |
 | [<!-- INCLUDE #WebServerClass.HSTSEnabled.Syntax -->](#hstsenabled)<br/><!-- INCLUDE #WebServerClass.HSTSEnabled.Summary -->                                              |
 | [<!-- INCLUDE #WebServerClass.HSTSMaxAge.Syntax -->](#hstsmaxage)<br/><!-- INCLUDE #WebServerClass.HSTSMaxAge.Summary -->                                                 |
@@ -50,6 +51,7 @@ Ofrecen las siguientes propiedades y funciones:
 | [<!-- INCLUDE #WebServerClass.openSSLVersion.Syntax -->](#opensslversion)<br/><!-- INCLUDE #WebServerClass.openSSLVersion.Summary -->                                     |
 | [<!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Syntax -->](#perfectforwardsecrecy)<br/><!-- INCLUDE #WebServerClass.perfectForwardSecrecy.Summary -->                |
 | [<!-- INCLUDE #WebServerClass.quotas.Syntax -->](#quotas)<br/><!-- INCLUDE #WebServerClass.quotas.Summary -->                                                             |
+| [<!-- INCLUDE #WebServerClass.recordUsage.Syntax -->](#recordusage)<br/><!-- INCLUDE #WebServerClass.recordUsage.Summary -->                                              |
 | [<!-- INCLUDE #WebServerClass.rootFolder.Syntax -->](#rootfolder)<br/><!-- INCLUDE #WebServerClass.rootFolder.Summary -->                                                 |
 | [<!-- INCLUDE #WebServerClass.rules.Syntax -->](#rules)<br/><!-- INCLUDE #WebServerClass.rules.Summary -->                                                                |
 | [<!-- INCLUDE #WebServerClass.scalableSession.Syntax -->](#scalablesession)<br/><!-- INCLUDE #WebServerClass.scalableSession.Summary -->                                  |
@@ -172,6 +174,55 @@ El <!-- REF #WebServerClass.debugLog.Summary -->estado del archivo de registro d
 <!-- REF #WebServerClass.defaultHomepage.Syntax -->**.defaultHomepage** : Text<!-- END REF -->
 
 El <!-- REF #WebServerClass.defaultHomepage.Summary -->nombre de la página de inicio por defecto<!-- END REF --> o "" para no enviar la página de inicio personalizada.
+
+<!-- END REF -->
+
+<!-- REF WebServerClass.getUsage().Desc -->
+
+## .getUsage()
+
+<details><summary>Historia</summary>
+
+| Lanzamiento | Modificaciones |
+| ----------- | -------------- |
+| 21 R6       | Añadidos       |
+
+</details>
+
+<!-- REF #WebServerClass.getUsage().Syntax -->**.getUsage**() : Object<!-- END REF -->
+
+<!-- REF #WebServerClass.getUsage().Params -->
+
+<div class="no-index">
+
+| Parámetros | Tipo   |                             | Descripción       |
+| ---------- | ------ | --------------------------- | ----------------- |
+| Resultado  | Object | <- | Objeto `WebUsage` |
+
+</div>
+<!-- END REF -->
+
+#### Descripción
+
+The `.getUsage()` function <!-- REF #WebServerClass.getUsage().Summary -->returns the [web usage](../WebServer/quotas.md#reading-web-usage) recorded over the last 30 days, including inbound and outbound data volumes, request counts, and peaks of active sessions, Guest sessions and REST entity sets<!-- END REF -->.
+
+The function can be called at any time, including when the web server is not launched. Usage is recorded only if the web server was started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
+
+The returned object is a [`WebUsage` object](../WebServer/quotas.md#webusage-object) containing 30 day objects, each of them containing 24 hour objects, ordered from the oldest to the most recent. Periods with no activity are returned with zero values.
+
+#### Ejemplo
+
+```4d
+var $usage:=WEB Server.getUsage()
+var $lastDay:=$usage.serverUsage[29]
+var $bytesIn:=$lastDay.in.bytes
+```
+
+#### Ver también
+
+[Web server usage](../WebServer/quotas.md#recording-web-usage)  
+[`.recordUsage`](#recordusage)  
+[`WEB Quotas from usage`](../commands/web-quotas-from-usage)
 
 <!-- END REF -->
 
@@ -553,19 +604,19 @@ var $webServer : Object:=WEB Server
 $quotas:={}
 $quotas.inBytesPerMin:=20000000
 $quotas.outBytesPerMinPerSession:=10000000
-$quotas.nbSessions:=50
-$quotas.nbGuestSessions:=10
-$quotas.nbRequestsPerMin:=500
-$quotas.nbRequestsPerHour:=20000
+$quotas.nbSessions := 50
+$quotas.nbGuestSessions := 10
+$quotas.nbRequestsPerMin := 500
+$quotas.nbRequestsPerHour := 20000
 
-// Server global quotas
-$webServer.quotas.inBytesPerMin:=$quotas.inBytesPerMin
-$webServer.quotas.nbSessions:=$quotas.nbSessions
-$webServer.quotas.nbGuestSessions:=$quotas.nbGuestSessions
-$webServer.quotas.nbRequestsPerMin:=$quotas.nbRequestsPerMin
-$webServer.quotas.nbRequestsPerHour:=$quotas.nbRequestsPerHour
+// Cuotas globales del servidor
+$webServer.quotas.inBytesPerMin :=$quotas.inBytesPerMin
+$webServer.quotas.nbSessions :=$quotas.nbSessions
+$webServer.quotas.nbGuestSessions :=$quotas.nbGuestSessions
+$webServer.quotas.nbRequestsPerMin :=$quotas.nbRequestsPerMin
+$webServer.quotas.nbRequestsPerHour :=$quotas.nbRequestsPerHour
 
-// Session default quota
+// Cuota predeterminada por sesión
 $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 ```
 
@@ -578,6 +629,35 @@ $webServer.quotas.outBytesPerMinPerSession:=$quotas.outBytesPerMinPerSession
 #### Ver también
 
 [Clase QuotaManager](./QuotaManagerClass.md)
+
+<!-- END REF -->
+
+<!-- REF WebServerClass.recordUsage.Desc -->
+
+## .recordUsage
+
+<details><summary>Historia</summary>
+
+| Lanzamiento | Modificaciones |
+| ----------- | -------------- |
+| 21 R6       | Añadidos       |
+
+</details>
+
+<!-- REF #WebServerClass.recordUsage.Syntax -->**.recordUsage** : Boolean<!-- END REF -->
+
+#### Descripción
+
+The `.recordUsage` property contains <!-- REF #WebServerClass.recordUsage.Summary -->`True` if the [web usage](../WebServer/quotas.md#recording-web-usage) is currently being recorded, `False` otherwise (default)<!-- END REF -->.
+
+*Propiedad de sólo lectura*
+
+The web usage is recorded when the web server is started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
+
+#### Ver también
+
+[`.getUsage()`](#getusage)  
+[Uso del servidor web](../WebServer/quotas.md#recording-web-usage)
 
 <!-- END REF -->
 
@@ -701,10 +781,11 @@ La <!-- REF #WebServerClass.sessionIPAddressValidation.Summary -->validación de
 
 <details><summary>Historia</summary>
 
-| Lanzamiento | Modificaciones                            |
-| ----------- | ----------------------------------------- |
-| 21 R5       | Soporta cuotas en el parámetro `settings` |
-| 18 R3       | Añadidos                                  |
+| Lanzamiento | Modificaciones                                    |
+| ----------- | ------------------------------------------------- |
+| 21 R6       | Support `recordUsage` in the `settings` parameter |
+| 21 R5       | Soporta cuotas en el parámetro `settings`         |
+| 18 R3       | Añadidos                                          |
 
 </details>
 
@@ -726,7 +807,7 @@ La función `.start()` <!-- REF #WebServerClass.start().Summary -->inicia el ser
 
 El servidor web se inicia con los parámetros por defecto definidos en el archivo de configuración del proyecto o (base host únicamente) utilizando el comando `WEB SET OPTION`. Sin embargo, utilizando el parámetro *settings*, se pueden definir propiedades personalizadas para la sesión del servidor web.
 
-Todas los parámetros de los [objetos Servidor Web](../commands/web-server) pueden personalizarse, excepto las propiedades de sólo lectura ([.isRunning](#isrunning), [.name](#name), [.openSSLVersion](#opensslversion), [.perfectForwardSecrecy](#perfectforwardsecrecy) y [.sessionCookieName](#sessioncookiename)).
+All settings of [Web Server objects](../commands/web-server) can be customized, except read-only properties ([.isRunning](#isrunning), [.name](#name), [.openSSLVersion](#opensslversion), [.perfectForwardSecrecy](#perfectforwardsecrecy), [.recordUsage](#recordusage), and [.sessionCookieName](#sessioncookiename)).
 
 :::note
 

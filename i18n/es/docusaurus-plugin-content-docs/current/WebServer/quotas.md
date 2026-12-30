@@ -180,7 +180,7 @@ A day object provides the global activity of the day. These values are the sum o
 | in.bytes    | Number     | Total bytes received during the day    |
 | in.requests | Number     | Total requests received during the day |
 | out.bytes   | Number     | Total bytes sent during the day        |
-| hours                       | Collection | Collection of 24 hour objects          |
+| hours                       | Collection | Colección de objetos 24 horas          |
 
 #### Hour object
 

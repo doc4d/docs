@@ -17,6 +17,12 @@ title: OpenAIChatCompletionsMessagesParameters
 | `limit` | Integer | 0      | 取得するメッセージの数。                                                           |
 | `order` | Text    | "asc"  | タイムスタンプによるメッセージの並べ替え順。昇順には `asc` を、降順には `desc` を使用します。デフォルトは `asc` です。 |
 
+## 関数
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## 参照
 
 - [OpenAIChatCompletionsMessagesAPI](OpenAIChatCompletionsMessagesAPI.md)

@@ -1,6 +1,6 @@
 ---
 id: merged-client-connections
-title: Merged Client Connections
+title: Conexiones cliente fusionadas
 ---
 
 La gestión de las conexiones de las aplicaciones clientes abarca los mecanismos por los que una aplicación cliente fusionada se conecta al servidor objetivo, una vez que está en su entorno de producción.

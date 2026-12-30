@@ -317,7 +317,7 @@ Vous pouvez obtenir la liste et la distribution des tâches (nombre de méthodes
 
 Comme tous les process, chaque procédure stockée, méthode base et trigger a sa propre table de variables process. Ces variables process peuvent être créées et utilisées de manière dynamique pendant chaque phase de l'exécution.
 
-4D Server maintient une table de [variables interprocess] (../Concepts/variables.md#interprocess-variables) (*obsolète*). La portée de ces variables est le poste serveur. Lorsque 4D Server exécute une base compilée, la définition de la table des variables interprocess est commune entre le serveur et les machines clientes, chaque machine possédant sa propre instance.
+4D Server maintient une table de [variables interprocess](../Concepts/variables.md#interprocess-variables) (*obsolète*). La portée de ces variables est le poste serveur. Lorsque 4D Server exécute une base compilée, la définition de la table des variables interprocess est commune entre le serveur et les machines clientes, chaque machine possédant sa propre instance.
 
 ### Ensembles et sélections temporaires
 

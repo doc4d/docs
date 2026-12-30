@@ -84,6 +84,14 @@ var $tool := cs.AIKit.OpenAITool.new({ \
 })
 ```
 
+## Funciones
+
+### body()
+
+**body**() : Object
+
+Returns the tool definition formatted for the OpenAI API request body.
+
 ## Integración con los generadores de respuestas del chat
 
 Las herramientas se utilizan normalmente con la propiedad `OpenAIChatCompletionsParameters.tools`:

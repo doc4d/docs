@@ -2577,7 +2577,7 @@ Al utilizar un valor constante, deben respetarse las siguientes reglas:
 | Conjunción | Símbolo(s)                                                       |
 | ---------- | ----------------------------------------------------------------------------------- |
 | AND        | &, &&, and              |
-| O          | &#124;,&#124;&#124;, or |
+| OR         | &#124;,&#124;&#124;, or |
 
 #### Utilizar comillas
 

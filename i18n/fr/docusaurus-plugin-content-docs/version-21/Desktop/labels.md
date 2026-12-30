@@ -26,7 +26,7 @@ Une fois que vous avez terminé un modèle d’étiquette, vous pouvez le sauveg
 Pour ouvrir l’éditeur d’étiquettes :
 
 - En mode Développement, sélectionnez **Etiquettes...** dans le menu **Outils** ou dans le menu associé au bouton “Outils” dans la barre d’outils de 4D.
-OU
+OR
 - En mode Application, utilisez la commande [`PRINT LABEL`](../commands-legacy/print-label.md) .
 
 ![](../assets/en/Desktop/label-wizard.png)

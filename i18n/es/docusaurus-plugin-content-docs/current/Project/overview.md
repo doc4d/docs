@@ -8,15 +8,17 @@ Un proyecto 4D contiene todo el código fuente de una aplicación 4D, cualquiera
 
 ## Archivos del proyecto
 
-Los archivos proyecto 4D se abren y editan utilizando las aplicaciones habituales de la plataforma 4D (4D o 4D Server), en Windows o macOS. Con 4D, se dispone de editores con todas las funciones para gestionar archivos, entre los que se incluyen un [editor de código](../code-editor/write-class-method.md), un [creador de interfaces web (4D Qodly Pro)](https://developer.4d.com/qodly/), un [editor de formularios](../FormEditor/formEditor.md), un editor de estructuras, un editor de menús...
+Los archivos proyecto 4D se abren y editan utilizando las aplicaciones habituales de la plataforma 4D (4D o 4D Server), en Windows o macOS. With 4D, full-featured editors are available to manage files, including a [code editor](../code-editor/write-class-method.md), a [web interface builder (4D Qodly Pro)](https://developer.4d.com/qodly/), a [form editor](../FormEditor/formEditor.md), a [structure editor](../Develop/structure-editor.md), a [menu editor](../Menus/overview.md)...
 
-Como los proyectos se encuentran en archivos legibles, en texto plano (JSON, XML, etc.), pueden ser leídos o editados manualmente por los desarrolladores, utilizando cualquier editor de código.
+Since projects are in human-readable, plain text files (JSON, XML, etc.), they can be read or edited manually by developers, using any code editor, e.g. [VS Code](https://github.com/4d/4D-Analyzer-VSCode).
 
 Además, los archivos de proyecto 4D facilitan la programación genérica, la creación de plantillas de aplicaciones y el compartir código. Los proyectos se organizan internamente en [carpetas y archivos](../Project/architecture.md).
 
 ## Desarrollo
 
 Los proyectos 4D se desarrollan con la aplicación **4D**. Ofrece un entorno de desarrollo integrado (IDE) para proyectos 4D, además de un servidor web, un generador de interfaces web, un generador de proyectos para dispositivos móviles y un entorno de ejecución de aplicaciones, lo que te permite desarrollar, probar y depurar cualquier tipo de proyecto.
+
+During a development session, project files are automatically [saved or reloaded](../GettingStarted/creating.md#saving-changes) by the 4D IDE when the application **moves to the foreground or background**.
 
 ### Control de la fuente
 

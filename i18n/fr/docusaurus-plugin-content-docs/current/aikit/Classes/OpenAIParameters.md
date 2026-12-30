@@ -49,6 +49,14 @@ Voir la [documentation sur le code asynchrone](../asynchronous-call.md) pour des
 | --------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `throw`   | Boolean | Si true, faire un throw en cas d'erreur. Uniquement si aucune formule de callback n'est définie. |
 
+## Fonctions
+
+### body()
+
+**body**() : Object
+
+Builds and returns the request body object sent to the OpenAI API from the parameter properties. Subclasses override this function to add their endpoint-specific fields to the body.
+
 ## Classes héritées
 
 Plusieurs classes héritent de `OpenAIParameters` pour étendre ses fonctionnalités à des cas d'utilisation spécifiques. Voici quelques-unes des classes qui étendent `OpenAIParameters` :

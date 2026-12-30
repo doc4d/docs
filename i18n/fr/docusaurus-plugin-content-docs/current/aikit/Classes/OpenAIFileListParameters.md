@@ -32,6 +32,12 @@ $params.order:="desc"
 var $result:=$client.files.list($params)
 ```
 
+## Fonctions
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Voir également
 
 - [OpenAIFilesAPI](OpenAIFilesAPI.md)

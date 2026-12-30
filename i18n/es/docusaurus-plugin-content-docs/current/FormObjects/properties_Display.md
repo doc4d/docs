@@ -158,7 +158,7 @@ Three flyout mode options are available. For example, with this drop-down menu:
 - **Pop-up** - The drop-down list overlaps the area and moves up or down depending on the selected value.  
 ![](../assets/en/FormObjects/dropdown-2.png)
 
-- **Pull-down** - The drop-down list always opens below the area, whatever the selected value. The current value stays visible.
+- **Pull-down** - The drop-down list always opens below the area, whatever the selected value. The current value stays visible.  
 ![](../assets/en/FormObjects/dropdown-3.png)
 
 - **Automatic (legacy)** mode (default) - When this options is selected, the flyout mode depends on the OS and the [data source type](./dropdownList_Overview.md#drop-down-list-types) of the drop-down menu:
@@ -173,7 +173,7 @@ You can change the mode at runtime using [`OBJECT SET FLYOUT MODE`](../commands/
 
 :::tip Entrada de blog relacionada
 
-[Listas desplegables modernas: elija el modo de despliegue y personalice el estilo de cada elemento]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item](https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
 
 :::
 

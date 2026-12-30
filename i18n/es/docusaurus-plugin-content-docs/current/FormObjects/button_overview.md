@@ -370,7 +370,7 @@ The [empty action](../Desktop-legacy/standard-actions.md#-empty-string) leaves t
 
 [automaticSplitter](../Desktop-legacy/standard-actions.md#automaticsplitter)
 
-#### 4D Write Pro standard actions
+#### Acciones estándar de 4D Write Pro
 
 [formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)
 

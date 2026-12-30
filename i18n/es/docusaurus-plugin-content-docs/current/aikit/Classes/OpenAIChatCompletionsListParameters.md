@@ -21,6 +21,12 @@ Esta clase se utiliza para definir los parámetros de recuperación de una lista
 | `metadata` | Text    | -                 | Una lista de campos de metadatos para filtrar las terminaciones del chat. Ejemplo: `metadata[key1]=value1&metadata[key2]=value2` |
 | `model`    | Text    | ""                | El modelo utilizado para generar las finalizaciones del chat.                                                                                    |
 
+## Funciones
+
+### body()
+
+Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+
 ## Ver también
 
 - [OpenAIChatCompletionsAPI](OpenAIChatCompletionsAPI.md)

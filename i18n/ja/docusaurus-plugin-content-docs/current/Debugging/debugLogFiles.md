@@ -154,10 +154,10 @@ WEB SET OPTION(Web debug log;wdl enable without body) // 他の値も使用可�
 
 :::caution
 
-Handle this log file as a secret. It contains the request and response headers and, in the modes that log body parts, the bodies of the requests and responses.
+このログファイルは機密情報として扱ってください。これにはリクエストとレスポンスのヘッダーが格納される他、本文部分を記録するモードでは、リクエストとレスポンスの本文部分も記録されます。
 
-- Credentials in the headers are masked: `Authorization` and `Proxy-Authorization`, cookies (`Cookie`, `Set-Cookie`) keep only their scheme, the prefix of a token and its last 4 characters, so that you can still tell two of them apart (for example `Authorization: Bearer 4dfgt_…k3Zq`). Nothing is kept of `Basic` and `Digest` credentials.
-- The bodies of requests and responses, including the parameters and results of your functions, are logged as they are: if a function receives or returns a secret (a password, a token), it appears in the log.
+- ヘッダー内の認証情報はマスクされます: `Authorization` および `Proxy-Authorization`、および cookie (`Cookie`、`Set-Cookie`) はそのスキーム、トークンの接頭辞と最後の4文字のみを保持し、それによって二つを識別することができます(例えば、`Authorization: Bearer 4dfgt_…k3Zq`)。 `Basic` および `Digest` の認証情報は一切保持されません。
+- 引数と関数の結果を含めたリクエストとレスポンスの本文部分は、そのまま記録されます: 関数が機密情報(パスワードやトークンなど)を受け取る、あるいは返す場合には、それらは見える形でログファイルに記録されます。
 
 :::
 

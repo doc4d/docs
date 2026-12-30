@@ -36,7 +36,7 @@ myBoolean:=(myButton=1)
 | AND       | Booleano & Booleano       | Boolean  | ("A" = "A") & (15 # 3)       | True  |
 |           |                                               |          | ("A" = "B") & (15 # 3)       | False |
 |           |                                               |          | ("A" = "B") & (15 = 3)       | False |
-| O         | Booleano  &#124; Booleano | Boolean  | ("A" = "A") &#124; (15 # 3)  | True  |
+| OR        | Booleano  &#124; Booleano | Boolean  | ("A" = "A") &#124; (15 # 3)  | True  |
 |           |                                               |          | ("A" = "B") &#124;  (15 # 3) | True  |
 |           |                                               |          | ("A" = "B") &#124;  (15 = 3) | False |
 
