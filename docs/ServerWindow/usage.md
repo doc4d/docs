@@ -24,6 +24,8 @@ The page displays a chart whose horizontal axis has 25 slots, one per clock hour
 
 The chart is updated automatically every few seconds while the page is displayed, and the slots move by one hour when a new clock hour starts. The figures are kept in memory only: when the server restarts, it starts again from zero, unless another 4D Server keeps running on the same machine (see [Server selection](#server-selection)).
 
+If an error occurs in the page, no error dialog is displayed and the server is not interrupted: the chart keeps its last figures until the next valid update, and the error is written to the [diagnostic log](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt) when this log is enabled.
+
 Use the menu at the top of the page to select the category to display: **4D clients** (default) or **Web traffic**.
 
 ### 4D clients
@@ -87,4 +89,4 @@ When several 4D Server applications of the same major version and release type (
 
 A **Server:** menu is then displayed above the chart. It lists **All servers** (default) and one entry per server run, named with its project name and its process ID, for example "Invoices (PID 4120)". Select an entry to display the figures of this run only. The selection is kept when you switch between categories.
 
-The list includes the servers that have quit and the earlier run of a restarted server, as long as they have hours in the chart. When the last running server of the machine quits, the shared figures are lost. A server that runs in License Holder mode, or that cannot access the shared figures, displays only its own figures, with no **Server:** menu.
+The list includes the servers that have quit and the earlier run of a restarted server, as long as they have hours in the chart. When the last running server of the machine quits, the shared figures are lost. A server built as an [evaluation application](../Desktop/building.md#evaluation-application), or that cannot access the shared figures, displays only its own figures, with no **Server:** menu.

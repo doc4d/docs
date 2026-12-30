@@ -72,7 +72,7 @@ Each object of the collection has the following properties:
 | webBytesSent.mcp | Number | Bytes sent for the requests to the MCP server of 4D |
 | webBytesSent.total | Number | Sum of the five kinds above |
 
-Every property is always present and is a number (0 when nothing was used or sent).
+Every property of `clients` and `webBytesSent` is always present and is a number (0 when nothing was used or sent).
 
 #### clients
 
@@ -110,7 +110,7 @@ Several 4D Server applications of the same major version and release type (R or 
 - The figures of complete hours are the same on all these servers at most 5 seconds after the hour ends. For the current hour, the figures of the other servers are at most 5 seconds old.
 - When the last running server quits, the shared figures are lost: the next server that starts returns only its own figures.
 
-A server returns only its own figures when it is alone on the machine, when it runs in License Holder mode, or when it cannot access the shared figures. Servers of earlier releases are never counted.
+A server returns only its own figures when it is alone on the machine, when it is built as an [evaluation application](../../Desktop/building.md#evaluation-application), or when it cannot access the shared figures. Servers of earlier releases are never counted.
 
 ## Example 1
 
