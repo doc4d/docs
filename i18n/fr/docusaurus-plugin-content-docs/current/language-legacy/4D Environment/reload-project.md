@@ -11,7 +11,7 @@ displayed_sidebar: docs
 
 | Paramètre | Type |  | Description |
 | --- | --- | --- | --- |
-| sync | Boolean | &#8594; | Vrai pour attendre que le projet soit rechargé (par défaut Faux : exécution asynchrone) |
+| sync | Boolean | &#8594; | True pour attendre que le projet soit rechargé (par défaut False : exécution asynchrone) |
 </div>
 <!-- END REF-->
 
@@ -49,7 +49,7 @@ Généralement, un projet est [automatiquement rechargé](../../GettingStarted/c
 Par défaut, l'exécution de la commande est asynchrone. Si vous passez **True** dans le paramètre *sync*, la commande attend que le projet et tous ses composants soient rechargés avant de rendre la main. Ce mode d'exécution permet notamment de s'assurer que le code exécuté ensuite utilise les versions à jour des composants.  
 
 
-Si l'environnement de développement (Design) n'est pas disponible (par exemple si le projet a été démarré en mode Application), la commande ne fait que vider le cache de toutes les méthodes chargées ; elles sont ensuite rechargées la prochaine fois qu'elles sont appelées. Les fichiers et formulaires ajoutés ou supprimés ne sont pas pris en compte. Dans ce contexte, la commande est toujours synchrone (le paramètre *sync* est ignoré). 
+Si l'environnement de développement n'est pas disponible (par exemple si le projet a été démarré en mode Application), la commande ne fait que vider le cache de toutes les méthodes chargées ; elles sont ensuite rechargées la prochaine fois qu'elles sont appelées. Les fichiers et formulaires ajoutés ou supprimés ne sont pas pris en compte. Dans ce contexte, la commande est toujours synchrone (le paramètre *sync* est ignoré). 
 
 Lorsque la commande est appelée depuis :
 
