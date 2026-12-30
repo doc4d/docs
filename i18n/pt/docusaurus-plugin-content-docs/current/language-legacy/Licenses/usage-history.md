@@ -72,7 +72,7 @@ Cada objeto da coleção tem as seguintes propriedades:
 | webBytesSent.mcp | Number | Bytes enviados para as requisições ao servidor MCP do 4D |
 | webBytesSent.total | Number | Soma dos cinco tipos acima |
 
-Todas as propriedades estão sempre presentes e são números (0 quando nada foi utilizado ou enviado).
+Todas as propriedades de `clients` e `webBytesSent` estão sempre presentes e são números (0 quando nada foi utilizado ou enviado).
 
 #### clients
 
@@ -110,7 +110,7 @@ Várias aplicações 4D Server da mesma versão principal e do mesmo tipo de rel
 - Os números das horas completas são os mesmos em todos esses servidores no máximo 5 segundos após o fim da hora. Para a hora atual, os números dos outros servidores têm no máximo 5 segundos.
 - Quando o último servidor em execução é encerrado, os números compartilhados são perdidos: o próximo servidor que for iniciado retorna apenas seus próprios números.
 
-Um servidor retorna apenas seus próprios números quando está sozinho na máquina, quando é executado no modo License Holder ou quando não consegue acessar os números compartilhados. Os servidores de releases anteriores nunca são contados.
+Um servidor retorna apenas seus próprios números quando está sozinho na máquina, quando é gerado como [aplicação de avaliação](../../Desktop/building.md#evaluation-application) ou quando não consegue acessar os números compartilhados. Os servidores de releases anteriores nunca são contados.
 
 ## Exemplo 1
 

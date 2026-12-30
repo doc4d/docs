@@ -72,7 +72,7 @@ Cada objeto de la colección tiene las siguientes propiedades:
 | webBytesSent.mcp | Número | Bytes enviados para las peticiones al servidor MCP de 4D |
 | webBytesSent.total | Número | Suma de los cinco tipos anteriores |
 
-Todas las propiedades están siempre presentes y son números (0 cuando no se ha utilizado ni enviado nada).
+Todas las propiedades de `clients` y `webBytesSent` están siempre presentes y son números (0 cuando no se ha utilizado ni enviado nada).
 
 #### clients
 
@@ -110,7 +110,7 @@ Varias aplicaciones 4D Server de la misma versión principal y del mismo tipo de
 - Las cifras de las horas completas son las mismas en todos estos servidores como máximo 5 segundos después del final de la hora. Para la hora actual, las cifras de los demás servidores tienen como máximo 5 segundos de antigüedad.
 - Cuando se cierra el último servidor en ejecución, las cifras compartidas se pierden: el siguiente servidor que se inicia solo devuelve sus propias cifras.
 
-Un servidor solo devuelve sus propias cifras cuando está solo en la máquina, cuando se ejecuta en modo License Holder o cuando no puede acceder a las cifras compartidas. Los servidores de releases anteriores nunca se cuentan.
+Un servidor solo devuelve sus propias cifras cuando está solo en la máquina, cuando se genera como [aplicación de evaluación](../../Desktop/building.md#evaluation-application) o cuando no puede acceder a las cifras compartidas. Los servidores de releases anteriores nunca se cuentan.
 
 ## Ejemplo 1
 
