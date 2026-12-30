@@ -144,7 +144,7 @@ Leia [**O que há de novo no 4D 21 R2**](https://blog.4d.com/whats-new-in-4d-21-
 | --------------- | -------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CEF             | 7258                                   | 21               | Chromium 139                                                                                                                                       |
 | Hunspell        | 1.7.2 | 20               | Usado para verificação ortográfica em formulários 4D e 4D Write Pro                                                                                |
-| ICU             | 77.1                   | 21               | This upgrade forces an automatic rebuild of alphanumeric, text and object indexes.                                                 |
+| ICU             | 77.1                   | 21               | Esta atualização força uma reconstrução automática dos índices alfanuméricos, de texto e de objeto.                                                |
 | libldap         | 2.6.10 | 21               |                                                                                                                                                    |
 | libsasl         | 2.1.28 | 20               |                                                                                                                                                    |
 | Libuv           | 1.53.0 | 21 R5            | Usado para QUIC                                                                                                                                    |
@@ -152,10 +152,10 @@ Leia [**O que há de novo no 4D 21 R2**](https://blog.4d.com/whats-new-in-4d-21-
 | LZMA            | 5.8.1  | 21               |                                                                                                                                                    |
 | ngtcp2          | 1.26.0 | **21 R6**            | Usado para QUIC                                                                                                                                    |
 | OpenSSL         | 4.1.1  | **21 R6**        |                                                                                                                                                    |
-| PDFWriter       | 4.7.0  | 21               | Used for [`WP Export document`](../WritePro/commands/wp-export-document.md) and [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
+| PDFWriter       | 4.7.0  | 21               | Usado para [`WP Export document`](../WritePro/commands/wp-export-document.md) e [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
 | SpreadJS        | 18.2.0 | 21 R2            | Veja [este post de blog](https://blog.4d.com/4d-view-pro-whats-new-in-4d-21-r2/) para uma visão geral dos novos recursos                           |
 | webKit          | WKWebView                              | 19               |                                                                                                                                                    |
-| Windows App SDK | 2                                      | 21 R4            | Used for [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering)                                                                         |
-| Xerces          | 3.3.0  | 21               | Used for XML commands                                                                                                                              |
+| Windows App SDK | 2                                      | 21 R4            | Usado para [Fluent UI rendering](../FormEditor/forms.md#fluent-ui-rendering)                                                                       |
+| Xerces          | 3.3.0  | 21               | Usado para comandos XML                                                                                                                            |
 | Zlib            | 1.3.1  | 21               |                                                                                                                                                    |
 
