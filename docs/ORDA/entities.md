@@ -447,6 +447,71 @@ $myInvoices:=$myParts.invoiceItems.invoice
 
 The last line will return in *$myInvoices* an entity selection of all invoices that have at least one invoice item related to a part in the entity selection myParts. When a relation attribute is used as a property of an entity selection, the result is always another entity selection, even if only one entity is returned. When a relation attribute is used as a property of an entity selection and no entities are returned, the result is an empty entity selection, not null.
 
+### Calculations on related attributes
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+You can calculate directly on an attribute of related entities with the [`.sum()`](../API/EntitySelectionClass.md#sum), [`.average()`](../API/EntitySelectionClass.md#average), [`.min()`](../API/EntitySelectionClass.md#min), [`.max()`](../API/EntitySelectionClass.md#max), and [`.count()`](../API/EntitySelectionClass.md#count) functions of an entity selection. You do not need to build the entity selection of the related entities first. For example, if *staff* is the `relatedEntities` attribute of the Company dataclass that returns its employees:
+
+```4d
+var $companies : cs.CompanySelection
+var $payroll; $employees : Real
+
+$companies:=ds.Company.query("name = :1"; "A@")
+$payroll:=$companies.sum("staff.salary") //same result as $companies.staff.sum("salary")
+$employees:=$companies.count("staff") //same result as $companies.staff.length
+```
+
+Each function returns a single value for the whole entity selection, not one value per entity.
+
+#### Supported paths
+
+|Path|Example|Functions|
+|---|---|---|
+|**Related path**: a `relatedEntities` attribute of the dataclass, followed by a `storage` attribute of the related dataclass|`"staff.salary"`|`.sum()`, `.average()`, `.min()`, `.max()`, `.count()`|
+|**Relation alone**: a `relatedEntities` attribute of the dataclass|`"staff"`|`.count()`|
+
+An [alias attribute](ordaClasses.md#aliases-for-calculations-on-related-attributes) of the dataclass can replace the relation or the whole related path.
+
+An error is returned for other paths to related attributes, in particular if the path:
+
+- starts with a `relatedEntity` attribute (for example "employer.name"),
+- follows several relations,
+- ends with a property of an object attribute, a computed attribute, or an alias attribute of the related dataclass.
+
+In these cases, use a [projection](../API/EntitySelectionClass.md#attributename) on the relation attributes, then call the function on the resulting entity selection.
+
+#### Related entities reached several times
+
+An [ordered entity selection](dsMapping.md#ordered-or-unordered-entity-selection) can contain the same entity several times. By default, each related entity counts only once in the calculation. If you want a related entity to count as many times as it is reached, pass the `dk keep duplicates` constant in the *options* parameter of `.sum()`, `.average()`, or `.count()`.
+
+Different related entities that have the same value are always all taken into account.
+
+#### Using indexes
+
+To get the best performance, create a [standard index](../Develop/structure-indexes.md#standard-indexes) on:
+
+- the foreign key of the relation (for example, the *companyID* field of the Employee table),
+- the attribute used for the calculation (for example, the *salary* field of the Employee table). This index is not necessary when you count with the relation alone.
+
+When these indexes exist, 4D uses them instead of loading the related entities. A composite index on both fields does not replace them. If an index is missing, the result is the same but the calculation takes longer; no error is returned.
+
+These indexes are also used when you call the function on a projection (for example `$companies.staff.sum("salary")`) or on the relation attribute of an entity (for example `$company.staff.sum("salary")`).
+
+In client/server and with [remote datastores](remoteDatastores.md), calculations on related attributes are executed on the server, which only returns the result.
+
+:::note
+
+[Restrict filters](#restricting-entity-selections) and [permissions](privileges.md) of the related dataclass apply to these calculations, as when you read the related entities.
+
+:::
+
 
 ## Restricting entity selections {#restricting-entity-selections}
 

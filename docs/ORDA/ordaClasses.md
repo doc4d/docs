@@ -66,6 +66,7 @@ Also, object instances from ORDA data model user classes benefit from their pare
 
 |Release|Changes|
 |---|---|
+|21 R6|Alias attributes can target a related path for calculations
 |21 R3|Support for the `server` keyword.
 |19 R4|Alias attributes in the Entity Class
 |19 R3|Computed attributes in the Entity Class
@@ -887,6 +888,50 @@ Alias attributes are read-only (except when based upon a scalar attribute of the
 |`entity.touchedAttributes()`|
 
 > Keep in mind that alias attributes are calculated on the server. In remote configurations, updating alias attributes in entities requires that entities are reloaded from the server.
+
+#### Aliases for calculations on related attributes
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Added|
+
+</details>
+
+The `.sum()`, `.average()`, `.min()`, `.max()`, and `.count()` functions of entity selections, as well as the [`$compute`](../REST/$compute.md) REST parameter, can [calculate on related attributes](entities.md#calculations-on-related-attributes) through an alias. The alias can target:
+
+- a `relatedEntities` attribute (for example *staff*),
+- a whole related path, i.e. a `relatedEntities` attribute followed by a storage attribute of the related dataclass (for example *staff.salary*).
+
+For example, in the Company dataclass:
+
+```4d
+// cs.CompanyEntity class
+
+Class extends Entity
+
+Alias workers staff //relatedEntities
+Alias staffSalary staff.salary //for calculations only
+```
+
+You can then write:
+
+```4d
+var $companies : cs.CompanySelection
+var $payroll; $employees : Real
+
+$companies:=ds.Company.all()
+$payroll:=$companies.sum("staffSalary") //same as $companies.sum("staff.salary")
+$payroll:=$companies.sum("workers.salary") //same result
+$employees:=$companies.count("workers") //same as $companies.count("staff")
+```
+
+:::note
+
+An alias of a whole related path can only be used for these calculations. It has no value on an entity: reading it returns an error, and it is not included when all attributes are requested, for example by `entity.toObject()` called without filter.
+
+:::
 
 ### Alias properties
 
