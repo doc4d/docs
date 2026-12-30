@@ -40,9 +40,9 @@ Vous pouvez configurer vos **projets existants** pour qu'ils enregistrent le cod
 "tokenizedText" : false
 ```
 
-Ce paramètre n'est pris en compte que lors de l'enregistrement des méthodes. Existing methods in your projects are left untouched, unless you resave them or [rewrite all the source files](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation).
+Ce paramètre n'est pris en compte que lors de l'enregistrement des méthodes. Les méthodes existantes de vos projets ne sont pas modifiées, sauf si vous les enregistrez à nouveau ou si vous [réécrivez tous les fichiers source](../settings/general.md#rewrite-all-source-files-at-settings-dialog-validation).
 
-You can also select the writing format and rewrite all the source files of an interpreted project from the [**Code writing** area of the Structure Settings](../settings/general.md#code-writing) or from the [command line](../Admin/cli.md#rewriting-project-source-files).
+Vous pouvez également choisir le format d'écriture et réécrire tous les fichiers source d'un projet interprété depuis la section [**Écriture du code** des paramètres de structure](../settings/general.md#code-writing) ou depuis la [ligne de commande](../Admin/cli.md#rewriting-project-source-files).
 
 ### Utilisation des tokens dans les formules
 
