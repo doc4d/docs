@@ -14,7 +14,7 @@ The security model combines **privileges**, **actions** (such as `read` and `cre
 
 Assign privileges to a **session** using [`Session.setPrivileges()`](../API/SessionClass.md#setprivileges).
 
-Each request is checked against the permissions defined in the project's `roles.json` file. An unauthorized action raises a privilege error. Attributes without read permission are omitted from the response.
+Each request is checked against the permissions defined in the project's [`roles.json`](#rolesjson-file) file and, optionally, [by code](#defining-permissions-by-code). An unauthorized action raises a privilege error. Attributes without read permission are omitted from the response.
 
 
 
@@ -126,7 +126,7 @@ Because permissions identify functions by dataclass and function name, functions
 ## Permissions
 
 
-A **permission** allows an action on a resource; for example, executing `ds.myTable.myFunction()`. Permissions are defined in [`roles.json`](#rolesjson-file) and granted to one or more [privileges](#privileges-and-roles).
+A **permission** allows an action on a resource; for example, executing `ds.myTable.myFunction()`. Permissions are defined in [`roles.json`](#rolesjson-file) or [by code](#defining-permissions-by-code), and granted to one or more [privileges](#privileges-and-roles).
 
 If no permission is defined for a resource, access depends on the project's [restriction mode](#restriction-modes).
 
@@ -188,7 +188,7 @@ For example, `manageInvoices` could be a privilege and `secretary` a role that i
 
 Privileges can be granted permission on multiple action-resource combinations, and an action can be granted to multiple privileges.
 
-Define privileges and roles in [`roles.json`](#rolesjson-file), then grant roles to sessions with `Session.setPrivileges()`.
+Define privileges and roles in [`roles.json`](#rolesjson-file) or [by code](#defining-permissions-by-code), then grant roles to sessions with `Session.setPrivileges()`.
 
 ### Including privileges
 
@@ -255,7 +255,7 @@ The project's web security settings are defined in `roles.json`:
 - The `WebAdmin` privilege name is reserved for the application; do not use it for custom privileges.
 - Privilege and role names are case-insensitive. Unknown names passed to [`.setPrivileges()`](../API/SessionClass.md#setprivileges) are ignored.
 - Qodly Studio can add an optional `id` property to privileges and roles to preserve references when they are renamed.
-- Multiple entries with the same `applyTo` are not merged: the last entry wins without an error. Define only one entry per resource.
+- In `roles.json`, multiple entries with the same `applyTo` are not merged: the last entry wins without an error. Define only one entry per resource.
 - A resource entry that grants no actions has no effect.
 
 :::
@@ -323,6 +323,82 @@ In Qodly Studio for 4D, the login mode can be set using the [**Force login** opt
 :::
 
 
+## Defining permissions by code
+
+You can define privileges, roles and permissions by code, in addition to those of the [`roles.json`](#rolesjson-file) file. This is useful when access rights cannot be known in advance, for example when each customer site creates its own user groups and stores their rights in the data.
+
+Use the functions of the [`4D.Privileges`](../API/PrivilegesClass.md) object, returned by the [`Privileges`](../commands/privileges) command:
+
+- [`Privileges.setDefinition()`](../API/PrivilegesClass.md#setdefinition) sets the privileges, roles and permissions defined by code, using the same objects as in `roles.json`,
+- [`Privileges.getDefinition()`](../API/PrivilegesClass.md#getdefinition) returns the definition in force, from `roles.json` and from code.
+
+For example, to declare the "Accounting" privilege and allow it to read and update the *Invoice* dataclass:
+
+```4d
+var $definition : Object:={}
+$definition.privileges:=[{privilege: "Accounting"; includes: []}]
+$definition.permissions:={allowed: [\
+	{applyTo: "Invoice"; type: "dataclass"; read: ["Accounting"]; update: ["Accounting"]}]}
+
+Privileges.setDefinition($definition)
+```
+
+You can then assign the privilege to a session, for example in an authentication function, as if it were declared in `roles.json`:
+
+```4d
+Session.setPrivileges("Accounting")
+```
+
+The definition set by code is kept in memory until the application quits, and no file is modified. Set it each time the application starts, for example in the [`On Server Startup`](../commands/on-server-startup-database-method) database method, and call `Privileges.setDefinition()` again when access rights change: no restart is needed.
+
+:::note Notes
+
+- A valid `roles.json` file is required, even if it does not declare any permission. An error is returned if it is missing or could not be parsed at startup.
+- The definition can only be set and read by code running on 4D Server or 4D single-user, not on a remote 4D client.
+- The Roles and Privileges editor of Qodly Studio only shows the contents of `roles.json`.
+
+:::
+
+### Combination with `roles.json` {#combination-with-rolesjson}
+
+The declarations made by code are added to those of `roles.json`:
+
+- For the same resource and the same action, the allowed privileges are those of `roles.json` plus those defined by code. For example, if `roles.json` allows "Sales" to read *Invoice* and the code allows "Accounting", both privileges can read it.
+- A privilege declared in both includes the privileges of both declarations. A role declared in both grants the privileges of both declarations. The same name cannot be used for a privilege and for a role.
+- Permissions defined by code can use the privileges declared in `roles.json`. They can also use `WebAdmin`, which is a reserved name and cannot be declared.
+- `restrictedByDefault` and `forceLogin` can only be set in `roles.json`. They also apply to the resources whose permissions are defined by code.
+
+The [permission rules](#permission-rules) and [inheritance rules](#inherited-permissions) apply to the resulting definition.
+
+:::warning
+
+As in `roles.json`, a permission defined by code on a dataclass or a function replaces the permission inherited from the level above. For example, if `roles.json` only allows "Manager" to read the datastore and you allow "Accounting" to read *Invoice* by code, "Manager" can no longer read *Invoice*, unless you also list it in the permission.
+
+:::
+
+Unlike in `roles.json`, where invalid entries are ignored and logged, an invalid entry in a definition set by code returns an [error](../API/PrivilegesClass.md#errors): the whole definition is refused and the previous one stays in force.
+
+### Effect on open sessions
+
+When you change the definition by code:
+
+- Open sessions get the new permissions from their next request. Users do not need to log in again.
+- A request that is already running is checked against the definition in force when it started, until it ends.
+- Sessions keep the privileges they were assigned, even if a privilege is no longer declared. In this case, the privilege no longer gives access to the resources that only the previous definition allowed.
+
+For example, you want to stop allowing "Accounting" to update the *Invoice* dataclass:
+
+```4d
+var $definition : Object:={}
+$definition.privileges:=[{privilege: "Accounting"; includes: []}; {privilege: "Manager"; includes: []}]
+$definition.permissions:={allowed: [\
+	{applyTo: "Invoice"; type: "dataclass"; read: ["Accounting"; "Manager"]; update: ["Manager"]}]}
+
+Privileges.setDefinition($definition)
+// from their next request, open sessions with "Accounting" can read invoices but no longer update them
+```
+
+
 ## Restriction Modes
 
 `restrictedByDefault` determines access to a [resource](#resources) when no [specific permission](#permissions) is defined:
@@ -381,7 +457,7 @@ Use these settings as a starting point:
 
 ### `Roles_Errors.json` file
 
-4D parses `roles.json` at startup. Restart the application for changes to take effect.
+4D parses `roles.json` at startup. Restart the application for changes to take effect. To change permissions without restarting, [define them by code](#defining-permissions-by-code).
 
 If parsing fails, 4D writes the errors to `Roles_Errors.json` in the project's [`Logs` folder](../Project/architecture.md#logs). It deletes this file after `roles.json` is corrected.
 

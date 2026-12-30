@@ -20,6 +20,7 @@ slug: /commands/theme/Processes
 |[<!-- INCLUDE #_command_.GET REGISTERED CLIENTS.Syntax -->](../../commands/get-registered-clients)<br/>|
 |[<!-- INCLUDE #_command_.New process.Syntax -->](../../commands/new-process)<br/>|
 |[<!-- INCLUDE #_command_.PAUSE PROCESS.Syntax -->](../../commands/pause-process)<br/>|
+|[<!-- INCLUDE #_command_.Privileges.Syntax -->](../../commands/privileges)<br/>|
 |[<!-- INCLUDE #_command_.Process aborted.Syntax -->](../../commands/process-aborted)<br/>|
 |[<!-- INCLUDE #_command_.Process activity.Syntax -->](../../commands/process-activity)<br/>|
 |[<!-- INCLUDE #_command_.Process info.Syntax -->](../../commands/process-info)<br/>|
