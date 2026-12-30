@@ -137,3 +137,11 @@ You can display:
 
 Code navigation markers such as `MARK:`, `TODO:`, and `FIXME:` are inserted through comments. See [Manual tagging](../code-editor/write-class-method.md#manual-tagging).
 
+Reverts doc4d/docs#3587
+A intégrer si le MCP Server est confirmé en 21 R6
+
+
+### MCP tool
+
+When a function is published as an **MCP tool**, its comments are used to provide [MCP tool code description](../WebServer/mcp-server.md#describing-the-tools), including MCP behavior tags.
+
