@@ -76,7 +76,7 @@ Dans ce contexte, vous pouvez ouvrir, modifier et sauvegarder le code de vos com
 - dans la section Méthodes composants de l'Explorateur (code partagé uniquement)
 - dans un onglet dédié au composant (tout le code)
 
-When the files of an editable component are modified outside 4D (for example after a *pull* from a source control repository), they are reloaded along with the host project, either by the [`RELOAD PROJECT`](../commands/reload-project) command or when the 4D application window comes back to the foreground.
+Lorsque les fichiers d'un composant modifiable sont édités en dehors de 4D (par exemple après un *pull* depuis un dépôt de contrôle de version), ils sont rechargés en même temps que le projet hôte, soit à l'aide de la commande [`RELOAD PROJECT`](../commands/reload-project), soit lorsque la fenêtre de l'application 4D revient au premier plan.
 
 #### Modification du code partagé des composants
 

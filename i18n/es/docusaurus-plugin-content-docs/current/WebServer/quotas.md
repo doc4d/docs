@@ -137,7 +137,7 @@ El archivo de configuración [**HTTPQuotas.json**](#using-an-httpquotasjson-file
 
 Usage measures are the basis for [defining your quotas](#defining-quotas-from-web-usage): they show the volumes and peaks actually reached by your web server, so that quotas can be set above normal activity and below the level that would overload the server.
 
-### Recording web usage
+### Registro del uso web
 
 Web usage recording is optional, and is disabled by default. To enable it, pass `recordUsage: True` in the *settings* parameter of the [`WebServer.start()`](../API/WebServerClass.md#start) function. When this option is set, usage is computed while the web server is running and is regularly saved on disk in JSON format, so that it is not lost when the web server is stopped or restarted.
 
@@ -156,7 +156,7 @@ Web usage can be recorded for the host web server and for [component web servers
 
 :::
 
-### Reading web usage
+### Análisis del uso de la web
 
 Call the [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function to get a `WebUsage` object. Usage can be read at any time, including when the web server is not launched.
 
@@ -199,7 +199,7 @@ An hour object provides the detailed activity of the hour.
 | out.peakMinuteBytes   | Number | Peak of bytes sent during any one-minute interval                      |
 | peakSessionEntitySetCount             | Number | Highest number of active entity sets observed in a single REST session |
 | activeSessionsPeak                    | Number | Peak of active sessions                                                |
-| activeGuestSessionsPeak               | Number | Peak of Guest sessions                                                 |
+| activeGuestSessionsPeak               | Number | Pico de sesiones de visitantes                                         |
 
 #### Ejemplo
 
@@ -332,31 +332,30 @@ The [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command analyze
 
 ### Ejemplos
 
-- You want to apply some selected quotas:
-
-```4d
-var $webServer:=WEB Server
-var $usage:=$webServer.getUsage()
-
-// Recommended quotas with a 20% safety margin
-var $recommended:=WEB Quotas from usage($usage; 1.2)
-
-$webServer.quotas.inBytesPerHour:=$recommended.inBytesPerHour
-$webServer.quotas.nbSessions:=$recommended.nbSessions
-```
-
 - You want to automatically apply all recommended quotas:
 
 ```4d
 var $usage; $recommendedQuotas: Object
-var $prop: Text
 
 $usage:=WEB Server.getUsage()
-$recommendedQuotas:=WEB Quotas from usage($usage; 1.1)
+$recommendedQuotas:=WEB Quotas from usage($usage; 1.5)
 
-For each($prop; $recommendedQuotas)
-    WEB Server.quotas[$prop]:=$recommendedQuotas[$prop]
-End for each
+WEB Server.start({quotas: $recommendedQuotas})
+
+```
+
+- You want to apply some selected quotas:
+
+```4d
+var $usage; $recommendedQuotas: Object
+
+$usage:=WEB Server.getUsage()
+
+// Recommended quotas with a 20% safety margin
+var $recommendedQuotas:=WEB Quotas from usage($usage; 1.2)
+
+WEB Server.quotas.inBytesPerHour:=$recommendedQuotas.inBytesPerHour
+WEB Server.quotas.nbSessions:=$recommendedQuotas.nbSessions
 ```
 
 :::note

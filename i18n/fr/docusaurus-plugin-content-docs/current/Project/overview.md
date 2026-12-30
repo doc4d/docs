@@ -8,9 +8,9 @@ Un projet 4D contient l'intégralité du code source d'une application 4D, quel 
 
 ## Fichiers du projet
 
-Les fichiers de projet 4D sont ouverts et édités à l'aide des applications standard de la plate-forme 4D (4D ou 4D Server) sous Windows ou macOS. With 4D, full-featured editors are available to manage files, including a [code editor](../code-editor/write-class-method.md), a [web interface builder (4D Qodly Pro)](https://developer.4d.com/qodly/), a [form editor](../FormEditor/formEditor.md), a [structure editor](../Develop/structure-editor.md), a [menu editor](../Menus/overview.md)...
+Les fichiers de projet 4D sont ouverts et édités à l'aide des applications standard de la plate-forme 4D (4D ou 4D Server) sous Windows ou macOS. Avec 4D, vous disposez d'éditeurs complets pour gérer vos fichiers, notamment un [éditeur de code](../code-editor/write-class-method.md), un [générateur d'interfaces web (4D Qodly Pro)](https://developer.4d.com/qodly/), un [éditeur de formulaires](../FormEditor/formEditor.md), un [éditeur de structure](../Develop/structure-editor.md) et un [éditeur de menus](../Menus/overview.md)...
 
-Since projects are in human-readable, plain text files (JSON, XML, etc.), they can be read or edited manually by developers, using any code editor, e.g. [VS Code](https://github.com/4d/4D-Analyzer-VSCode).
+Les projets étant stockés dans des fichiers en texte brut lisibles par l'utilisateur (JSON, XML, etc.), ils peuvent être consultés ou modifiés manuellement par les développeurs à l'aide de n'importe quel éditeur de code, par exemple [VS Code](https://github.com/4d/4D-Analyzer-VSCode).
 
 De plus, les fichiers de projet 4D facilitent la programmation générique, la création de modèles d'application et le partage de code. Les projets sont organisés en interne dans des [fichiers et dossiers](../Project/architecture.md).
 
@@ -18,7 +18,7 @@ De plus, les fichiers de projet 4D facilitent la programmation générique, la c
 
 Les projets 4D sont développés à l'aide de l'application **4D**. Elle fournit un Environnement de Développement Intégré (IDE) pour les projets 4D ainsi qu'un serveur web, un constructeur d'interface web, un générateur d'application mobile, et un environnement d'exécution d'application, permettant de développer, tester et déboguer tout type de projet.
 
-During a development session, project files are automatically [saved or reloaded](../GettingStarted/creating.md#saving-changes) by the 4D IDE when the application **moves to the foreground or background**.
+Au cours d'une session de développement, les fichiers du projet sont automatiquement [enregistrés ou rechargés](../GettingStarted/creating.md#saving-changes) par l'IDE 4D lorsque l'application **passe au premier plan ou à l'arrière-plan**.
 
 ### Contrôle des sources
 
@@ -36,10 +36,10 @@ Les applications back end peuvent être déployées à l'aide de 4D Server, 4D o
 
 ## 4D Server
 
-4D Server is the multi-user, cross-platform data and application server for 4D.
+4D Server est le serveur de données et d'applications multi-utilisateurs et multiplateforme de 4D.
 
-With 4D Server, you can create and use multi-user projects and custom applications in a client/server architecture. The platform-independent client/server architecture seamlessly manages projects for both Windows and Macintosh 4D clients (4D in remote mode). 4D Server includes professional-strength development tools, full scalability, data security, and connectivity options for enterprise systems.
+Avec 4D Server, vous pouvez créer et utiliser des projets multi-utilisateurs ainsi que des applications personnalisées dans une architecture client/serveur. L'architecture client/serveur indépendante de plateforme gère de manière transparente les projets destinés aux clients 4D sous Windows et macOS (4D en mode distant). 4D Server intègre des outils de développement de niveau professionnel, une évolutivité totale, la sécurité des données et des options de connectivité adaptées aux systèmes d'entreprise.
 
-4D Server provides a completely integrated architecture whereby both client and server use a single 4D application. 4D Server frees developers from the need to design separate front-end and back-end applications. In addition, 4D Server is a ["zero admin" server](../ServerWindow/overview.md). It is easy to install, use, and administer, and is extremely cost-effective.
+4D Server offre une architecture entièrement intégrée dans laquelle le client et le serveur utilisent tous deux une seule et même application 4D. 4D Server évite aux développeurs d'avoir à concevoir des applications distinctes pour le front-end et le back-end. De plus, 4D Server est un [serveur zéro administration](../ServerWindow/overview.md). Il est facile à installer, à utiliser et à gérer, et présente un excellent rapport qualité-prix.
 
-4D Server fills the gap between low-end file-sharing based systems and complex SQL-based RDBMS. Any 4D Server application smoothly interfaces with existing enterprise databases. 4D Server addresses the needs of workgroups in all size businesses.
+4D Server comble le fossé entre les systèmes d'entrée de gamme basés sur le partage de fichiers et les SGBDR complexes basés sur SQL. Toute application 4D Server s'intègre parfaitement aux bases de données d'entreprise existantes. 4D Server répond aux besoins des groupes de travail au sein d'entreprises de toutes tailles.

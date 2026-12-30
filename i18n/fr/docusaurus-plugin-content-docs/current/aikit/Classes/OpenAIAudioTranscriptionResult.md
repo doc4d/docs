@@ -5,9 +5,9 @@ title: OpenAIAudioTranscriptionResult
 
 # OpenAIAudioTranscriptionResult
 
-The `OpenAIAudioTranscriptionResult` class handles the response from audio transcription (speech-to-text) requests.
+La classe `OpenAIAudioTranscriptionResult` gère la réponse aux requêtes de transcription audio (conversion de la parole en texte).
 
-With `stream: True`, it is also the result received by `onTerminate`, `onResponse` and `onError`: it reads the event stream, and its `text`, `transcription` and `usage` come from the last event, `transcript.text.done`.
+Avec `stream: True`, c'est aussi le résultat reçu par `onTerminate`, `onResponse` et `onError`: il lit le flux d'événements, et ses propriétés `text`, `transcription` et `usage` proviennent du dernier événement, `transcript.text.done`.
 
 ## Hérite de
 
@@ -17,45 +17,45 @@ With `stream: True`, it is also the result received by `onTerminate`, `onRespons
 
 | Propriété       | Type                                                    | Description                                                                                                                              |
 | --------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `transcription` | [OpenAIAudioTranscription](OpenAIAudioTranscription.md) | Returns the transcription object with full details. `Null` if the request fails, or with the `text` format.                              |
-| `text`          | Text                                                    | The transcribed text, whatever the `response_format`. Without the trailing line feeds for the `text` format. Empty if the request fails. |
-| `textContent`   | Text                                                    | Returns the raw response body of the `text` format.                                                                                      |
-| `usage`         | Object                                                  | Returns usage information (inherited from [OpenAIResult](OpenAIResult.md)). `Null` with the `text` format.                               |
+| `transcription` | [OpenAIAudioTranscription](OpenAIAudioTranscription.md) | Renvoie l'objet de transcription avec toutes les informations détaillées. `Null` si la requête échoue, ou au format `text`.              |
+| `text`          | Text                                                    | Le texte transcrit, quel que soit le `response_format`. Sans les sauts de ligne de fin pour le format `text`. Vide si la requête échoue. |
+| `textContent`   | Text                                                    | Renvoie le body brut de la réponse du format `text`.                                                                                     |
+| `usage`         | Object                                                  | Renvoie des informations d'utilisation (héritées de [OpenAIResult](OpenAIResult.md)). `Null` avec le format `text`.                      |
 
 ### transcription
 
-The `transcription` property returns an [OpenAIAudioTranscription](OpenAIAudioTranscription.md) object containing:
+La propriété `transcription` renvoie un objet [OpenAIAudioTranscription](OpenAIAudioTranscription.md) contenant :
 
-- `text` - The transcribed text
-- `languages` - The detected languages (with `gpt-transcribe`)
-- `logprobs` - The log probabilities of the tokens (with `logprobs` in `include`)
+- `text` - Le texte transcrit
+- `languages` - Les langues détectées (avec `gpt-transcribe`)
+- `logprobs` - Les probabilités logarithmiques des tokens (avec `logprobs` dans `include`)
 
 ### textContent
 
-Use `textContent` when you need the exact response body of the `text` response format.
+Utilisez `textContent` lorsque vous avez besoin du body exact de la réponse au format `text`.
 
 ### usage
 
-The `usage` property returns an object, whose `type` gives its form.
+La propriété `usage` renvoie un objet dont la propriété `type` indique la forme.
 
-For models billed by token, like `gpt-transcribe` (`type` is `"tokens"`):
+Pour les modèles facturés au token, comme `gpt-transcribe` (où `type` est `"tokens"`) :
 
-| Champ                 | Type    | Description                                                                                              |
-| --------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| `type`                | Text    | Always `"tokens"`.                                                                                       |
-| `input_tokens`        | Integer | Number of input tokens billed for the request.                                                           |
-| `output_tokens`       | Integer | Number of output tokens generated.                                                                       |
-| `total_tokens`        | Integer | Total tokens used (input + output).                                                                      |
-| `input_token_details` | Object  | Breakdown of the input tokens (optional): `audio_tokens` and `text_tokens` (the tokens of the `prompt`). |
+| Champ                 | Type    | Description                                                                                                |
+| --------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
+| `type`                | Text    | Toujours `"tokens"`.                                                                                       |
+| `input_tokens`        | Integer | Nombre de tokens d'entrée facturés pour la requête.                                                        |
+| `output_tokens`       | Integer | Nombre de tokens de sortie générés.                                                                        |
+| `total_tokens`        | Integer | Nombre total de tokens utilisés (entrée + sortie).                                                         |
+| `input_token_details` | Object  | Décomposition des tokens d'entrée (facultatif) : `audio_tokens` et `text_tokens` (les tokens du `prompt`). |
 
-For models billed by audio duration, like `whisper-1` (`type` is `"duration"`):
+Pour les modèles facturés en fonction de la durée audio, comme `whisper-1` (où `type` est égal à `"duration"`) :
 
-| Champ     | Type | Description                              |
-| --------- | ---- | ---------------------------------------- |
-| `type`    | Text | Always `"duration"`.                     |
-| `seconds` | Real | Duration of the input audio, in seconds. |
+| Champ     | Type | Description                             |
+| --------- | ---- | --------------------------------------- |
+| `type`    | Text | Toujours `"duration"`.                  |
+| `seconds` | Real | Durée de l'audio d'entrée, en secondes. |
 
-The `text` format has no `usage`, and other servers may not return it, like Ollama. When streaming, `usage` comes from the `transcript.text.done` event.
+Le format `text`n'a pas d'`usage`, et il se peut que certains serveurs, comme Ollama, ne le renvoient pas. Lors de la diffusion en continu, la variable `usage` provient de l'événement `transcript.text.done`.
 
 ```4d
 var $usage:=$result.usage
@@ -70,7 +70,7 @@ End if
 
 ## Exemple
 
-Basic usage:
+Utilisation basique :
 
 ```4d
 var $audioFile:=File("/RESOURCES/audio/speech.mp3")
@@ -82,13 +82,13 @@ If ($result.success)
 End if
 ```
 
-With the `text` format:
+Avec le format `text` :
 
 ```4d
 var $result:=$client.audio.transcriptions.create($audioFile; "gpt-transcribe"; {response_format: "text"})
 
-var $raw:=$result.textContent  // with the trailing line feed of the server
-var $text:=$result.text  // without it
+var $raw:=$result.textContent  // avec le retour à la ligne de fin fourni par le serveur
+var $text:=$result.text  // sans celui-ci
 ```
 
 ## Voir également

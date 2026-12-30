@@ -91,16 +91,16 @@ var $images:=$client.images.generate("A futuristic city skyline at sunset"; {siz
 
 https://developers.openai.com/api/reference/resources/audio
 
-Transcribe an audio file
+Transcrire un fichier audio
 
 ```4d
 var $text:=$client.audio.transcriptions.create(File("/RESOURCES/audio/meeting.mp3"); "gpt-transcribe").text
 ```
 
-Generate an audio file from text
+Générer un fichier audio à partir d'un texte
 
 ```4d
-var $result:=$client.audio.speech.create("Hello, welcome to 4D AIKit!"; "speech"; "alloy") // "speech": model alias
+var $result:=$client.audio.speech.create("Bonjour, bienvenue dans 4D AIKit !"; "speech"; "alloy") // "speech" : alias du modèle
 $result.saveToDisk(Folder(fk desktop folder).file("welcome.mp3"))
 ```
 
@@ -172,7 +172,7 @@ Voir [documentation détaillée pour les exemples](asynchronous-call.md)
 
 ## Licence
 
-See the [LICENSE][license-url] file for details
+Pour plus de détails, consultez le fichier [LICENSE][license-url]
 
 ## Droits d'auteur
 

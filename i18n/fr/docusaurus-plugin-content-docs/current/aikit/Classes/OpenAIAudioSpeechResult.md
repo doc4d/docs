@@ -5,7 +5,7 @@ title: OpenAIAudioSpeechResult
 
 # OpenAIAudioSpeechResult
 
-The `OpenAIAudioSpeechResult` class handles the response from text-to-speech generation requests.
+La classe `OpenAIAudioSpeechResult` gère la réponse aux requêtes de synthèse vocale.
 
 ## Hérite de
 
@@ -13,9 +13,9 @@ The `OpenAIAudioSpeechResult` class handles the response from text-to-speech gen
 
 ## Propriétés calculées
 
-| Propriété  | Type | Description                                                 |
-| ---------- | ---- | ----------------------------------------------------------- |
-| `mimeType` | Text | Returns the content type of the response, ie. `audio/mpeg`. |
+| Propriété  | Type | Description                                                         |
+| ---------- | ---- | ------------------------------------------------------------------- |
+| `mimeType` | Text | Renvoie le type de contenu de la réponse, par exemple `audio/mpeg`. |
 
 ## Fonctions
 
@@ -23,11 +23,11 @@ The `OpenAIAudioSpeechResult` class handles the response from text-to-speech gen
 
 **asBlob**() : 4D.Blob
 
-Returns the generated audio as a blob, or `Null` if there is no audio, ie. if the request fails.
+Retourne l'audio généré sous la forme d'un blob, ou `Null` s'il n'y a pas d'audio, c'est à dire si la requête échoue.
 
-| Paramètres              | Type    | Description                          |
-| ----------------------- | ------- | ------------------------------------ |
-| Résultat de la fonction | 4D.Blob | The audio data as a blob, or `Null`. |
+| Paramètres              | Type    | Description                                      |
+| ----------------------- | ------- | ------------------------------------------------ |
+| Résultat de la fonction | 4D.Blob | Les données audio sous forme de blob, ou `Null`. |
 
 #### Exemple
 
@@ -43,12 +43,12 @@ var $blob:=$result.asBlob()
 
 **saveToDisk**(*file* : 4D.File) : Boolean
 
-Saves the generated audio to disk.
+Enregistre le fichier audio généré sur le disque.
 
 | Paramètres              | Type    | Description                                                                      |
 | ----------------------- | ------- | -------------------------------------------------------------------------------- |
-| *file*                  | 4D.File | The file where the audio will be saved.                                          |
-| Résultat de la fonction | Boolean | Returns `True` if the audio is successfully saved, `False` if there is no audio. |
+| *file*                  | 4D.File | Le fichier dans lequel l'audio sera enregistré.                                  |
+| Résultat de la fonction | Boolean | Renvoie `True` si l'audio a bien été enregistré, `False` s'il n'y a pas d'audio. |
 
 #### Exemple
 
@@ -63,7 +63,7 @@ If ($result.success)
 End if
 ```
 
-With custom format:
+Avec un format personnalisé :
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioSpeechParameters.new({response_format: "wav"})

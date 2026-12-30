@@ -5,7 +5,7 @@ title: OpenAIAudioSpeechParameters
 
 # OpenAIAudioSpeechParameters
 
-The `OpenAIAudioSpeechParameters` class is designed to configure and manage the parameters used for text-to-speech generation through the OpenAI API.
+La classe `OpenAIAudioSpeechParameters` est conçue pour configurer et gérer les paramètres utilisés pour la synthèse vocale via l'API OpenAI.
 
 ## Hérite de
 
@@ -13,34 +13,34 @@ The `OpenAIAudioSpeechParameters` class is designed to configure and manage the 
 
 ## Propriétés
 
-| Nom de propriété  | Type | Valeur par défaut | Description                                                                                                                 |
-| ----------------- | ---- | ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `instructions`    | Text |                   | Additional instructions for the voice. Does not work with `tts-1` and `tts-1-hd`. OpenAI accepts up to 4096 characters.     |
-| `response_format` | Text | `mp3`             | The audio format to generate: `mp3`, `opus`, `aac`, `flac`, `wav`, `pcm`.                                                   |
-| `speed`           | Real | 1.0               | The speed of the generated audio. OpenAI accepts from 0.25 to 4.0.                                                          |
-| `stream_format`   | Text | `audio`           | The stream format: `audio` or `sse`. With `sse`, the response is a text of events, not an audio: `asBlob()` returns `Null`. |
+| Nom de propriété  | Type | Valeur par défaut | Description                                                                                                                                                                                        |
+| ----------------- | ---- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `instructions`    | Text |                   | Instructions supplémentaires pour la voix. Ne fonctionne pas avec `tts-1` et `tts-1-hd`. OpenAI accepte jusqu'à 4096 caractères.                                                                   |
+| `response_format` | Text | `mp3`             | Format audio à générer : `mp3`, `opus`, `aac`, `flac`, `wav`, `pcm`.                                                                                                                               |
+| `speed`           | Real | 1.0               | Vitesse de la séquence audio générée. OpenAI accepte des valeurs comprises entre 0,25 et 4,0.                                                                                                      |
+| `stream_format`   | Text | `audio`           | Format du flux : `audio` ou `sse`. Avec `sse`, la réponse est une liste d'événements contenant des fragments audio encodés en Base64 (texte), et non un fichier audio : `asBlob()` renvoie `Null`. |
 
 ### response_format
 
-The following audio formats are supported by OpenAI. The values are not checked before sending: a compatible server could support other ones, or only some of them (ie. Ollama only supports `wav` and `pcm`, and has `wav` as default).
+Les formats audio suivants sont pris en charge par OpenAI. Les valeurs ne sont pas vérifiées avant l'envoi : un serveur compatible pourrait prendre en charge d'autres formats, ou seulement certains d'entre eux (par exemple, Ollama ne prend en charge que les formats `wav` et `pcm`, et utilise `wav` par défaut).
 
-| Format | Description                                                |
-| ------ | ---------------------------------------------------------- |
-| `mp3`  | MPEG Audio Layer III - widely supported, good compression. |
-| `opus` | Opus codec - excellent for streaming and low latency.      |
-| `aac`  | Advanced Audio Coding - good quality, widely supported.    |
-| `flac` | Free Lossless Audio Codec - lossless compression.          |
-| `wav`  | Waveform Audio - uncompressed, large file size.            |
-| `pcm`  | Pulse-Code Modulation - raw audio data, no headers.        |
+| Format | Description                                                                                     |
+| ------ | ----------------------------------------------------------------------------------------------- |
+| `mp3`  | MPEG Audio Layer III : largement pris en charge, bonne compression.                             |
+| `opus` | Codec Opus : idéal pour le streaming et offrant une faible latence.                             |
+| `aac`  | Advanced Audio Coding : bonne qualité, largement pris en charge.                                |
+| `flac` | Free Lossless Audio Codec - compression sans perte.                                             |
+| `wav`  | Waveform Audio - non compressé, grande taille de fichier.                                       |
+| `pcm`  | Modulation par impulsions codées (Pulse-Code Modulation) - données audio brutes, sans en-têtes. |
 
 ### instructions
 
-The `instructions` property allows you to provide additional guidance to the TTS model about how to deliver the speech. This feature is **not available with the `tts-1` and `tts-1-hd` models**.
+La propriété `instructions` vous permet de fournir des indications supplémentaires au modèle TTS sur la manière de prononcer le texte. Cette fonctionnalité n'est **pas disponible avec les modèles `tts-1` et `tts-1-hd`**.
 
-Examples of instructions:
-- "Speak in a cheerful and enthusiastic tone"
-- "Use a calm and professional voice"
-- "Speak slowly and clearly, as if teaching"
+Exemples d'instructions :
+- "Parle avec un ton joyeux et enthousiaste"
+- "Utilise une voix calme et professionnelle"
+- "Parle lentement et clairement, comme si tu donnais un cours"
 
 ## Exemple
 
@@ -52,7 +52,7 @@ $params.speed:=0.9
 var $result:=$client.audio.speech.create("Hello world"; "speech"; "alloy"; $params)
 ```
 
-With instructions:
+Avec des instructions :
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioSpeechParameters.new({

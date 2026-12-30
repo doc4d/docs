@@ -427,20 +427,20 @@ Le compilateur Silicon est incrémental, ce qui signifie que :
 - Los de la compilation initiale, **toutes les méthodes 4D** sont compilées. Cette étape peut prendre un certain temps. Cependant, elle n'est nécessaire qu'une fois.
 - Lors de toutes les compilations ultérieures, **seules les méthodes nouvelles ou modifiées** sont traitées, ce qui réduit considérablement la durée de compilation.
 
-## Compilation from remote machines
+## Compilation à partir de machines distantes
 
-You can compile a 4D application from a [remote 4D client](../Desktop/cs-connect.md#standard-connection-dialog) when it is connected in [Development mode](../Desktop/cs-connect.md#development-mode). On the client side, the compilation interface and principles are the same as those of single-user versions. Compilation can be triggered either from the **Design** menu or the tool bar, or from the compiler window itself.
+Vous pouvez compiler une application 4D à partir d'un [client 4D distant](../Desktop/cs-connect.md#standard-connection-dialog) lorsqu'il est connecté en [mode Développement](../Desktop/cs-connect.md#development-mode). Côté client, l'interface et les principes de compilation sont identiques à ceux des versions mono-utilisateur. La compilation peut être lancée soit à partir du menu **Développement**, soit à partir de la barre d'outils, soit directement depuis la fenêtre du compilateur.
 
-Only one client machine can compile a project at a given time. Compilation by a client locks the feature for other remote machines. If another client machine attempts to compile the project at the same time, a warning message appears.
+Un seul ordinateur client peut compiler un projet à la fois. La compilation effectuée par un client bloque cette fonctionnalité pour les autres machines distantes. Si un autre ordinateur client tente de compiler le projet en même temps, un message d'avertissement s'affiche.
 
-While one client machine is carrying out a compilation, the other client machines can continue to work and to modify code or any other structural element. The compiled code and the interpreted code will then be different, which means that it will be necessary to recompile the project subsequently.
+Pendant qu'un poste client effectue une compilation, les autres postes clients peuvent continuer à travailler et à modifier le code ou tout autre élément de la structure. Le code compilé et le code interprété seront alors différents, ce qui signifie qu'il faudra recompiler le projet par la suite.
 
-The compiled code is sent in the project folder on the server gradually as compilation is carried out.
+Le code compilé est transféré progressivement dans le dossier du projet sur le serveur, au fur et à mesure de la compilation.
 
-On the client side, after completion of the operation, it is possible to restart the server in interpreted mode or in compiled mode using the corresponding commands in the **Run** menu. When a 4D remote machine requests the restarting of the server in compiled/interpreted, the [standard server shutdown dialog box](../server/exit.md) appears. When the server has been restarted, the client at the origin of the restarting operation is automatically connected again. On the server side, restarting in compiled/interpreted requires the use of the [standard open file dialog box](../GettingStarted/creating.md#options) (pop-up menu associated with the **Open** button).
+Côté client, une fois l'opération terminée, il est possible de redémarrer le serveur en mode interprété ou en mode compilé à l'aide des commandes correspondantes du menu **Exécution**. Lorsqu'une machine distante 4D demande le redémarrage du serveur en mode compilé/interprété, la [boîte de dialogue standard d'arrêt du serveur](../server/exit.md) s'affiche. Une fois le serveur redémarré, le client à l'origine de l'opération de redémarrage est automatiquement reconnecté. Côté serveur, le redémarrage en mode compilé/interprété nécessite l'utilisation de la [boîte de dialogue standard d'ouverture de fichier](../GettingStarted/creating.md#options) (menu contextuel associé au bouton **Ouvrir**).
 
 :::note
 
-It is not possible to **build a custom 4D application** (single-user or client/server) from a remote connection. The [Application builder](../BuildApplication/overview.md) is not available in this environment (the menu command is dimmed) and the [`BUILD APPLICATION`](../commands/build-application) command is not supported.
+Il n'est pas possible de **construire une application 4D personnalisée** (monoposte ou client/serveur) à partir d'une connexion à distance. Le [Générateur d'applications](../BuildApplication/overview.md) n'est pas disponible dans cet environnement (la commande du menu est grisée) et la commande [`BUILD APPLICATION`](../commands/build-application) n'est pas prise en charge.
 
 :::
