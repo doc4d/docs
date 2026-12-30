@@ -979,7 +979,7 @@ title: Comandos por nombre
 [`RELATE ONE SELECTION`](../commands/relate-one-selection)<br/>
 [`RELEASE MENU`](../commands/release-menu)<br/>
 [`RELOAD EXTERNAL DATA`](../commands/reload-external-data)<br/>
-[`RELOAD PROJECT`](../commands/reload-project)<br/>
+[`RELOAD PROJECT`](../commands/reload-project) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 21 R6</span><br/>
 [`REMOVE FROM SET`](../commands/remove-from-set)<br/>
 [`REMOVE PICTURE FROM LIBRARY`](../commands/remove-picture-from-library)<br/>
 [`Replace string`](../commands/replace-string)<br/>
