@@ -29,7 +29,7 @@ Los permisos controlan el acceso a los objetos o funciones del almacén de datos
 
 ## Alcance
 
-Permissions apply to **web and REST sessions**: [REST requests](../REST/gettingStarted.md), including [Qodly pages](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), [`Open datastore`](../commands/open-datastore) sessions, and **4D code executed in a web process**. Esto incluye [las funciones expuestas](./ordaClasses.md), [los gestores de solicitudes HTTP](../WebServer/http-request-handler.md), el [método base On Web Connection](../commands/on-web-connection-database-method) y cualquier código al que estos hagan referencia. Por ejemplo, una llamada a una función permitida seguirá fallando si la función lee una clase de datos para la que la sesión no tiene permiso de lectura.
+Los permisos se aplican a **las sesiones web y REST**: [solicitudes REST](../REST/gettingStarted.md), incluidas las [páginas Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), las sesiones [`Open datastore`](../commands/open-datastore) y **el código 4D ejecutado en un proceso web**. Esto incluye [las funciones expuestas](./ordaClasses.md), [los gestores de solicitudes HTTP](../WebServer/http-request-handler.md), el [método base On Web Connection](../commands/on-web-connection-database-method) y cualquier código al que estos hagan referencia. Por ejemplo, una llamada a una función permitida seguirá fallando si la función lee una clase de datos para la que la sesión no tiene permiso de lectura.
 
 :::info Excepción
 
@@ -150,9 +150,9 @@ Las acciones de permisos se heredan según las siguientes reglas:
 4. **La función reemplaza la dataclass**. Un permiso `execute` definido en una función reemplaza el permiso `execute` para esta función en la dataclass (y el datastore). Las funciones de entidad y de selección de entidades siguen la misma regla que las funciones de dataclass.
 5. **El singleton reeemplaza al datastore**, **la función singleton reeemplaza al singleton**.
 6. **La función Datastore reemplaza al datastore**.
-7. **Una función hereda lo que no define**. En todos los niveles, una acción que el permiso de una función no muestra es heredada de su dataclass o singleton, luego del datastore. Por ejemplo, un permiso de función singleton que solo define a `promote` mantiene el permiso `execute` de su singleton. A `promote` permission never grants `execute`: to let a privilege call a promoted function, list it in the function's `execute` permission.
-8. **Attribute adds to its parent**. To act on an attribute that has its own permission, a session needs a privilege granted by the attribute permission **and** a privilege granted the action on the dataclass (directly or through the datastore).
-9. An action granted to **no privilege** (for example, `"read": []`) is "not set", so the permission at the level above applies. No significa "ninguno". To deny the action, use [restricted mode](#restriction-modes) without defining that permission, or grant it to a privilege that no session receives.
+7. **Una función hereda lo que no define**. En todos los niveles, una acción que el permiso de una función no muestra es heredada de su dataclass o singleton, luego del datastore. Por ejemplo, un permiso de función singleton que solo define a `promote` mantiene el permiso `execute` de su singleton. Un permiso `promote` nunca otorga `execute`: para permitir que un privilegio llame a una función promocionada, listela en el permiso `execute` de la función.
+8. **El atributo se suma a su padre**. Para actuar sobre un atributo que tiene su propio permiso, una sesión necesita un privilegio otorgado por el permiso de atributo **y** un privilegio concedido a la acción en el dataclass (directamente o a través del datastore).
+9. Una acción otorgada a **sin privilegios** (por ejemplo, `"read": []`) es "no definida", así que el permiso en el nivel anterior se aplica. No significa "ninguno". To deny the action, use [restricted mode](#restriction-modes) without defining that permission, or grant it to a privilege that no session receives.
 
 Permissions only grant access; there is no explicit deny. A dataclass or function permission can therefore narrow a broader datastore permission by replacing it. An attribute permission is additive: it grants access to that attribute only when the session also has the action on its dataclass.
 
@@ -216,28 +216,28 @@ Permissions granted to `guest` are available to every session, regardless of its
 
 The project's web security settings are defined in `roles.json`:
 
-| Propiedad                       | Tipo                             | Requerido | Descripción                                                                                                                                      |
-| ------------------------------- | -------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `privileges`                    | Collection of privilege objects  | Sí        | Defined privileges. Each object has a `privilege` name and can have an `includes` collection of privilege names. |
-| `roles`                         | Colección de objetos roles       | No        | Roles definidos. Each object has a `role` name and a `privileges` collection of privilege names.                 |
-| `permissions.allowed`           | Collection of permission objects | Sí        | Permissions assigned to resources.                                                                                               |
-| `permissions.allowed[].applyTo` | Text                             | Sí        | Target [resource](#resources) name.                                                                                              |
-| `permissions.allowed[].type`    | Text                             | Sí        | [Resource](#resources) type: `datastore`, `dataclass`, `attribute`, `method`, `singletonMethod`, or `singleton`. |
-| `permissions.allowed[].read`    | Colección de cadenas             | No        | Privileges granted read access.                                                                                                  |
-| `permissions.allowed[].create`  | Colección de cadenas             | No        | Privileges granted create access.                                                                                                |
-| `permissions.allowed[].update`  | Colección de cadenas             | No        | Privileges granted update access.                                                                                                |
-| `permissions.allowed[].drop`    | Colección de cadenas             | No        | Privileges granted delete access.                                                                                                |
-| `permissions.allowed[].execute` | Colección de cadenas             | No        | Privileges granted execute access.                                                                                               |
-| `permissions.allowed[].promote` | Colección de cadenas             | No        | Privileges temporarily granted during function execution.                                                                        |
-| `restrictedByDefault`           | Boolean                          | No        | If `true`, access to resources without explicit permissions is denied.                                                           |
-| `forceLogin`                    | Boolean                          | No        | If `true`, enables [force login mode](../REST/authUsers.md#force-login-mode).                                                    |
+| Propiedad                       | Tipo                             | Requerido | Descripción                                                                                                                                         |
+| ------------------------------- | -------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `privileges`                    | Collection of privilege objects  | Sí        | Privilegios definidos. Each object has a `privilege` name and can have an `includes` collection of privilege names. |
+| `roles`                         | Colección de objetos roles       | No        | Roles definidos. Each object has a `role` name and a `privileges` collection of privilege names.                    |
+| `permissions.allowed`           | Collection of permission objects | Sí        | Permissions assigned to resources.                                                                                                  |
+| `permissions.allowed[].applyTo` | Text                             | Sí        | Target [resource](#resources) name.                                                                                                 |
+| `permissions.allowed[].type`    | Text                             | Sí        | [Resource](#resources) type: `datastore`, `dataclass`, `attribute`, `method`, `singletonMethod`, or `singleton`.    |
+| `permissions.allowed[].read`    | Colección de cadenas             | No        | Privileges granted read access.                                                                                                     |
+| `permissions.allowed[].create`  | Colección de cadenas             | No        | Privileges granted create access.                                                                                                   |
+| `permissions.allowed[].update`  | Colección de cadenas             | No        | Privileges granted update access.                                                                                                   |
+| `permissions.allowed[].drop`    | Colección de cadenas             | No        | Privileges granted delete access.                                                                                                   |
+| `permissions.allowed[].execute` | Colección de cadenas             | No        | Privileges granted execute access.                                                                                                  |
+| `permissions.allowed[].promote` | Colección de cadenas             | No        | Privileges temporarily granted during function execution.                                                                           |
+| `restrictedByDefault`           | Boolean                          | No        | If `true`, access to resources without explicit permissions is denied.                                                              |
+| `forceLogin`                    | Boolean                          | No        | If `true`, enables [force login mode](../REST/authUsers.md#force-login-mode).                                                       |
 
 :::note Notas
 
 - The `WebAdmin` privilege name is reserved for the application; do not use it for custom privileges.
 - Privilege and role names are case-insensitive. Unknown names passed to [`.setPrivileges()`](../API/SessionClass.md#setprivileges) are ignored.
 - Qodly Studio can add an optional `id` property to privileges and roles to preserve references when they are renamed.
-- Multiple entries with the same `applyTo` are not merged: the last entry wins without an error. Define only one entry per resource.
+- Multiple entries with the same `applyTo` are not merged: the last entry wins without an error. Define solo una entrada por recurso.
 - A resource entry that grants no actions has no effect.
 
 :::
@@ -364,7 +364,7 @@ Los errores de permisos se muestran de la siguiente manera:
 
 | Ruta                                   | read / create / update / drop refused                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | ejecución denegada                                                                                                                            |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| REST                                   | HTTP 401 with message                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | **HTTP 500** with message (singleton: "Bad permission...") |
+| REST                                   | HTTP 401 con mensaje                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | **HTTP 500** with message (singleton: "Bad permission...") |
 | Código (sesión web) | Read: error 1557 (dataclass) or 1607 (attribute). Create: error 1608 when assigning an attribute to a new entity if create is restricted by a permission; in restricted mode without permission, `save()` returns `success: false` and `statusText: "Permission Error"`. Update/drop: error 1557 when loading the entity (both require read). | Error 1561                                                                                                                                    |
 
 ## Ejemplo
@@ -406,10 +406,10 @@ This example grants a broad set of permissions through a `manager` privilege, wh
 
 Estas son las reglas resultantes:
 
-| Session                | Leer los salarios                                                                             | Crear salarios                                                                     | Update/drop Salaries                               | Read other dataclasses |
-| ---------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- | ---------------------- |
-| `manager`              | Refused (the `Salaries` read permission replaces the datastore permission) | Allowed (inherited from the datastore)                          | Rechazado (se requiere lectura) | Permitido              |
-| `payroll`              | Permitido                                                                                     | Refused (the datastore permission is granted only to `manager`) | Rechazado                                          | Rechazado              |
-| rol de `administrador` | Permitido                                                                                     | Permitido                                                                          | Permitido                                          | Permitido              |
+| Session                | Leer los salarios                                                                             | Crear salarios                                                                     | Actualizar/eliminar salarios                       | Leer otras clases de datos |
+| ---------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- | -------------------------- |
+| `manager`              | Refused (the `Salaries` read permission replaces the datastore permission) | Allowed (inherited from the datastore)                          | Rechazado (se requiere lectura) | Permitido                  |
+| `payroll`              | Permitido                                                                                     | Refused (the datastore permission is granted only to `manager`) | Rechazado                                          | Rechazado                  |
+| rol de `administrador` | Permitido                                                                                     | Permitido                                                                          | Permitido                                          | Permitido                  |
 
 The `Salaries` read permission replaces the datastore read permission, so `manager` alone cannot read that dataclass. The `administrator` role receives the combined permissions of `manager` and `payroll`.
