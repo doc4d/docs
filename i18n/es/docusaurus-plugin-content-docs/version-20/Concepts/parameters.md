@@ -192,7 +192,7 @@ Function getValue -> $v : Integer
 
 ## Indirección de parámetros (${N})
 
-Los métodos proyecto 4D aceptan un número variable de parámetros. Puede dirigirse a esos parámetros con un bucle `For...End for`, el comando [`Count parameters`](https://doc.4d.com/4dv19/help/command/en/page259.html) y la **sintaxis de indirección de parámetros**. Dentro del método, una dirección de indirección tiene el formato `${N}`, donde `N` es una expresión numérica. `${N}` is called a **generic parameter**.
+Los métodos proyecto 4D aceptan un número variable de parámetros. Puede dirigirse a esos parámetros con un bucle `For...End for`, el comando [`Count parameters`](https://doc.4d.com/4dv19/help/command/en/page259.html) y la **sintaxis de indirección de parámetros**. Dentro del método, una dirección de indirección tiene el formato `${N}`, donde `N` es una expresión numérica. `${N}` se llama **parámetro genérico**.
 
 ### Utilización de los parámetros genéricos
 
@@ -216,7 +216,7 @@ Los parámetros del método deben pasarse en el orden correcto, primero el forma
  Result:=MySum("000";1;2;200) //"203"
 ```
 
-Tenga en cuenta que aunque haya declarado 0, 1 o más parámetros en el método, siempre puede pasar el número de parámetros que desee. Parameters are all available within the called method through the `${N}` syntax and extra parameters type is [Variant](dt_variant.md) by default (you can declare them using a [compiler directive](#declaring-generic-parameters)). Solo necesita asegurarse de que los parámetros existan, gracias al comando [`Count parameters`](https://doc.4d.com/4dv19/help/command/en/page259.html). Por ejemplo:
+Tenga en cuenta que aunque haya declarado 0, 1 o más parámetros en el método, siempre puede pasar el número de parámetros que desee. Todos los parámetros están disponibles dentro del método invocado mediante la sintaxis `${N}`, y el tipo de los parámetros adicionales es [Variant](dt_variant.md) por defecto (puede declararlos utilizando una [directiva de compilación](#declaring-generic-parameters)). Solo necesita asegurarse de que los parámetros existan, gracias al comando [`Count parameters`](https://doc.4d.com/4dv19/help/command/en/page259.html). Por ejemplo:
 
 ```4d
 //método foo
@@ -236,7 +236,7 @@ foo("hello";"world";!01/01/2021!;42;?12:00:00?) //se pasan parámetros adicional
 
 ### Declaración de parámetros genéricos
 
-Al igual que con otras variables locales, no es obligatorio declarar los parámetros genéricos mediante una directiva del compilador. Sin embargo, se recomienda para evitar toda ambigüedad. Non-declared generic parameters automatically get the [Variant](dt_variant.md) type.
+Al igual que con otras variables locales, no es obligatorio declarar los parámetros genéricos mediante una directiva del compilador. Sin embargo, se recomienda para evitar toda ambigüedad. Los parámetros genéricos no declarados adquieren automáticamente el tipo [Variant](dt_variant.md).
 
 Para declarar parámetros genéricos, se utiliza una directiva del compilador a la que se pasa ${N} como parámetro, donde N especifica el primer parámetro genérico.
 
@@ -250,20 +250,20 @@ Este comando significa que a partir del cuarto parámetro (incluido), el método
 
 ## Método `Compiler`
 
-Even if it is not mandatory in [interpreted mode](interpreted.md), you must declare each parameter in the called methods as soon as you intend to compile your project.
+Aunque no sea obligatorio en [modo de interpretación](interpreted.md), debe declarar cada parámetro de los métodos llamados en cuanto tenga intención de compilar su proyecto.
 
-When using the `#DECLARE` keyword, parameters are automatically declared. Por ejemplo:
+Cuando se utiliza la palabra clave `#DECLARE`, los parámetros se declaran automáticamente. Por ejemplo:
 
 ```4d
 #DECLARE($myParam : Text; $myOtherParam : Integer) : Boolean
-	// all parameters are declared with their type
+ // todos los parámetros se declaran con su tipo
 ```
 
 Sin embargo, el compilador 4D necesita que declare todos sus parámetros en un método específico utilizando una sintaxis especial:
 
 - puede agrupar todos los parámetros de variables locales para métodos de proyecto en uno o más métodos de proyecto
-- the method name(s) must start with "**Compiler**", for example "Compiler_MyParameters".
-- within such a method, you can predeclare the parameters for each method using the following syntax: `C_XXX(methodName;parameter)`.
+- el nombre del método debe comenzar por "**Compiler**", por ejemplo "Compiler_MyParameters".
+- dentro de un método de este tipo, puede predeclarar los parámetros de cada método utilizando la siguiente sintaxis: `C_XXX(methodName;parameter)`.
 
 Por ejemplo:
 
@@ -278,13 +278,13 @@ Esta sintaxis no es ejecutable en modo interpretado.
 
 :::
 
-You can create and fill automatically a `Compiler` method containing all your parameters using the [**Compiler Methods for...**](../Project/compiler.md#compiler-methods-for) **Methods** button in the Compiler Settings dialog box.
+Puede crear y llenar automáticamente un método `Compiler` que contiene todos sus parámetros utilizando el botón [**Métodos de compilador para...**](../Project/compiler.md#compiler-methods-for) **Métodos** en los Parámetros del Compilador.
 
 :::info
 
 Algunos contextos no soportan la declaración en un método "Compiler", por lo que se tratan de forma específica:
 
-- Database methods - For example, the `On Web Connection Database Method` receives six parameters of the data type Text. Al principio del método base, debe escribir (incluso si no se utilizan todos los parámetros):
+- Métodos base - Por ejemplo, el método base `On Web Connection` recibe seis parámetros, de tipo Text. Al principio del método base, debe escribir (incluso si no se utilizan todos los parámetros):
 
 ```4d
 // On Web Connection
@@ -296,7 +296,7 @@ C_TEXT($1;$2;$3;$4;$5;$6)
 
 ```4d
 Function add($x : Variant; $y : Integer)-> $result : Integer
-    // all parameters are declared with their type
+    // todos los parámetros se declaran con su tipo
 ```
 
 - Triggers - El parámetro $0 (Entero largo), que es el resultado de un trigger, será digitado por el compilador si el parámetro no ha sido declarado explícitamente. Sin embargo, si quiere declararlo, debe hacerlo en el propio trigger.
@@ -336,7 +336,7 @@ Este caso es tratado por 4D en función del contexto:
 
 - en [proyectos compilados](interpreted.md), se genera un error en el paso de compilación siempre que sea posible. En caso contrario, se genera un error cuando se llama al método.
 - en los proyectos interpretados:
-  - if the parameter was declared using the [standard named syntax](#declaring-parameters) (`#DECLARE` or `Function`), an error is generated when the method is called.
+  - si el parámetro se declaró utilizando la [sintaxis estándar nombrada](#declaring-parameters) (`#DECLARE` o `Function`), se genera un error cuando se llama al método.
   - si el parámetro se declaró utilizando (`C_XXX`), no se genera ningún error, el método llamado recibe un valor vacío del tipo esperado.
 
 ## Utilización de las propiedades de objeto como parámetros con nombre
