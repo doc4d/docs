@@ -150,12 +150,6 @@ Some data is also collected at regular intervals.
 |SQLLoginInternal|Number|Number of calls to `SQL LOGIN` using SQL_INTERNAL|
 |usingQUICNetworkLayer|Boolean|True if the database uses the QUIC network layer|
 
-:::note MCP server items
-
-The MCP server items let 4D tell apart applications where the MCP server is off (`mcpServerStarted` is False), on but unused (`mcpServerStarted` is True, `maxConcurrentMcpSessions` is 0: no client was authenticated), and used (`maxConcurrentMcpSessions` is 1 or more). The `mcpServer` hits alone do not show use: requests refused by the MCP server (for example without a valid token) and requests received while it is not running are also counted. Requests on the MCP server URLs are counted only in the `mcpServer` counters, not in the counters of the other servers. MCP sessions are counted in `maximum4DClientConnections` and `webMaxScalableSessions`, but not in `maxConcurrentRestSessions` or `maxConcurrentWebSessions`. No information about the MCP tools, their calls, or the MCP clients is collected.
-
-:::
-
 
 
 ## Where is it stored and sent?
