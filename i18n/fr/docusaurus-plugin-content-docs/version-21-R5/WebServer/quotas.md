@@ -114,10 +114,10 @@ Les limites d'octets en entrée s'appliquent à l'ensemble des données reçues 
 
 Les limites de quota doivent être des nombres entiers positifs. Une valeur *Undefined* signifie que le quota n'est pas configuré et n'est pas appliqué. Si vous définissez une valeur de quota égale à zéro ou à un nombre négatif, une erreur se produit et la valeur de quota existante reste inchangée.
 
-To reset a quota value, pass *Null* in the property, for example:
+Pour réinitialiser la valeur d'un quota, attribuez la valeur *Null* à la propriété, par exemple :
 
 ```4d
-WEB Server.quotas.inBytesPerHour:=Null //resets the quota
+WEB Server.quotas.inBytesPerHour:=Null // réinitialise le quota
 ```
 
 Les compteurs de quotas sont stockés en mémoire pour chaque instance de 4D Server et ne sont pas partagés entre plusieurs instances du serveur.
