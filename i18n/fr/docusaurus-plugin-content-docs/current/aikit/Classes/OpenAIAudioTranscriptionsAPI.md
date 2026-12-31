@@ -58,7 +58,7 @@ var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({languages: ["fr"]}
 var $result:=$client.audio.transcriptions.create($audioFile; "gpt-transcribe"; $params)
 ```
 
-With words to expect:
+Avec des mots attendus :
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({keywords: ["4D"; "AIKit"]; languages: ["en"; "fr"]})
