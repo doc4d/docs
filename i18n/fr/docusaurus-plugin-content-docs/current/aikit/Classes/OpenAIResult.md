@@ -66,7 +66,7 @@ Génère la première erreur de la collection `errors`. Cette fonction est utile
 Plusieurs classes héritent de `OpenAIResult` pour étendre ses fonctionnalités à des cas d'utilisation spécifiques. Voici quelques-unes des classes qui étendent `OpenAIResult` :
 
 - [OpenAIChatCompletionsResult](OpenAIChatCompletionsResult.md)
-- [OpenAIStreamResult](OpenAIStreamResult.md), and its subclasses [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md) and [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md)
+- [OpenAIStreamResult](OpenAIStreamResult.md), ainsi que ses sous-classes [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md) et [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md)
 - [OpenAIImagesResult](OpenAIImagesResult.md)
 - [OpenAIModelResult](OpenAIModelResult.md)
 - [OpenAIModelListResult](OpenAIModelListResult.md)
