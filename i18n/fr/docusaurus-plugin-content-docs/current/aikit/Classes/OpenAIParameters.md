@@ -55,7 +55,7 @@ Voir la [documentation sur le code asynchrone](../asynchronous-call.md) pour des
 
 **body**() : Object
 
-Builds and returns the request body object sent to the OpenAI API from the parameter properties. Subclasses override this function to add their endpoint-specific fields to the body.
+Crée et renvoie l'objet représentant le body de la requête envoyé à l'API OpenAI à partir des propriétés du paramètre. Les sous-classes redéfinissent cette fonction pour ajouter au body les champs spécifiques à leur point de terminaison.
 
 ## Classes héritées
 
