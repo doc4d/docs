@@ -41,7 +41,7 @@ $params.expires_after.seconds:=604800 // 7 jours
 
 ### body()
 
-Overrides [`OpenAIParameters.body()`](OpenAIParameters.md#body) to add this class's specific parameters to the request body.
+Remplace [`OpenAIParameters.body()`](OpenAIParameters.md#body) afin d'ajouter les paramètres spécifiques à cette classe au body de la requête.
 
 ## Voir également
 
