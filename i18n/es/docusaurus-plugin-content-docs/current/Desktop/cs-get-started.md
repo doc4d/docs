@@ -102,7 +102,7 @@ Para este tutorial, crearemos algunas funciones básicas de base de datos que us
 3. Expand the **Classes** category. The ORDA classes of the `Employee` table appear dimmed (empty classes), with a specific icon:
    - `Employee`: la clase de tipo dataclass;
    - `EmployeeSelection`: la clase de selección de entidades;
-   - `EmployeeEntity`: the entity class.
+   - `EmployeeEntity`: la clase de entidad.
 4. Haga doble clic en **`Employee`**. 4D creates the `Employee.4dm` file in `Project\Sources\Classes\`, adds the line `Class extends DataClass` and opens it in the Code Editor. The class name is no longer dimmed in the Explorer.
 5. Add the dataclass function `importSamples()` below the `Class extends DataClass` line (see the code below).
 

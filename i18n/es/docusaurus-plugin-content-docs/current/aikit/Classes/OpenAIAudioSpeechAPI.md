@@ -33,7 +33,7 @@ An error is thrown if *input*, *model* or *voice* is empty. The other limits are
 
 :::
 
-#### Available Voices
+#### Voces disponibles
 
 `alloy`, `ash`, `ballad`, `cedar`, `coral`, `echo`, `fable`, `marin`, `nova`, `onyx`, `sage`, `shimmer`, `verse`
 

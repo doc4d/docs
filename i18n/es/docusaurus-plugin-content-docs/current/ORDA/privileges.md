@@ -152,37 +152,37 @@ Las acciones de permisos se heredan según las siguientes reglas:
 6. **La función Datastore reemplaza al datastore**.
 7. **Una función hereda lo que no define**. En todos los niveles, una acción que el permiso de una función no muestra es heredada de su dataclass o singleton, luego del datastore. Por ejemplo, un permiso de función singleton que solo define a `promote` mantiene el permiso `execute` de su singleton. Un permiso `promote` nunca otorga `execute`: para permitir que un privilegio llame a una función promocionada, listela en el permiso `execute` de la función.
 8. **El atributo se suma a su padre**. Para actuar sobre un atributo que tiene su propio permiso, una sesión necesita un privilegio otorgado por el permiso de atributo **y** un privilegio concedido a la acción en el dataclass (directamente o a través del datastore).
-9. Una acción otorgada a **sin privilegios** (por ejemplo, `"read": []`) es "no definida", así que el permiso en el nivel anterior se aplica. No significa "ninguno". To deny the action, use [restricted mode](#restriction-modes) without defining that permission, or grant it to a privilege that no session receives.
+9. Una acción otorgada a **sin privilegios** (por ejemplo, `"read": []`) es "no definida", así que el permiso en el nivel anterior se aplica. No significa "ninguno". Para negar la acción, utilice [modo restringido](#restriction-modes) sin definir ese permiso, o concederlo a un privilegio que no recibe ninguna sesión.
 
-Permissions only grant access; there is no explicit deny. A dataclass or function permission can therefore narrow a broader datastore permission by replacing it. An attribute permission is additive: it grants access to that attribute only when the session also has the action on its dataclass.
+Los permisos solo conceden acceso; no hay denegación explícita. Por lo tanto, un permiso de clase de datos o de función puede restringir un permiso más amplio del datastore al sustituirlo. Un permiso de atributo es aditivo: solo concede acceso a ese atributo cuando la sesión también tiene la acción en su dataclass.
 
 :::tip Práctica recomendada
 
-- Assign access to sessions through **roles** with `Session.setPrivileges({roles: [...]})`. Define roles around business profiles; privileges are the reusable building blocks. [Qodly Studio](https://developer.4d.com/qodly/4DQodlyPro/roles/overview) displays effective permissions by role.
-- If an administration role needs full access, include every privilege in it except a lock privilege, if used. Add each new privilege to that role: a dataclass-level permission can replace a broader datastore permission.
-- Review the effect of privilege changes on every role. In Qodly Studio, **Detailed Permission Review** shows a role's effective access; a role with no privileges can help you review guest-only access.
+- Asigna el acceso a las sesiones mediante **roles** con `Session.setPrivileges({roles: [...]})`. Define los roles en función de los perfiles de negocio; los privilegios son los componentes básicos reutilizables. [Qodly Studio](https://developer.4d.com/qodly/4DQodlyPro/roles/overview) muestra los permisos efectivos por rol.
+- Si un rol de administración necesita acceso completo, incluye en él todos los privilegios excepto el privilegio de bloqueo, en caso de que se utilice. Añada cada nuevo privilegio a ese rol: un permiso a nivel de clase de datos puede sustituir a un permiso más amplio a nivel de almacén de datos.
+- Revise el efecto que tienen los cambios en los privilegios en cada rol. En Qodly Studio, la **Revisión detallada de permisos** muestra el acceso efectivo de un rol; un rol sin privilegios puede ayudarle a revisar el acceso exclusivo para invitados.
 
 :::
 
 ## Privilegios y roles
 
-A **privilege** grants actions on resources. A **role** groups privileges into a business profile that an administrator can assign to a session.
+Un **privilegio** permite realizar acciones sobre los recursos. Un **rol** agrupa los privilegios en un perfil empresarial que un administrador puede asignar a una sesión.
 
-For example, `manageInvoices` could be a privilege and `secretary` a role that includes it and other privileges. Assign roles to sessions with [`Session.setPrivileges({roles: [...]})`](../API/SessionClass.md#setprivileges); the role grants all its privileges.
+Por ejemplo, `manageInvoices` podría ser un privilegio y `secretary` un rol que lo incluya y otros privilegios. Asigne roles a sesiones con [`Session.setPrivileges({roles: [...]})`](../API/SessionClass.md#setprivileges); el rol otorga todos sus privilegios.
 
-Privileges can be granted permission on multiple action-resource combinations, and an action can be granted to multiple privileges.
+Los privilegios pueden concederse para múltiples combinaciones de acciones y recursos, y una acción puede asignarse a varios privilegios.
 
-Define privileges and roles in [`roles.json`](#rolesjson-file), then grant roles to sessions with `Session.setPrivileges()`.
+Define los privilegios y los roles en [`roles.json`](#rolesjson-file) y, a continuación, asigna los roles a las sesiones mediante `Session.setPrivileges()`.
 
 ### Privilegios incluidos
 
-A privilege can include other privileges using the `includes` property in `roles.json`. Inclusion is transitive and one-way: if A includes B, and B includes C, A receives the permissions of B and C.
+Un privilegio puede incluir otros privilegios mediante la propiedad `includes` del archivo `roles.json`. La inclusión es transitiva y unidireccional: si A incluye a B y B incluye a C, A recibe los permisos de B y C.
 
-[`Session.getPrivileges()`](../API/SessionClass.md#getprivileges) returns the expanded collection (for example, A, B, and C) in no guaranteed order. Declare an included privilege before the privilege that includes it; otherwise, 4D drops the inclusion and logs an error.
+[`Session.getPrivileges()`](../API/SessionClass.md#getprivileges) devuelve la colección ampliada (por ejemplo, A, B y C) sin garantizar ningún orden concreto. Declare un privilegio incluido antes que el privilegio que lo incluye; de lo contrario, 4D descartará la inclusión y registrará un error.
 
 ### Ejemplo
 
-This authentication function assigns the user's role to the session:
+Esta función de autenticación asigna el rol del usuario a la sesión:
 
 ```4d
 
@@ -208,37 +208,37 @@ exposed Function authenticate($identifier : Text; $password : Text)->$result : T
 
 ## Privilegio `guest`
 
-`guest` is built in; declaring a privilege named `Guest` is an error ("privilege already defined"). Sessions without privileges (`Session.isGuest() = True`) receive the permissions granted to `guest`.
+`guest` está integrado automáticamente; declarar un privilegio llamado `Guest` es un error ("privilegio ya definido"). Las sesiones sin privilegios (`Session.isGuest() = True`) reciben los permisos otorgados a `guest`.
 
-Permissions granted to `guest` are available to every session, regardless of its other privileges. Do not grant `guest` access that should be withheld from other sessions, and account for its permissions when restricting access at the dataclass level.
+Los permisos otorgados a `guest` están disponibles para cada sesión, independientemente de sus otros privilegios. No otorgue acceso a `guest` que debería ser retenido de otras sesiones, ni tenga en cuenta sus permisos al restringir el acceso a nivel de base de datos.
 
 ## Archivo `roles.json`
 
-The project's web security settings are defined in `roles.json`:
+Los parámetros de seguridad web del proyecto se define en `roles.json`:
 
-| Propiedad                       | Tipo                             | Requerido | Descripción                                                                                                                                         |
-| ------------------------------- | -------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `privileges`                    | Collection of privilege objects  | Sí        | Privilegios definidos. Each object has a `privilege` name and can have an `includes` collection of privilege names. |
-| `roles`                         | Colección de objetos roles       | No        | Roles definidos. Each object has a `role` name and a `privileges` collection of privilege names.                    |
-| `permissions.allowed`           | Collection of permission objects | Sí        | Permissions assigned to resources.                                                                                                  |
-| `permissions.allowed[].applyTo` | Text                             | Sí        | Target [resource](#resources) name.                                                                                                 |
-| `permissions.allowed[].type`    | Text                             | Sí        | [Resource](#resources) type: `datastore`, `dataclass`, `attribute`, `method`, `singletonMethod`, or `singleton`.    |
-| `permissions.allowed[].read`    | Colección de cadenas             | No        | Privileges granted read access.                                                                                                     |
-| `permissions.allowed[].create`  | Colección de cadenas             | No        | Privileges granted create access.                                                                                                   |
-| `permissions.allowed[].update`  | Colección de cadenas             | No        | Privileges granted update access.                                                                                                   |
-| `permissions.allowed[].drop`    | Colección de cadenas             | No        | Privileges granted delete access.                                                                                                   |
-| `permissions.allowed[].execute` | Colección de cadenas             | No        | Privileges granted execute access.                                                                                                  |
-| `permissions.allowed[].promote` | Colección de cadenas             | No        | Privileges temporarily granted during function execution.                                                                           |
-| `restrictedByDefault`           | Boolean                          | No        | If `true`, access to resources without explicit permissions is denied.                                                              |
-| `forceLogin`                    | Boolean                          | No        | If `true`, enables [force login mode](../REST/authUsers.md#force-login-mode).                                                       |
+| Propiedad                       | Tipo                               | Requerido | Descripción                                                                                                                                                          |
+| ------------------------------- | ---------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `privileges`                    | Colección de objetos privilegiados | Sí        | Privilegios definidos. Cada objeto tiene un nombre de `privilegio` y puede tener una colección `includes` de nombres de privilegios. |
+| `roles`                         | Colección de objetos roles         | No        | Roles definidos. Cada objeto tiene un nombre de rol y una colección de nombres de privilegios.                                       |
+| `permissions.allowed`           | Colección de objetos permission    | Sí        | Permisos asignados a los recursos.                                                                                                                   |
+| `permissions.allowed[].applyTo` | Text                               | Sí        | Nombre del [recurso](#resources) objetivo.                                                                                                           |
+| `permissions.allowed[].type`    | Text                               | Sí        | Tipo de [recurso](#resources):  `datastore`, `dataclass`, `attribute`, `method`, `singletonMethod`, o `singleton`.                   |
+| `permissions.allowed[].read`    | Colección de cadenas               | No        | Los privilegios permiten el acceso de lectura.                                                                                                       |
+| `permissions.allowed[].create`  | Colección de cadenas               | No        | Privilegios otorgados permiten el acceso en creación.                                                                                                |
+| `permissions.allowed[].update`  | Colección de cadenas               | No        | Privilegios otorgados permiten el acceso en modificación.                                                                                            |
+| `permissions.allowed[].drop`    | Colección de cadenas               | No        | Privilegios otorgados permiten el acceso en eliminación.                                                                                             |
+| `permissions.allowed[].execute` | Colección de cadenas               | No        | Privilegios otorgados permiten la ejecución.                                                                                                         |
+| `permissions.allowed[].promote` | Colección de cadenas               | No        | Privilegios concedidos temporalmente durante la ejecución de una función.                                                                            |
+| `restrictedByDefault`           | Boolean                            | No        | Si `true`, se niega el acceso a recursos sin permisos explícitos.                                                                                    |
+| `forceLogin`                    | Boolean                            | No        | Si es `true`, activa el modo [forzar inicio de sesión](../REST/authUsers.md#force-login-mode).                                                       |
 
 :::note Notas
 
-- The `WebAdmin` privilege name is reserved for the application; do not use it for custom privileges.
-- Privilege and role names are case-insensitive. Unknown names passed to [`.setPrivileges()`](../API/SessionClass.md#setprivileges) are ignored.
-- Qodly Studio can add an optional `id` property to privileges and roles to preserve references when they are renamed.
-- Multiple entries with the same `applyTo` are not merged: the last entry wins without an error. Define solo una entrada por recurso.
-- A resource entry that grants no actions has no effect.
+- El nombre del privilegio `WebAdmin` está reservado para la aplicación; no lo utilice para privilegios personalizados.
+- Los nombres de los privilegios y de los roles no distinguen entre mayúsculas y minúsculas. Los nombres desconocidos que se pasan a [`.setPrivileges()`](../API/SessionClass.md#setprivileges) se ignoran.
+- Qodly Studio puede añadir una propiedad opcional `id` a los privilegios y roles para conservar las referencias cuando se les cambia el nombre.
+- Las entradas múltiples con el mismo `applyTo` no se fusionan: prevalece la última entrada sin que se produzca ningún error. Define solo una entrada por recurso.
+- Una entrada de recurso que no otorga ninguna acción no tiene ningún efecto.
 
 :::
 
@@ -288,7 +288,7 @@ Contenido predeterminado:
 
 :::note Compatibilidad
 
-En las versiones anteriores a la 4D 20 R6, el archivo `roles.json` no se creaba de forma predeterminada. In 4D 20 R6 and later, opening an existing project without a `roles.json` file or `"forceLogin": true` setting makes the **Activate REST authentication through ds.authentify() function** button available on the [Web Features page of the Settings dialog box](../settings/web.md#access). This button upgrades the security settings; you may need to modify your code. Ver [esta entrada del blog](https://blog.4d.com/force-login-becomes-default-for-all-rest-auth/).
+En las versiones anteriores a la 4D 20 R6, el archivo `roles.json` no se creaba de forma predeterminada. En 4D 20 R6 y posteriores, abriendo un proyecto existente sin un archivo `roles.json` o `"forceLogin": true` activa el botón **Activar la autenticación REST a través de la función ds.authentify()** disponible en la [página Funcionalidades web del cuadro de diálogo de las Propiedades](../settings/web.md#access). Este botón actualiza la configuración de seguridad; es posible que tenga que modificar su código. Ver [esta entrada del blog](https://blog.4d.com/force-login-becomes-default-for-all-rest-auth/).
 
 :::
 
@@ -300,15 +300,15 @@ En Qodly Studio for 4D, el modo de conexión se puede definir utilizando la opci
 
 ## Modos de restricción
 
-`restrictedByDefault` determines access to a [resource](#resources) when no [specific permission](#permissions) is defined:
+`restrictedByDefault` determina el acceso a un [recurso](#resources) cuando no se ha definido ningún [permiso específico](#permissions):
 
-- **Unrestricted mode** (`restrictedByDefault: false`): Resources without defined permissions are accessible to all requests.
-- **Restricted mode** (`restrictedByDefault: true`): Resources without defined permissions are blocked. Access is granted explicitly, and the [permission inheritance rules](#inherited-permissions) still apply.
+- **Modo sin restricciones** (`restrictedByDefault: false`): todos los recursos que no tengan permisos definidos son accesibles para todas las solicitudes.
+- **Modo restringido** (`restrictedByDefault: true`): se bloquean los recursos que no tengan permisos definidos. El acceso se concede de forma explícita, y siguen aplicándose las [normas de herencia de permisos](#inherited-permissions).
 
 :::note Compatibilidad
 
-- New projects set `restrictedByDefault` to `false` by default; see [recommended configurations](#recommended-configuration).
-- For projects converted from earlier releases, enabling access to Qodly Studio through the [One-click configuration dialog](https://developer.4d.com/qodly/4DQodlyPro/gettingStarted#one-click-configuration) adds `restrictedByDefault: true` to `roles.json`.
+- Los nuevos proyectos definen `restrictedByDefault` en `false` de forma predeterminada; consulte [las configuraciones recomendadas](#recommended-configuration).
+- Para los proyectos convertidos desde versiones anteriores, permitiendo el acceso a Qodly Studio a través del [diálogo de configuración en un clic](https://developer.4d.com/qodly/4DQodlyPro/gettingStarted#one-click-configuration) añade `restrictedByDefault: true` a `roles.json`.
 
 :::
 

@@ -52,7 +52,7 @@ For models billed by audio duration, like `whisper-1` (`type` is `"duration"`):
 
 | Campo     | Tipo | Descripción                              |
 | --------- | ---- | ---------------------------------------- |
-| `tipo`    | Text | Always `"duration"`.                     |
+| `tipo`    | Text | Siempre `"duration"`.                    |
 | `seconds` | Real | Duration of the input audio, in seconds. |
 
 The `text` format has no `usage`, and other servers may not return it, like Ollama. When streaming, `usage` comes from the `transcript.text.done` event.

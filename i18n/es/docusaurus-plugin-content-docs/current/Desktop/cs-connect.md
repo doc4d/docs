@@ -6,7 +6,7 @@ slug: /Desktop/client-server-connection
 
 This page describes how to connect a remote 4D to a project published by [4D Server](../server/overview.md), how to use the development mode to edit the project, and how project files are synchronized between the server and the remote machines.
 
-## Connecting to 4D Server
+## Conexión a 4D Server
 
 ### Diálogo de conexión estándar
 
@@ -51,7 +51,7 @@ Connecting a [**merged client/server application**](building.md#what-is-a-client
 
 ## Modo desarrollo
 
-### Overview and principles
+### Visión general y principios
 
 El **modo Desarrollo** en el servidor 4D es un modo especial de apertura de proyectos que permite el acceso de lectura/escritura para aplicaciones 4D remotas conectadas. El proyecto debe estar disponible en [modo **interpretado**](../Concepts/interpreted.md).
 

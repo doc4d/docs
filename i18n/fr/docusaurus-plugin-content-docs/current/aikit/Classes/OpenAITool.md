@@ -90,7 +90,7 @@ var $tool := cs.AIKit.OpenAITool.new({ \
 
 **body**() : Object
 
-Returns the tool definition formatted for the OpenAI API request body.
+Renvoie la définition de l'outil mise en forme pour le body de la requête de l'API OpenAI.
 
 ## Intégration avec les générateurs de réponses conversationnelles
 

@@ -39,7 +39,7 @@ The `instructions` property allows you to provide additional guidance to the TTS
 
 Examples of instructions:
 - "Speak in a cheerful and enthusiastic tone"
-- "Use a calm and professional voice"
+- "Usar una voz tranquila y profesional"
 - "Speak slowly and clearly, as if teaching"
 
 ## Ejemplo

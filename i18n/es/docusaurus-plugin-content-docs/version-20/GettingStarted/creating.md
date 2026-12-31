@@ -123,6 +123,6 @@ El marco de desarrollo 4D incluye un gestor de acceso a los archivos para contro
 
 - **Yes**: discard editor changes and reload the modified version
 - **No**: save changes and overwrite the other version
-- **Cancel**: do not save
+- **Cancelar**: no guardar
 
 Esta funcionalidad está activa para todos los editores 4D integrados (Estructura, Formulario, Método, Parámetros y Caja de herramientas).

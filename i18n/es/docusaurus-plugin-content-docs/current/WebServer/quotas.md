@@ -171,7 +171,7 @@ The `WebUsage` object covers the **last 30 days**. It contains a `serverUsage` c
 - Days and hours are ordered from the **oldest to the most recent**: the last day is at index 29 and the last hour is at index 23.
 - Periods with no activity are kept, with zero values.
 
-#### Day object
+#### Objeto día
 
 A day object provides the global activity of the day. These values are the sum of the 24 hour objects.
 
@@ -182,7 +182,7 @@ A day object provides the global activity of the day. These values are the sum o
 | out.bytes   | Number     | Total bytes sent during the day        |
 | hours                       | Collection | Colección de objetos 24 horas          |
 
-#### Hour object
+#### Objeto hora
 
 An hour object provides the detailed activity of the hour.
 
@@ -198,7 +198,7 @@ An hour object provides the detailed activity of the hour.
 | out.sessionBytes      | Number | Highest total of bytes sent by a single session                        |
 | out.peakMinuteBytes   | Number | Peak of bytes sent during any one-minute interval                      |
 | peakSessionEntitySetCount             | Number | Highest number of active entity sets observed in a single REST session |
-| activeSessionsPeak                    | Number | Peak of active sessions                                                |
+| activeSessionsPeak                    | Number | Pico de sesiones activas                                               |
 | activeGuestSessionsPeak               | Number | Pico de sesiones de visitantes                                         |
 
 #### Ejemplo

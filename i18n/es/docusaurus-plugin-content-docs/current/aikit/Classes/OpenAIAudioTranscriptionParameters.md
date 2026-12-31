@@ -23,7 +23,7 @@ The `OpenAIAudioTranscriptionParameters` class is designed to configure and mana
 | `prompt`               | Text        | Optional text to guide the model's style or continue a previous audio segment.                                                                                                            |
 | `response_format`      | Text        | The format of the transcript output (see formats below). Por defecto: `json`.                                                                                                             |
 | `stream`               | Boolean     | Enable streaming of the transcription response. Asynchronous: you must provide an `onData` callback, see [transcriptions.create()](OpenAIAudioTranscriptionsAPI.md#create).               |
-| `onData`               | 4D.Function | With `stream`, function called for each event of the stream, with an [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md). Required with `stream`.             |
+| `onData`               | 4D.Function | With `stream`, function called for each event of the stream, with an [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md). Obligatorio con `stream`.           |
 | `temperature`          | Real        | Sampling temperature between 0 and 1. Not sent when not set: the provider default is used.                                                                                                |
 | `el formato`           | Text        | The audio format, ie. `"wav"`. Replaces the extension of the file, or the format deduced from the signature of a blob.                                                                    |
 
@@ -31,12 +31,12 @@ The `OpenAIAudioTranscriptionParameters` class is designed to configure and mana
 
 The following transcript output formats are supported by OpenAI, depending on the model:
 
-| Formato | Descripción                        | Result property to use  |
-| ------- | ---------------------------------- | ----------------------- |
-| `json`  | Simple JSON with transcribed text. | `text`, `transcription` |
-| `text`  | Salida de texto plano.             | `text`, `textContent`   |
+| Formato | Descripción                        | Propiedad resultante a utilizar |
+| ------- | ---------------------------------- | ------------------------------- |
+| `json`  | Simple JSON with transcribed text. | `text`, `transcription`         |
+| `text`  | Salida de texto plano.             | `text`, `textContent`           |
 
-### language and languages
+### lenguaje y lenguajes
 
 Providing the input language in ISO-639-1 format can improve accuracy and reduce latency. Which parameter to use depends on the model:
 
@@ -52,7 +52,7 @@ var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({languages: ["fr"]}
 var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({language: "fr"})
 ```
 
-Common language codes:
+Códigos de lenguaje comunes:
 - `en` - Inglés
 - `fr` - francés
 - `es` - Español

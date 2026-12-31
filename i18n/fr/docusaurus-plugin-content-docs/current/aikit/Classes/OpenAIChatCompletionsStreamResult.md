@@ -7,9 +7,9 @@ title: OpenAIChatCompletionsStreamResult
 
 ## Hérite de
 
-- [OpenAIStreamResult](OpenAIStreamResult.md): `data`, `success`, `terminated`, `usage` and `errors`
+- [OpenAIStreamResult](OpenAIStreamResult.md) : `data`, `success`, `terminated`, `usage` et `errors`
 
-A chunk of a streamed chat completion, received by `onData`: its choices hold `delta` messages.
+Un fragment de réponse issue d'un chat en continu, reçu par `onData` : ses choix contiennent des messages `delta`.
 
 ## Propriétés calculées
 

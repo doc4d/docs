@@ -5,7 +5,7 @@ title: OpenAIAudioTranscriptionParameters
 
 # OpenAIAudioTranscriptionParameters
 
-The `OpenAIAudioTranscriptionParameters` class is designed to configure and manage the parameters used for audio transcription (speech-to-text) through the OpenAI API.
+La classe `OpenAIAudioSpeechParameters` est conçue pour configurer et gérer les paramètres utilisés pour la synthèse vocale (*speech-to-text*) via l'API OpenAI.
 
 ## Hérite de
 
@@ -13,72 +13,72 @@ The `OpenAIAudioTranscriptionParameters` class is designed to configure and mana
 
 ## Propriétés
 
-| Nom de propriété    | Type        | Description                                                                                                                                                                               |
-| ------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `chunking_strategy` | Variant     | Strategy for chunking audio. Can be `"auto"` or a voice activity configuration: `{type: "server_vad"; threshold: 0.5; silence_duration_ms: 300; prefix_padding_ms: 300}`.                 |
-| `include`           | Collection  | Additional information to include in the response. Can contain `"logprobs"`.                                                                                                              |
-| `keywords`          | Collection  | Words or phrases to guide the transcription (`gpt-transcribe`).                                                                                                                           |
-| `language`          | Text        | The language of the input audio in ISO-639-1 format (e.g., `"en"`, `"fr"`, `"es"`). **Not for `gpt-transcribe`**: use `languages`. See [language and languages](#language-and-languages). |
-| `languages`         | Collection  | The possible languages of the input audio in ISO-639-1 format (e.g., `["en"; "fr"]`). **Use it with `gpt-transcribe`**, in place of `language`.                                           |
-| `prompt`            | Text        | Optional text to guide the model's style or continue a previous audio segment.                                                                                                            |
-| `response_format`   | Text        | The format of the transcript output (see formats below). Default: `json`.                                                                                                                 |
-| `stream`            | Boolean     | Enable streaming of the transcription response. Asynchronous: you must provide an `onData` callback, see [transcriptions.create()](OpenAIAudioTranscriptionsAPI.md#create).               |
-| `onData`            | 4D.Function | With `stream`, function called for each event of the stream, with an [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md). Required with `stream`.             |
-| `temperature`       | Real        | Sampling temperature between 0 and 1. Not sent when not set: the provider default is used.                                                                                                |
-| `le format`         | Text        | The audio format, ie. `"wav"`. Replaces the extension of the file, or the format deduced from the signature of a blob.                                                                    |
+| Nom de propriété    | Type        | Description                                                                                                                                                                                                      |
+| ------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chunking_strategy` | Variant     | Stratégie de découpage des fichiers audio. Peut être `"auto"` ou une configuration d'activité vocale : `{type: "server_vad"; threshold: 0.5; silence_duration_ms: 300; prefix_padding_ms: 300}`.                 |
+| `include`           | Collection  | Informations supplémentaires à inclure dans la réponse. Peut contenir `"logprobs"`.                                                                                                                              |
+| `keywords`          | Collection  | Mots ou expressions servant de guide pour la transcription (`gpt-transcribe`).                                                                                                                                   |
+| `language`          | Text        | La langue de l'audio d'entrée au format ISO 639-1 (par exemple, `"en"`, `"fr"`, `"es"`). **Ne s'applique pas à `gpt-transcribe`** : utilisez `languages`. Voir [language et languages](#language-and-languages). |
+| `languages`         | Collection  | Les langues possibles de l'audio d'entrée au format ISO-639-1 (par exemple, `["en"; "fr"]`). **À utiliser avec `gpt-transcribe`**, à la place de `language`.                                                     |
+| `prompt`            | Text        | Texte facultatif destiné à orienter le style du modèle ou à faire suite à un segment audio précédent.                                                                                                            |
+| `response_format`   | Text        | Le format de la transcription générée (voir les formats ci-dessous). Valeur par défaut : `json`.                                                                                                                 |
+| `stream`            | Boolean     | Activer la diffusion en continu de la réponse de transcription. Asynchrone : vous devez fournir une fonction de callback `onData` ; voir [transcriptions.create()](OpenAIAudioTranscriptionsAPI.md#create).      |
+| `onData`            | 4D.Function | Avec `stream`, la fonction est appelée à chaque événement du flux, avec un [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md). Obligatoire avec `stream`.                           |
+| `temperature`       | Real        | Température d'échantillonnage comprise entre 0 et 1. N'est pas envoyé s'il n'est pas défini : la valeur par défaut du fournisseur est utilisée.                                                                  |
+| `format`            | Text        | Le format audio, ex : "wav". Remplace l'extension du fichier ou le format déduit à partir de la signature d'un blob.                                                                                             |
 
 ### response_format
 
-The following transcript output formats are supported by OpenAI, depending on the model:
+Les formats de sortie de transcription suivants sont pris en charge par OpenAI, en fonction du modèle :
 
-| Format | Description                        | Result property to use  |
-| ------ | ---------------------------------- | ----------------------- |
-| `json` | Simple JSON with transcribed text. | `text`, `transcription` |
-| `text` | Plain text output.                 | `text`, `textContent`   |
+| Format | Description                       | Propriété résultante à utiliser |
+| ------ | --------------------------------- | ------------------------------- |
+| `json` | JSON simple avec texte transcrit. | `text`, `transcription`         |
+| `text` | Sortie en texte brut.             | `text`, `textContent`           |
 
-### language and languages
+### language et languages
 
-Providing the input language in ISO-639-1 format can improve accuracy and reduce latency. Which parameter to use depends on the model:
+Le fait d'indiquer la langue source au format ISO-639-1 peut améliorer la précision et réduire le temps de réponse. Le choix du paramètre à utiliser dépend du modèle :
 
-- `gpt-transcribe` takes `languages`, a collection of one or more possible languages. It does not take `language`.
-- The older OpenAI models (shut down on February 26, 2027) and other servers like whisper.cpp take `language`, a single language.
+- `gpt-transcribe` prend `languages`, une collection d'une ou plusieurs langues possibles. Il ne prend pas en charge `language`.
+- Les modèles d'OpenAI plus anciens (qui sont retirés le 26 février 2027) et d'autres serveurs tels que whisper.cpp acceptent un seul langage, indiqué par le paramètre `language`.
 
-Do not send both.
+N'envoyez pas les deux.
 
 ```4d
 // gpt-transcribe
 var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({languages: ["fr"]})
-// other models and servers
+// autres modèles et serveurs
 var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({language: "fr"})
 ```
 
-Common language codes:
-- `en` - English
-- `fr` - French
-- `es` - Spanish
-- `de` - German
-- `it` - Italian
-- `pt` - Portuguese
-- `zh` - Chinese
-- `ja` - Japanese
+Voici quelques codes de langue communs :
+- `en` - Anglais
+- `fr` - Français
+- `es` - Espagnol
+- `de` - allemand
+- `it` - Italien
+- `pt` - Portugais
+- `zh` - Chinois
+- `ja` - japonais
 
 ## Exemple
 
-Basic transcription:
+Transcription de base :
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({languages: ["en"]})
 var $result:=$client.audio.transcriptions.create($audioFile; "gpt-transcribe"; $params)
 ```
 
-With words to expect:
+Avec des mots attendus :
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({keywords: ["4D"; "AIKit"]; languages: ["en"; "fr"]})
 var $result:=$client.audio.transcriptions.create($audioFile; "gpt-transcribe"; $params)
 ```
 
-Plain text:
+Texte brut :
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioTranscriptionParameters.new({response_format: "text"})

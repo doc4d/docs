@@ -65,7 +65,7 @@ L'API donne accès à de multiples ressources qui permettent une interaction tra
 | `models`         | [OpenAIModelsAPI](OpenAIModelsAPI.md)           | Accès à l'API des modèles.                                   |
 | `chat`           | [OpenAIChatAPI](OpenAIChatAPI.md)               | Accès à l'API de discussion (Chat).       |
 | `images`         | [OpenAIImagesAPI](OpenAIImagesAPI.md)           | Accès à l'API Images.                                        |
-| `audio`          | [OpenAIAudioAPI](OpenAIAudioAPI.md)             | Access to the Audio API.                                     |
+| `audio`          | [OpenAIAudioAPI](OpenAIAudioAPI.md)             | Accès à l'API audio.                                         |
 | `moderations`    | [OpenAIModerationsAPI](OpenAIModerationsAPI.md) | Accès à l'API des modérations.                               |
 | `embeddings`     | [OpenAIEmbeddingsAPI](OpenAIEmbeddingsAPI.md)   | Accès à l'API Embeddings (vectorisation). |
 | `files`          | [OpenAIFilesAPI](OpenAIFilesAPI.md)             | Accès à l'API Files.                                         |

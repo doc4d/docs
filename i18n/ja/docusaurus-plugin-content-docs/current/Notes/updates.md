@@ -11,7 +11,7 @@ title: リリースノート
 
 - [ドロップダウンリスト](../FormObjects/dropdownList_Overview.md) の見た目と感覚をより細かく制御できるようになりました:
   - [新しい`popup` および `pull-down` フライアウトオプション](../FormObjects/properties_Display.md#フライアウトモード); 新しい[`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) および [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) コマンドが追加されました。
-  - 項目の属性は、例えば`selectable` あるいは `color` などは[プロパティを通してカスタマイズ可能](../FormObjects/dropdownList_Overview.md#オブジェクトエントリで項目をカスタマイズ) になり、Windows (*Fluent UI*) およびmacOS 上でレンダリングされるようになりました。また[`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) および [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties) コマンドにおいて新しい*selectable* 引数がサポートされるようになりました。
+  - 項目の属性は、例えば`selectable` あるいは `color` などは[プロパティを通してカスタマイズ可能](../FormObjects/dropdownList_Overview.md#オブジェクトエントリで項目をカスタマイズ) になり、Windows (*Fluent UI*) およびmacOS 上でレンダリングされるようになりました。また[`GET LIST ITEM PROPERTIES`](../commands/get-list-item-properties) および [`SET LIST ITEM PROPERTIES`](../commands/set-list-item-properties) コマンドにおいて新しい*selectable* 引数がサポートされるようになりました。
 - 自動オブジェクトインデックスは["オブジェクト標準"](../Develop/structure-indexes.md#オブジェクト標準インデックス) と名称変更されました。これはオブジェクトで利用できるベクトルインデックスとの区別を容易にするためです。新しい`Object standard index` 定数は[`CREATE INDEX`](../commands/create-index) および [`SET INDEX`](../commands/set-index) コマンドにおいて利用可能です。
 - 新しい[`Project dependencies`](../commands/project-dependencies) コマンドは、コンパイルに必要な順序でプロジェクトの依存関係を返します。
 - [ストラクチャー設定の新しい**コードの書き方** エリア](../settings/general.md#コードの書き方) または 4D Server とtool4D において新しい [`--rewrite-code`](../Admin/cli.md#プロジェクトのソースファイルを書き換える) 引数を使用することでプロジェクトのコードのトークナイズドまたはトークナイズド解除をすることができます。

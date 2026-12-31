@@ -405,7 +405,7 @@ $o.age:="Smith" //error con sintaxis de verificación
 
 ```4d
 Function get <name>()->$result : type
-// code
+// Código
 ```
 
 ```4d
