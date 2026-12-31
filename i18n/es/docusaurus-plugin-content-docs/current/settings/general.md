@@ -29,7 +29,7 @@ Utilice esta área para declarar un espacio de nombres para las clases y las fun
 
 Al marcar esta opción, se crea automáticamente un archivo de sintaxis (formato JSON) durante la fase de compilación. Ver [Completar código para los componentes compilados](../Extensions/develop-components.md#code-completion-for-compiled-components).
 
-## Code writing
+## Escritura del código
 
 This area allows you to define the format used to write the [source files](../Project/architecture.md#sources) of your project (classes, project methods, form methods, object methods, database methods, triggers and formulas stored in the [form files](../FormEditor/form.md)); optionally, you can rewrite all the existing source files in this format.
 
