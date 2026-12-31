@@ -32,9 +32,9 @@ The server identifies the format of the audio with the extension of the file nam
 
 #### Modelos disponibles
 
-| Model            | Descripción                                                                            |
-| ---------------- | -------------------------------------------------------------------------------------- |
-| `gpt-transcribe` | Recommended by OpenAI. Supports `keywords` and `languages`. `json` and `text` formats. |
+| Model            | Descripción                                                                             |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `gpt-transcribe` | Recomendado por OpenAI. Supports `keywords` and `languages`. `json` and `text` formats. |
 
 The other OpenAI transcription models shut down on February 26, 2027: see [Deprecated OpenAI models](OpenAIAudioAPI.md#deprecated-openai-models).
 
