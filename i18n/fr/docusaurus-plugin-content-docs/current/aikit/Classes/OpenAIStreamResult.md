@@ -5,32 +5,32 @@ title: OpenAIStreamResult
 
 # OpenAIStreamResult
 
-The `OpenAIStreamResult` class is the result of one event of a stream (server-sent events), received by the `onData` callback when `stream` is `True`. Each streaming API has its own subclass, which gives access to the content of its events.
+La classe `OpenAIStreamResult` correspond au résultat d'un événement d'un flux (événements envoyés par le serveur), reçu par la fonction de callback `onData` lorsque `stream` vaut `True`. Chaque API de streaming dispose de sa propre sous-classe, qui permet d'accéder au contenu de ses événements.
 
 ## Hérite de
 
 - [OpenAIResult](OpenAIResult.md)
 
-## Inherited classes
+## Classes héritées
 
-- [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md): a chunk of a streamed chat completion
-- [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md): an event of a streamed transcription
+- [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md) : un segment d'une complétion de chat diffusée en continu
+- [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md) : événement lié à une transcription en continu
 
 ## Propriétés
 
-| Propriété | Type   | Description                                      |
-| --------- | ------ | ------------------------------------------------ |
-| `data`    | Object | The event sent by the server, decoded from JSON. |
+| Propriété | Type   | Description                                                        |
+| --------- | ------ | ------------------------------------------------------------------ |
+| `data`    | Object | L'événement envoyé par le serveur, décodé à partir du format JSON. |
 
 ### Propriétés surchargées
 
-| Propriété    | Type       | Description                                                                                      |
-| ------------ | ---------- | ------------------------------------------------------------------------------------------------ |
-| `success`    | Boolean    | Returns `True` if the event was successfully decoded as an object.                               |
-| `terminated` | Boolean    | Un booléen indiquant si la requête HTTP a été close. c'est-à-dire si `onTerminate` a été appelé. |
-| `usage`      | Object     | Returns the usage information of the event, if any (usually the last event of the stream).       |
-| `errors`     | Collection | Returns a collection of errors found in the event, the request, or the decoding step.            |
+| Propriété    | Type       | Description                                                                                                            |
+| ------------ | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `success`    | Boolean    | Renvoie `True` si l'événement a été décodé avec succès sous forme d'objet.                                             |
+| `terminated` | Boolean    | Un booléen indiquant si la requête HTTP a été close. c'est-à-dire si `onTerminate` a été appelé.                       |
+| `usage`      | Object     | Renvoie les informations d'usage de l'événement, le cas échéant (il s'agit généralement du dernier événement du flux). |
+| `errors`     | Collection | Renvoie une collection des erreurs détectées à l'étape de l'événement, de la requête ou du décodage.                   |
 
-:::note On the final result, `errors` can be filled while `success` is `True`. This happens when some SSE packets could not be decoded: they are skipped instead of interrupting the stream, so the accumulated content may be incomplete. Check `errors` even on success if you rely on the streamed content.
+:::note Dans le résultat final, `errors` peut être rempli alors que `success` vaut `True`. Cela se produit lorsque certains paquets SSE n'ont pas pu être décodés : ils sont ignorés au lieu d'interrompre le flux, donc le contenu accumulé peut être incomplet. Vérifiez `errors` même en cas de réussite si vous vous fiez au contenu diffusé en continu.
 
 :::
