@@ -141,7 +141,7 @@ Las columnas booleanas también pueden mostrarse como menús emergentes. En este
 
 [OBJECT Get format](../commands/object-get-format) - [OBJECT SET FORMAT](../commands/object-set-format)
 
-## Flyout mode
+## Modo desplegable
 
 This property allows you to specify how a [Drop down list](./dropdownList_Overview.md) will be displayed at runtime.
 
