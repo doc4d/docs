@@ -45,7 +45,7 @@ Por razones internas, la versión de los clientes remotos que se conectan a 4D S
 
 #### Lo más destacado
 
-:::info Evaluation applications
+:::info Aplicaciones de evaluación
 
 Starting with nightly build **101734**, the Build application dialog box has a new option allowing to build evaluation applications. See [description in the 4D Rx documentation](../../../docs/Desktop/building#evaluation-application).
 
