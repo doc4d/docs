@@ -19,11 +19,11 @@ The server sends a `transcript.text.delta` event for each piece of text, then a 
 | ------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `tipo`        | Text       | The type of the event: `transcript.text.delta`, `transcript.text.done`, or `transcript.text.segment` (with the `diarized_json` format). |
 | `delta`       | Text       | The piece of text added by a `transcript.text.delta` event. Empty for the other events.                                                 |
-| `text`        | Text       | The complete text of the `transcript.text.done` event, or the text of a `transcript.text.segment` event. Empty for a delta.             |
+| `text`        | Text       | The complete text of the `transcript.text.done` event, or the text of a `transcript.text.segment` event. Vacío para un delta.           |
 | `done`        | Boolean    | `True` for the last event, `transcript.text.done`.                                                                                      |
 | `logprobs`    | Collection | The log probabilities of the tokens of the event, with `include: ["logprobs"]`. `Null` en caso contrario.                               |
 | `lenguajes`   | Collection | The languages detected in the audio, as objects with a `code`, in the `transcript.text.done` event. `Null` en caso contrario.           |
-| `segmentId`   | Text       | The identifier of the diarized segment of a delta, or of a `transcript.text.segment` event. Empty otherwise.                            |
+| `segmentId`   | Text       | The identifier of the diarized segment of a delta, or of a `transcript.text.segment` event. Si no, vacío.                               |
 | `utilización` | Object     | The usage, in the `transcript.text.done` event: see [usage](OpenAIAudioTranscriptionResult.md#usage). Heredado.                         |
 
 The event itself is in the `data` property.
