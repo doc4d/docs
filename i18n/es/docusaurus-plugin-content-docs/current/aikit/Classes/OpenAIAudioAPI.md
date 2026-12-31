@@ -41,7 +41,7 @@ var $result:=$client.audio.speech.create("Hello"; "phonon"; "Zoey"; {response_fo
 
 OpenAI has announced the shutdown of these models:
 
-| Shutdown date         | Obsoleto                                                                                | Reemplazo OpenAI                                                                         |
+| Fecha de cierre       | Obsoleto                                                                                | Reemplazo OpenAI                                                                         |
 | --------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | January 6, 2027       | `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`                                                  | `gpt-realtime-2.1-mini`, through the Realtime API (not available with `speech.create()`) |
 | 26 de febrero de 2027 | `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-transcribe-diarize` | `gpt-transcribe`, or `gpt-live-transcribe` through the Realtime API                      |
